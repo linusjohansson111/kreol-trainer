@@ -133,10 +133,15 @@ export class ListenView {
       this.closePlayer();
       if (this.visible()) this.renderLib();
     } else if (this.syncI < 0) {
+      // The lines may have changed under us: drop line and word state, then re-find the line.
       this.clip = structuredClone(fresh);
       this.toks.clear();
+      this.shown.clear();
+      this.hideBar();
+      this.stopAt = null;
+      this.lineIdx = -2;
       this.renderTrans();
-      this.renderStage();
+      this.tick();
     }
   }
 
@@ -759,7 +764,7 @@ export class ListenView {
           (r, i) => `<li class="edit-line" data-i="${i}">
             <div class="time-edit">
               <button type="button" class="icon-btn" data-n="-0.25" aria-label="Earlier">−</button>
-              <input class="et" value="${esc(r.t)}" aria-label="Start time" placeholder="m:ss.s" inputmode="decimal">
+              <input class="et" value="${esc(r.t)}" aria-label="Start time" placeholder="m:ss.s">
               <button type="button" class="icon-btn" data-n="0.25" aria-label="Later">+</button>
               <button type="button" class="btn small" data-now>Now</button>
               <button type="button" class="icon-btn" data-x aria-label="Delete line">${ICON.trash}</button>

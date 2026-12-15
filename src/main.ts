@@ -54,6 +54,8 @@ app.store.onChange((origin) => {
 
 addEventListener("hashchange", route);
 addEventListener("online", () => void app.syncer.now());
+// Another tab of the app saved records: merge them so the tabs don't overwrite each other.
+addEventListener("storage", (e) => app.store.absorb(e.key, e.newValue));
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") void app.syncer.now();
 });

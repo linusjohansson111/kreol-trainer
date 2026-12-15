@@ -2,6 +2,7 @@ import {
   COLLECTIONS,
   type CollectionName,
   emptySet,
+  newer,
   type RecordSet,
   type SyncRecord,
 } from "./merge";
@@ -27,6 +28,40 @@ export class Store {
         /* corrupt or unavailable: start empty */
       }
     }
+  }
+
+  /**
+   * Another tab of the app wrote a collection (a `storage` event): merge its records in, newest
+   * wins, and write back if this tab had newer ones so neither tab's edits are lost.
+   */
+  absorb(key: string | null, value: string | null): void {
+    const col = key?.startsWith(PREFIX)
+      ? (key.slice(PREFIX.length) as CollectionName)
+      : null;
+    if (!col || !COLLECTIONS.includes(col) || !value) return;
+    let theirs: Record<string, SyncRecord>;
+    try {
+      theirs = JSON.parse(value);
+    } catch {
+      return;
+    }
+    const mine = this.data[col];
+    let changed = false;
+    for (const [k, r] of Object.entries(theirs))
+      if (newer(mine[k], r) !== mine[k]) {
+        mine[k] = r;
+        changed = true;
+      }
+    const ahead = Object.keys(mine).some((k) => {
+      const t = theirs[k];
+      return (
+        !t ||
+        (newer(t, mine[k]) === mine[k] &&
+          JSON.stringify(t) !== JSON.stringify(mine[k]))
+      );
+    });
+    if (ahead) this.save(col);
+    if (changed) this.emit("remote");
   }
 
   /** A live (not deleted) record, without its sync fields. */
