@@ -1843,7 +1843,9 @@ body:has(#wordbar:not([hidden])) .views {
   }
 
   .view-cards:not([hidden]) {
-    min-height: min(760px, calc(100dvh - 80px));
+    max-width: 560px;
+    min-height: min(720px, calc(100dvh - 80px));
+    margin: 0 auto;
   }
 }
 

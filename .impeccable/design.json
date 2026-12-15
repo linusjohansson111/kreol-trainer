@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T23:29:32.145549+00:00",
+  "title": "Design System: Kreol Morisien trainer",
+  "extensions": {
+    "colorMeta": {
+      "blue-ink": {
+        "role": "primary",
+        "displayName": "Blue Ink",
+        "canonical": "light-dark(#2b3fae, #9aaaff)"
+      },
+      "red-pen": {
+        "role": "secondary",
+        "displayName": "Red Pen",
+        "canonical": "light-dark(#c92f2a, #ff8277)"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "light-dark(#f7f8fd, #0f1330)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "light-dark(#1a1f4d, #eceefb)"
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "light-dark(#62678a, #959cc4)"
+      }
+    },
+    "typographyMeta": {
+      "headword": {
+        "displayName": "Headword",
+        "purpose": "The Kreol word on a card."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Current line on the Listen stage."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "iOS-style large titles."
+      },
+      "meaning": {
+        "displayName": "Meaning",
+        "purpose": "English in red pen on the card back."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Rows, settings, sheets."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tags, counts, intervals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 1px 0 rgb(26 31 77 / 0.06), 0 14px 32px -14px rgb(26 31 77 / 0.22)",
+        "purpose": "Card, stage, done page, Listen guide."
+      },
+      {
+        "name": "shadow-float",
+        "value": "0 10px 34px -8px rgb(26 31 77 / 0.28)",
+        "purpose": "Sheets, word bar, toasts."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "All transitions."
+      },
+      {
+        "name": "write",
+        "value": "0.42s clip-path inset(0 100% 0 0) to inset(0)",
+        "purpose": "Answer written in on the card."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sheet-centered",
+        "value": "700px"
+      },
+      {
+        "name": "side-rail",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action in a view or sheet.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Save</button>",
+      "css": ":host{--ink:#1a1f4d;--sheet:#fff;--blue:#2b3fae;--red:#c92f2a;--hair-2:#cdd2ea;--pencil:#62678a;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}.ds-btn{height:44px;padding:0 16px;border-radius:12px;font:600 16px/1 inherit;font-family:inherit;border:1px solid transparent;cursor:pointer;transition:transform .15s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.ds-btn-primary{background:var(--blue);color:#fff}.ds-btn-primary:hover{background:#24369a}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cancel and other secondary actions.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Cancel</button>",
+      "css": ":host{--ink:#1a1f4d;--sheet:#fff;--blue:#2b3fae;--red:#c92f2a;--hair-2:#cdd2ea;--pencil:#62678a;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}.ds-btn{height:44px;padding:0 16px;border-radius:12px;font:600 16px/1 inherit;font-family:inherit;cursor:pointer;transition:transform .15s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.ds-btn-secondary{background:var(--sheet);color:var(--ink);border:1px solid var(--hair-2)}.ds-btn-secondary:hover{border-color:var(--blue)}"
+    },
+    {
+      "name": "Grade Buttons",
+      "kind": "custom",
+      "refersTo": "grade-good",
+      "description": "The four answers after turning a card.",
+      "html": "<div class=\"ds-grades\"><button class=\"ds-g ds-again\">Again<small>1 min</small></button><button class=\"ds-g\">Hard<small>6 min</small></button><button class=\"ds-g ds-good\">Good<small>1 d</small></button><button class=\"ds-g\">Easy<small>4 d</small></button></div>",
+      "css": ":host{--ink:#1a1f4d;--sheet:#fff;--blue:#2b3fae;--red:#c92f2a;--hair-2:#cdd2ea;--pencil:#62678a;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}.ds-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:360px}.ds-g{height:62px;border-radius:14px;border:1px solid var(--hair-2);background:var(--sheet);color:var(--ink);font:700 17px/1.2 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}.ds-g small{font:400 12px/1.4 inherit;color:var(--pencil);font-variant-numeric:tabular-nums}.ds-g:active{transform:scale(.97)}.ds-g:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.ds-again{color:var(--red);border-color:rgb(201 47 42/.45)}.ds-good{background:var(--blue);color:#fff;border-color:var(--blue)}.ds-good small{color:rgb(255 255 255/.8)}"
+    },
+    {
+      "name": "Study Card",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Seyès-ruled card with the Kreol headword on a rule and the meaning in red pen.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-tag\"><i></i>Top 100</span><p class=\"ds-kr\">mo</p><p class=\"ds-en\">I / my</p></article>",
+      "css": ":host{--ink:#1a1f4d;--sheet:#fff;--blue:#2b3fae;--red:#c92f2a;--hair-2:#cdd2ea;--pencil:#62678a;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}.ds-card{position:relative;width:320px;height:300px;background:var(--sheet);border-radius:22px;padding:24px 20px 20px 64px;box-shadow:0 1px 0 rgb(26 31 77/.06),0 14px 32px -14px rgb(26 31 77/.22);background-image:linear-gradient(rgb(98 118 206/.26) 1px,transparent 1px),linear-gradient(rgb(98 118 206/.07) 1px,transparent 1px);background-size:100% 32px,100% 8px;background-position:0 31px,0 7px}.ds-card::before{content:'';position:absolute;left:47px;top:0;bottom:0;width:1px;background:rgb(208 49 45/.38)}.ds-tag{display:flex;gap:8px;align-items:center;font:600 13px/32px inherit;font-family:inherit;color:var(--pencil)}.ds-tag i{width:10px;height:13px;border-radius:2px;background:#d64a3c}.ds-kr{margin:32px 0 0;font:700 52px/64px Alegreya,Georgia,serif;color:var(--ink)}.ds-en{margin:0;font:650 22px/32px inherit;font-family:inherit;color:var(--red)}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip-on",
+      "description": "Player toggles (subtitles, karaoke, loop, pause each).",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Subtitles</button> <button class=\"ds-chip\" aria-pressed=\"false\">Loop</button>",
+      "css": ":host{--ink:#1a1f4d;--sheet:#fff;--blue:#2b3fae;--red:#c92f2a;--hair-2:#cdd2ea;--pencil:#62678a;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}.ds-chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--hair-2);background:var(--sheet);color:var(--ink);font:600 14px/1 inherit;font-family:inherit;cursor:pointer}.ds-chip:hover{border-color:var(--blue)}.ds-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.ds-chip[aria-pressed=true]{background:#e8ebfb;color:var(--blue);border-color:transparent}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Bottom navigation for Cards, Listen and Deck.",
+      "html": "<nav class=\"ds-tabs\"><a aria-current=\"page\">Cards</a><a>Listen</a><a>Deck</a></nav>",
+      "css": ":host{--ink:#1a1f4d;--sheet:#fff;--blue:#2b3fae;--red:#c92f2a;--hair-2:#cdd2ea;--pencil:#62678a;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}.ds-tabs{display:grid;grid-template-columns:repeat(3,1fr);width:360px;border-top:1px solid #e0e3f1;background:#f7f8fd}.ds-tabs a{padding:12px 0;text-align:center;font:600 12px/1 inherit;font-family:inherit;color:var(--pencil);cursor:pointer}.ds-tabs a:hover{color:var(--ink)}.ds-tabs a[aria-current]{color:var(--blue)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Exercise Book",
+    "overview": "The trainer is a pupil's French-ruled cahier, not a flashcard app. Kreol is written in pen on Seyès-ruled paper; English meanings arrive in the teacher's red pen. Blue-black ink is the voice of the app, and the ruling appears only on the surfaces where Kreol is studied: the card and the Listen subtitle stage. Everything around them is plain, quiet paper with standard iOS-style controls.\n\nDark mode is the ink-blue cover of the same book, not an inverted page. The user rejected a sterile, clinical look; calm comes from restraint in the chrome, not from removing character from the page.",
+    "keyCharacteristics": [
+      "Kreol is written (Alegreya), English is printed (system face).",
+      "Text sits exactly on the ruling: `src/views/ruling.ts` moves the ruling under the Kreol baseline and pads following lines onto the next rule.",
+      "Meanings appear in red pen, written in left to right.",
+      "During a session the card is the only thing at full strength."
+    ],
+    "rules": [
+      {
+        "name": "The Two Pens Rule",
+        "body": "Blue ink acts, red pen means. Never use red for decoration or blue for meanings.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Chrome Rule",
+        "body": "Session chrome (counts, direction picker, tab bar) stays in pencil so the card carries the screen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Written-Printed Rule",
+        "body": "If it's Kreol, it's in Alegreya; if it's English, it's in the system face. A tapped subtitle word switches face along with its language.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** put new Kreol text on a ruled surface with a 32px line height and call `alignRuling` so it sits on the rules.",
+      "**Do** use red pen (#c92f2a) for every English meaning shown against Kreol.",
+      "**Do** keep session chrome in pencil (#62678a) and let the card be the strongest thing on screen.",
+      "**Do** use the cover colours only to identify deck groups."
+    ],
+    "donts": [
+      "**Don't** spread the ruling to lists, settings or sheets; it belongs to the study surfaces.",
+      "**Don't** set English in Alegreya or Kreol in the system face.",
+      "**Don't** add streaks, mascots, confetti or other gamification.",
+      "**Don't** make the ruling darker than the 0.26 alpha rule; stronger, it reads as a costume."
+    ]
+  }
+}
