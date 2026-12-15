@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      MODE: ${{ inputs.mode || 'sample' }}
+      MODE: ${{ inputs.mode || 'full' }}
       CARDS: ${{ inputs.cards }}
       UV_PROJECT: tools/audio
     steps:
