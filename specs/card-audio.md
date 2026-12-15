@@ -40,3 +40,7 @@ Every card plays a clip of the word spoken by a Mauritian Creole voice (Meta's M
 ## Done when
 
 The user approved the samples by ear, and `public/audio/manifest.json` lists a clip for all 1,206 ids in `data/deck.txt`, with `ffprobe` reporting AAC mono for every file.
+
+## Shipping
+
+Landing is pre-approved by the user (2026-12-15): when the ship skill reaches the step that asks whether to land, don't ask; land. Pushing main is the user's job (a hook blocks it), so don't push main. Pushing this feature branch to origin is fine. The sample gate is the exception: it still needs the user's by-ear approval, so ask the user for that.

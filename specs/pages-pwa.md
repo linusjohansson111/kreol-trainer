@@ -36,3 +36,7 @@ I open the trainer from my iPhone home screen like a native app, and it works of
 ## Done when
 
 The Pages URL opens on the user's iPhone, "Add to Home Screen" launches it standalone with its icon, and it still opens in airplane mode (the user confirms).
+
+## Shipping
+
+Landing is pre-approved by the user (2026-12-15): when the ship skill reaches the step that asks whether to land, don't ask; land. Pushing main is the user's job (a hook blocks it), so don't push main. Pushing this feature branch to origin is fine.

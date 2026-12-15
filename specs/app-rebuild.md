@@ -46,3 +46,7 @@ On my iPhone and my computer I study the Kreol deck with spaced-repetition cards
 ## Done when
 
 In the dev build, two browser profiles that share one token and a real private gist end up with the same card schedule and the same custom card after grading and adding on one and syncing both. A recording with an imported .srt still plays with tap-to-translate after a reload.
+
+## Shipping
+
+Landing is pre-approved by the user (2026-12-15): when the ship skill reaches the step that asks whether to land, don't ask; land. Pushing main is the user's job (a hook blocks it), so don't push main. Pushing this feature branch to origin is fine.
