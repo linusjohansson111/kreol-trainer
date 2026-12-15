@@ -6,7 +6,31 @@
     <title>Kreol Morisien trainer</title>
   </head>
   <body>
-    <main id="app"></main>
+    <div class="shell">
+      <main class="views">
+        <section id="v-cards" class="view view-cards" aria-label="Cards" hidden></section>
+        <section id="v-listen" class="view view-listen" aria-label="Listen" hidden></section>
+        <section id="v-deck" class="view view-deck" aria-label="Deck" hidden></section>
+        <section id="v-settings" class="view view-settings" aria-label="Settings" hidden></section>
+      </main>
+      <nav class="tabbar" aria-label="Sections">
+        <a href="#cards" data-tab="cards">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6.5" width="12.5" height="14" rx="2.2"/><path d="M8 3.5h9.8a2.2 2.2 0 0 1 2.2 2.2V17"/></svg>
+          <span>Cards</span>
+        </a>
+        <a href="#listen" data-tab="listen">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.6"/></svg>
+          <span>Listen</span>
+        </a>
+        <a href="#deck" data-tab="deck">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M5 10.5h14M5 15.5h14M5 20.5h8"/></svg>
+          <span>Deck</span>
+        </a>
+      </nav>
+    </div>
+    <section class="wordbar" id="wordbar" aria-label="Word meaning" hidden></section>
+    <dialog class="sheet" id="sheet"></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

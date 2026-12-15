@@ -1,0 +1,95 @@
+import type { App } from "../app";
+import { ICON } from "../icons";
+import { dur } from "../scheduler";
+import { esc } from "../text";
+import { $ } from "../ui";
+import { editCard } from "./editor";
+import { groupKey } from "./groups";
+
+/** The Deck tab: search, filter and edit cards. */
+export class DeckView {
+  private root = $("#v-deck");
+
+  constructor(
+    private app: App,
+    private changed: () => void,
+  ) {
+    this.root.innerHTML = `
+      <header class="page-head">
+        <h1>Deck</h1>
+        <a class="icon-btn" href="#settings" aria-label="Settings">${ICON.gear}</a>
+        <button type="button" class="btn primary small" id="d-add">${ICON.plus}<span>New card</span></button>
+      </header>
+      <div class="filters">
+        <label class="search">${ICON.search}<span class="sr">Search</span><input id="d-q" type="search" placeholder="Search words" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="select"><span class="sr">Group</span><select id="d-group"></select></label>
+      </div>
+      <p class="list-meta" id="d-meta"></p>
+      <ul class="word-list" id="d-list"></ul>`;
+    $("#d-q").addEventListener("input", () => this.render());
+    $("#d-group").addEventListener("change", () => this.render());
+    $("#d-add").addEventListener("click", () =>
+      editCard(this.app, null, () => this.after()),
+    );
+    $("#d-list").addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      const row = t.closest<HTMLElement>("[data-id]");
+      if (!row) return;
+      const c = this.app.card(row.dataset.id ?? "");
+      if (!c) return;
+      if (t.closest("[data-say]")) {
+        this.app.play(c);
+        return;
+      }
+      editCard(this.app, c, () => this.after());
+    });
+  }
+
+  private after(): void {
+    this.render();
+    this.changed();
+  }
+
+  render(): void {
+    const cards = this.app.cards();
+    const groups = ["All groups", ...new Set(cards.map((c) => c.group))];
+    const sel = $<HTMLSelectElement>("#d-group");
+    const cur = sel.value || "All groups";
+    sel.innerHTML = groups
+      .map((g) => `<option${g === cur ? " selected" : ""}>${esc(g)}</option>`)
+      .join("");
+    if (!groups.includes(cur)) sel.value = "All groups";
+    const q = $<HTMLInputElement>("#d-q").value.trim().toLowerCase();
+    const g = sel.value;
+    const srs = this.app.srsAll();
+    const now = Date.now();
+    const list = cards.filter(
+      (c) =>
+        (g === "All groups" || c.group === g) &&
+        (!q || `${c.kr} ${c.en}`.toLowerCase().includes(q)),
+    );
+    const learned = cards.filter((c) => (srs[c.id]?.reps ?? 0) > 0).length;
+    $("#d-meta").textContent =
+      q || g !== "All groups"
+        ? `${list.length.toLocaleString("en")} of ${cards.length.toLocaleString("en")} cards`
+        : `${cards.length.toLocaleString("en")} cards · ${learned.toLocaleString("en")} learned`;
+    $("#d-list").innerHTML = list.length
+      ? list
+          .map((c) => {
+            const s = srs[c.id];
+            const st = !s ? "new" : s.due <= now ? "due" : dur(s.due - now);
+            const audio = this.app.clip(c);
+            return `<li class="word-row" data-id="${esc(c.id)}">
+              <button type="button" class="row-main" aria-label="Edit ${esc(c.kr)}">
+                <i class="cover" data-g="${groupKey(c.group)}"></i>
+                <span class="row-kr" lang="mfe">${esc(c.kr)}</span>
+                <span class="row-en">${esc(c.en)}</span>
+                <span class="row-st${!s ? " is-new" : s.due <= now ? " is-due" : ""}">${esc(st)}</span>
+              </button>
+              ${audio ? `<button type="button" class="speaker small" data-say aria-label="Play ${esc(c.kr)}">${ICON.speaker}</button>` : ""}
+            </li>`;
+          })
+          .join("")
+      : '<li class="empty-row">No cards match. Try fewer letters, or add it as a new card.</li>';
+  }
+}
