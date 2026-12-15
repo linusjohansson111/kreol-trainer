@@ -32,7 +32,7 @@ jobs:
       UV_PROJECT: tools/audio
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Install ffmpeg
         run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
       - name: Install the generator and the model stack
