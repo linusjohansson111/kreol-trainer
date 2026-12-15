@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Fast checks: typecheck, lint, unit tests. Must not install or modify tracked files.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if ! command -v npm >/dev/null; then export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"; fi
+npm run --silent typecheck
+npm run --silent lint
+npm run --silent test

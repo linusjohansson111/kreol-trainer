@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kreol Morisien trainer</title>
+<meta name="claude:search" content="A Mauritian Creole study app with flip cards and a listening player. Flip spaced-repetition cards that show each word, its IPA and English meaning, and play it aloud. Load recordings with time-synced Creole subtitles, tap any word to see its English meaning in red, and sync transcripts by tapping along. Like Anki combined with a language-learning video player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081719);--ink:light-dark(#10231f,#e6f1ef);--mut:light-dark(#566965,#93a9a5);--sea:light-dark(#0e7c86,#0f6870);--ipa:light-dark(#0b6a73,#6fd3d9);--sea2:light-dark(#e4f3f2,#0f2c2d);--line:light-dark(#d3e3e0,#22403e);--acc:light-dark(#cf2e1b,#ff6b57);--acc2:light-dark(#fde5e0,#3a1712);--card:light-dark(#ffffff,#0e2527)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;font-weight:600}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:500}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea,select{font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;width:100%}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+.pri{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}
+.hid{display:none!important}.mut{color:var(--mut)}.sm{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sea);color:#fff}
+.top{max-width:1000px;margin:auto;padding:14px 16px 0;display:flex;align-items:end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.top h1{font-size:30px;padding-bottom:12px}
+.top h1 small{display:block;font:500 14px Inter,sans-serif;opacity:.85;margin-top:4px}
+nav{display:flex;gap:2px}
+nav a{color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;opacity:.85}
+nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1000px;margin:auto;padding:20px 16px 140px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar h2{font-size:24px;margin-right:auto}
+</style>
+<header><div class="top"><h1>Kreol Morisien<small>Flip cards · Listening with subtitles</small></h1>
+<nav><a href="#cards" id="n-cards">Cards</a><a href="#listen" id="n-listen">Listen</a><a href="#deck" id="n-deck">Deck</a></nav></div></header>
+<main>
+
+<section id="v-cards">
+<style>
+.stats{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:baseline;max-width:640px;margin:0 auto 14px}
+.stats b{font-family:Outfit,sans-serif;font-size:24px;margin-right:4px}
+.stats .dir{margin-left:auto}
+.stats select{width:auto;padding:8px 10px;font-size:14px}
+.flip{perspective:1200px;max-width:640px;margin:auto}
+.fc{position:relative;min-height:360px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer;border-radius:24px}
+.fc.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:36px 22px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:var(--sea2);border:1px solid var(--line);overflow:auto}
+.back{transform:rotateY(180deg);background:var(--card)}
+.big{font-family:Outfit,sans-serif;font-size:clamp(36px,9vw,54px);font-weight:600;line-height:1.05;overflow-wrap:anywhere}
+.big2{font-family:Outfit,sans-serif;font-size:clamp(26px,6vw,38px);font-weight:500;line-height:1.15}
+.ipa{font-size:22px;color:var(--ipa);font-family:"Noto Sans","Charis SIL","Doulos SIL","Segoe UI",sans-serif}
+.dr .ip{font-family:"Noto Sans","Segoe UI",sans-serif}
+.en{font-size:21px;font-weight:600}
+.note{font-size:15px;color:var(--mut);max-width:44ch;margin:4px 0 0}
+.tag{position:absolute;top:14px;left:18px;font-size:13px;color:var(--mut)}
+.hint{position:absolute;bottom:14px;font-size:13px;color:var(--mut)}
+.spk{border-radius:999px;width:56px;height:56px;padding:0;display:inline-grid;place-items:center;background:var(--sea);color:#fff;border:0;flex:none}
+.spk.s{width:44px;height:44px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;margin:16px auto 0}
+.grade button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;line-height:1.2;min-height:58px}
+.grade small{color:var(--mut);font-size:13px;font-weight:400}
+.grade [data-g="1"]{border-color:var(--acc);color:var(--acc)}
+.grade [data-g="3"]{background:var(--sea);border-color:var(--sea);color:#fff}.grade [data-g="3"] small{color:#e3f7f6}
+.done{max-width:640px;margin:auto;text-align:center;padding:48px 20px;border-radius:24px;background:var(--sea2)}
+.done h2{font-size:32px;margin-bottom:8px}
+.kbd{max-width:640px;margin:14px auto 0;text-align:center;font-size:13px;color:var(--mut)}
+</style>
+<div class="stats" id="stats"></div>
+<div id="cardbox"></div>
+<p class="kbd">Keyboard: Space flips · 1–4 grade · S speaks</p>
+</section>
+
+<section id="v-listen" class="hid">
+<style>
+.clips{display:grid;gap:10px}
+.clip{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.clip .ct{flex:1}
+.clip h3{font-size:19px}
+.empty{background:var(--sea2);border-radius:20px;padding:22px 20px}
+.empty h3{font-size:22px;margin-bottom:8px}
+.empty ol{padding-left:20px;margin:8px 0}
+.empty li{margin:6px 0}
+.media{position:relative;border-radius:18px;overflow:hidden;background:#06191b}
+.media video{display:block;width:100%;max-height:52vh;background:#000}
+.media.aud video{height:0}
+.audart{display:none;align-items:center;gap:14px;padding:18px 20px;color:#dff4f3}
+.media.aud .audart{display:flex}
+.audart svg{flex:none}
+.stage{margin:12px 0 0;padding:20px 18px;min-height:112px;border-radius:18px;background:var(--sea2);font-size:clamp(22px,4.6vw,30px);line-height:1.5;text-align:center;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.stage .off{font-size:16px;color:var(--mut)}
+.w{cursor:pointer;border-radius:6px;padding:0 1px;transition:opacity .12s}
+.w:hover{background:color-mix(in srgb,var(--sea) 14%,transparent)}
+.w.tr{color:var(--acc);background:var(--acc2);font-weight:600;padding:0 5px}
+.stage.kara .w{opacity:.5}.stage.kara .w.said,.stage.kara .w.now,.stage.kara .w.tr{opacity:1}
+.w.now{text-decoration:underline 3px var(--sea);text-underline-offset:6px}
+.seek{display:flex;gap:10px;align-items:center;margin:14px 0 6px;font-variant-numeric:tabular-nums;font-size:14px}
+.seek input{padding:0;border:0;accent-color:var(--sea);height:44px}
+.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ctl .play{width:64px;height:64px;border-radius:999px;background:var(--sea);border:0;color:#fff;padding:0;display:grid;place-items:center}
+.ctl button{display:inline-flex;align-items:center;gap:6px}
+.ctl2{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tg[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.ctl2 select{width:auto}
+.trans{position:relative;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:6px}
+.ln{display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:10px}
+.ln.on{background:var(--sea2)}
+.ln p{margin:0;font-size:18px}
+.ts{min-height:32px;padding:0 8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut);flex:none}
+.sync{border:2px solid var(--sea);border-radius:18px;padding:16px;margin:12px 0;text-align:center}
+.sync .nx{font-size:22px;font-weight:500;margin:8px 0 14px}
+.mark{width:100%;min-height:72px;font-size:20px;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;border-radius:16px}
+.ph{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.ph h2{font-size:22px;flex:1}
+.warn{background:var(--acc2);border-radius:14px;padding:12px 14px;margin:10px 0}
+</style>
+<div id="lib">
+<div class="bar"><h2>Recordings</h2><button class="pri" id="addclip">+ Add recording</button></div>
+<div class="clips" id="cliplist"></div>
+<div class="empty" id="libempty">
+<h3>Bring in native speakers</h3>
+<p>This player works with any audio or video file of Mauritian speech, plus its Creole transcript.</p>
+<ol>
+<li><b>Get a recording.</b> Good sources: an italki tutor reading a short dialogue (ask them for the transcript too), voice notes from Mauritian friends, or clips you already have on your device.</li>
+<li><b>Add the transcript.</b> Import an .srt or .vtt subtitle file, or paste the text one sentence per line.</li>
+<li><b>Sync it.</b> If the text has no timings, play the recording and tap <b>Mark</b> as each line starts. That takes about as long as the clip.</li>
+</ol>
+<p class="sm mut">Then tap any word in the subtitles to see its English meaning in red. Tap it again to switch back.</p>
+</div>
+</div>
+
+<div id="player" class="hid">
+<div class="ph"><button id="pback" aria-label="Back to recordings">←</button><h2 id="ptitle"></h2></div>
+<div class="media" id="media"><video id="vid" playsinline preload="metadata"></video>
+<div class="audart"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><g fill="#5fd0d6"><rect x="2" y="14" width="4" height="12" rx="2"/><rect x="10" y="6" width="4" height="28" rx="2"/><rect x="18" y="11" width="4" height="18" rx="2"/><rect x="26" y="2" width="4" height="36" rx="2"/><rect x="34" y="9" width="4" height="22" rx="2"/><rect x="42" y="15" width="4" height="10" rx="2"/><rect x="50" y="7" width="4" height="26" rx="2"/><rect x="58" y="13" width="4" height="14" rx="2"/></g></svg><span id="audname">Audio</span></div></div>
+<div class="warn hid" id="reattach"><b>The media file isn't on this device.</b> The transcript is saved. Choose the same file again to play it.<input type="file" id="refile" accept="audio/*,video/*" style="margin-top:8px"></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="seek"><span id="tcur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"><span id="tdur">0:00</span></div>
+<div class="ctl">
+<button id="b5" aria-label="Back 5 seconds">−5s</button>
+<button id="bprev" aria-label="Previous line"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h2v16H5zM20 4 9 12l11 8z"/></svg></button>
+<button class="play" id="bplay" aria-label="Play"></button>
+<button id="bnext" aria-label="Next line"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 4h2v16h-2zM4 4l11 8-11 8z"/></svg></button>
+<button id="f5" aria-label="Forward 5 seconds">+5s</button>
+</div>
+<div class="ctl2">
+<button class="tg" id="tcc" aria-pressed="true">Subtitles</button>
+<button class="tg" id="tkara" aria-pressed="true">Word follow</button>
+<button class="tg" id="tloop" aria-pressed="false">Loop line</button>
+<button class="tg" id="tpause" aria-pressed="false">Pause each line</button>
+<select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="0.65">0.65×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select>
+<button id="bsync">Sync timing</button>
+<button id="bedit">Edit lines</button>
+<button id="bsrt">Copy as SRT</button>
+</div>
+<div class="sync hid" id="sync"></div>
+<div class="trans" id="trans"></div>
+</div>
+</section>
+
+<section id="v-deck" class="hid">
+<style>
+.dl{display:grid;gap:6px}
+.dr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto auto;gap:10px;align-items:center;padding:8px 10px 8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer}
+.dr b{font-size:18px;display:block}
+.dr .ip{font-size:14px;color:var(--ipa)}
+.dr .st{font-size:13px;color:var(--mut);white-space:nowrap}
+@media(max-width:560px){.dr{grid-template-columns:minmax(0,1fr) auto}.dr .st{display:none}.dr .m{grid-column:1/-1;grid-row:2;font-size:15px}}
+.bar input{flex:1 1 200px;width:auto}.bar select{width:auto}
+details{margin-top:24px;border:1px solid var(--line);border-radius:16px;padding:4px 16px 16px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px}
+.about{margin-top:20px;font-size:14px;color:var(--mut);max-width:70ch}
+</style>
+<div class="bar"><h2>Deck</h2><button class="pri" id="addcard">+ New card</button></div>
+<div class="bar"><input id="dq" type="search" placeholder="Search Creole or English" aria-label="Search"><select id="dtag" aria-label="Group"></select></div>
+<div class="dl" id="dlist"></div>
+<details id="sets"><summary>Settings</summary>
+<div class="row2">
+<div><label for="snew">New cards per day</label><input id="snew" type="number" min="0" max="200"></div>
+<div><label for="svoice">Voice</label><select id="svoice"></select></div>
+<div><label for="srate">Voice speed <span id="sratev"></span></label><input id="srate" type="range" min="0.6" max="1.2" step="0.05" style="padding:0;border:0;accent-color:var(--sea);height:44px"></div>
+<div><label>&nbsp;</label><button id="stest">Test voice: “Bonzour, ki manyer?”</button></div>
+</div>
+<div class="acts"><button id="sreset" style="color:var(--acc);border-color:var(--acc)">Reset all card progress</button></div>
+</details>
+<p class="about"><b>About the sound and the IPA.</b> No text-to-speech voice speaks Mauritian Creole yet. The speaker button reads each card's <i>say-as</i> respelling with a French voice, which gets the individual sounds close. The rhythm and melody are still French, so use it to check a word and use real recordings in Listen for your accent. The deck is 1,000 single words ranked from most to least common, then about 200 phrases. No measured frequency list exists for Mauritian Creole, so the ranking is an informed estimate. The IPA and say-as spellings are approximations: about 120 were written by hand, and the rest were generated from the standard spelling (Lortograf), which is close to phonetic. None of them have been checked by a native speaker. Edit any card if a tutor tells you otherwise.</p>
+</section>
+</main>
+
+<style>
+.wb{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(640px,calc(100% - 24px));background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgb(0 0 0 / .18);z-index:20}
+.wb .wt{flex:1 1 180px;font-size:18px}
+.wb .wt b{font-weight:600}
+.wb .wt .mn{color:var(--acc);font-weight:600}
+.wb .wt small{display:block;font-size:12px;color:var(--mut)}
+.wb input{flex:1 1 160px;width:auto}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0 / .45);display:grid;place-items:end center;z-index:30;padding:12px}
+@media(min-width:700px){.dlg{place-items:center}}
+.sheet{background:var(--bg);border-radius:22px;padding:20px;width:min(560px,100%);max-height:88vh;overflow:auto}
+.sheet h2{font-size:24px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.acts .sp{margin-right:auto}
+.er{display:grid;grid-template-columns:auto 84px auto auto minmax(0,1fr) auto;gap:6px;align-items:center;margin:6px 0}
+.er input{padding:8px}
+.er button{padding:0 10px}
+@media(max-width:560px){.er{grid-template-columns:auto 80px auto auto auto}.er .ex{grid-column:1/-1}}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:40;max-width:calc(100% - 24px);font-size:15px}
+</style>
+<div class="wb hid" id="wb"></div>
+<div class="dlg hid" id="dlg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast hid" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const use=n=>{try{return(window.claude&&claude.use)?Promise.resolve(claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+
+/* ---------- starter deck: kr | ipa | say-as (French respelling) | english | note ---------- */
+const RAW=`#Top 100
+mo|mo|mo|I / my
+pa|pa|pas|not|Mo pa konpran = I don't understand.
+li|li|li|he / she / it|No gender: li covers him and her too.
+to|to|to|you / your (informal)
+pe|pe|pé|-ing (happening now)|Goes before the verb: mo pe manze = I'm eating.
+ki|ki|ki|what / which / that
+ena|ena|éna|there is / to have|Ena dilo? = Is there water?
+enn|ɛn|ène|a / one
+la|la|la|the / there / here
+sa|sa|sa|this / that
+nou|nu|nou|we / us / our
+zot|zot|zotte|they / you all / their
+ti|ti|ti|past marker|Mo ti manze = I ate.
+finn|fin|fine|have (done) – finished action|Mo finn manze = I've eaten. Often shortened: mo'nn manze.
+pou|pu|pou|will (future) / for|Mo pou manze = I will eat.
+ek|ɛk|èque|and / with
+fer|fɛʁ|faire|to do / make
+ale|ale|alé|to go|Short form: al. Mo pe al lakaz = I'm going home.
+al|al|al|to go (short form)|Mo pe al lakaz = I'm going home.
+dir|diʁ|dire|to say / tell
+koz|kɔz|koze|to talk (short form)|Koz kreol = speak Creole.
+ou|u|ou|you (polite) / or
+bizin|bizɛ̃|bizain|to need / must
+kapav|kapav|capave|can / be able to
+le|le|lé|to want
+konn|kɔn|conne|to know
+si|si|si|if
+me|me|mé|but
+bann|ban|banne|plural marker|Bann zanfan = (the) children.
+kan|kɑ̃|quand|when
+kot|kot|cotte|where|Kot to res? = Where do you live?
+Wi|wi|oui|Yes
+Non|nɔ̃|non|no / name
+kouma|kuma|kouma|how / like
+koumsa|kumsa|koumsa|like this / like that
+aster|astɛʁ|astère|now|From French “à cette heure”.
+ankor|ɑ̃kɔʁ|ankor|still / again / more
+so|so|so|hot / his / her
+tou|tu|tou|all / everything
+mem|mɛm|mème|same / even / -self|Mo mem = myself.
+zis|zis|zisse|just / only
+isi|isi|issi|here
+bien|bjɛ̃|bien|well / very
+bon|bɔ̃|bon|good
+bonn|bɔn|bonne|good (in set phrases)|Bonn nwit = good night.
+move|move|mové|bad
+mari|maʁi|mari|very (slang) / husband|Mari bon! = Really good!
+pena|pena|péna|there isn't / not have|Pena problem = No problem.
+gagn|ɡaɡn|gagn|to get / have|Mo gagn fin = I'm hungry.
+get|ɡɛt|guette|to look / watch
+manze|mɑ̃ze|manzé|to eat|Short form before an object: manz diri = eat rice.
+manz|mɑ̃z|manze|to eat (short form)|Manz diri = eat rice.
+vini|vini|vini|to come
+vinn|vin|vine|to come / become
+donn|dɔn|donne|to give
+pran|pʁɑ̃|prend|to take
+pas|pas|passe|to pass (short form)|Pas mwa disel = pass me the salt.
+met|mɛt|mètte|to put / put on
+trouv|tʁuv|trouve|to find / see
+kontan|kɔ̃tɑ̃|content|to like / love / happy
+konpran|kɔ̃pʁɑ̃|compran|to understand
+mwa|mwa|moi|me (stressed) / month
+twa|twa|toi|you (stressed)
+kifer|kifɛʁ|kifère|why
+parski|paʁski|parski|because
+apre|apʁe|apré|after / later
+plitar|plitaʁ|plitar|later
+dabor|dabɔʁ|dabor|first (of all)
+avan|avɑ̃|avan|before
+deza|deza|déza|already
+plis|plis|plisse|more
+tro|tʁo|tro|too (much)
+Korek|koʁɛk|corrèque|Fine / OK / cool|A very common reply: “Korek!”
+ok|ɔk|oque|OK
+zordi|zɔʁdi|zordi|today
+demin|demɛ̃|démain|tomorrow
+yer|jɛʁ|hier|yesterday
+lerla|lɛʁla|lèrla|then / at that time
+dan|dɑ̃|dans|in
+lor|lɔʁ|lor|on
+ar|aʁ|arr|with
+avek|avɛk|avèque|with
+alor|alɔʁ|alor|so / then
+ase|ase|assé|enough
+vre|vʁe|vré|true
+vremem|vʁemɛm|vrémème|really / truly
+dakor|dakɔʁ|dakor|OK / agreed
+Mersi|mɛʁsi|merci|Thank you
+eskiz|ɛskiz|èskize|excuse / sorry
+kreol|kʁeɔl|kréol|Creole
+Bonzour|bɔ̃zuʁ|bonzour|Hello / good morning
+ayo|ajo|ayo|oh no! / oh dear!
+ala|ala|ala|here is / there is (look)|Ala li! = There he/she is!
+tann|tan|tanne|to hear
+res|ʁɛs|resse|to live / stay
+rod|ʁɔd|rode|to look for
+atann|atan|atanne|to wait
+sorti|sɔʁti|sorti|to go out / come from
+rantre|ʁɑ̃tʁe|rantré|to come in / come home
+dormi|dɔʁmi|dormi|to sleep
+#Words 101–250
+bwar|bwaʁ|boire|to drink
+lakaz|lakaz|lacaze|house / home
+dimounn|dimun|dimoune|person / people
+zanfan|zɑ̃fɑ̃|zanfan|child
+marmay|maʁmaj|marmaille|kids
+larzan|laʁzɑ̃|larzan|money
+travay|tʁavaj|travaille|to work
+zafer|zafɛʁ|zafèr|thing / stuff / business
+kitsoz|kitsɔz|kitsoze|something
+nanye|nanje|nanyé|nothing
+personn|pɛʁsɔn|pèrsonne|nobody
+kiken|kikɛn|kikèn|someone
+sak|sak|saque|each / every / bag
+lot|lɔt|lotte|other
+lezot|lezɔt|lézotte|the others
+ler|lɛʁ|lèr|hour / time
+zour|zuʁ|zour|day
+fwa|fwa|foi|time (occasion)|Enn fwa = once, de fwa = twice.
+letan|letɑ̃|létan|weather / time
+fini|fini|fini|to finish
+panse|pɑ̃se|panssé|to think
+pans|pɑ̃s|pansse|to think (short form)
+krwar|kʁwaʁ|kroir|to believe / think
+rapel|ʁapɛl|rapèl|to remember
+bliye|blije|bliyé|to forget
+gard|ɡaʁd|garde|to keep / look after
+montre|mɔ̃tʁe|montré|to show
+ekout|ekut|ékoutte|to listen
+aste|aste|asté|to buy
+pey|pɛj|peille|to pay
+ed|ɛd|ède|to help
+sey|sɛj|seille|to try
+lav|lav|lave|to wash
+seki|seki|séki|what / that which|Seki to dir = what you're saying.
+sanla|sɑ̃la|sanla|the one (who)|Sanla ki pe koze = the one who's talking.
+nek|nɛk|nèque|only / just|Mo nek arive = I just arrived.
+toutswit|tutswit|toutsouitte|right away
+talerla|talɛʁla|talèrla|later / in a bit
+lontan|lɔ̃tɑ̃|lontan|a long time / long ago
+souvan|suvɑ̃|souvan|often
+petet|petɛt|pétètte|maybe
+sirman|siʁmɑ̃|sirman|surely / probably
+biensir|bjɛ̃siʁ|bienssir|of course
+pann|pan|panne|haven't (pa + finn)|Mo pann manze = I haven't eaten.
+fode|fode|fodé|must / it's necessary
+anou|anu|anou|let's|Anou ale! = Let's go!
+eski|ɛski|èski|question word (is it that…?)|Eski to kontan? = Do you like it?
+dousman|dusmɑ̃|dousman|slowly / gently
+vit|vit|vitte|fast / quickly
+plin|plɛ̃|plin|full
+mal|mal|mal|badly / bad
+gran|ɡʁɑ̃|gran|big / tall / grown-up
+pti|pti|pti|small
+tipti|tipti|tipti|small / little
+gro|ɡʁo|gros|big
+bel|bɛl|belle|beautiful / nice
+zoli|zoli|zoli|pretty
+nouvo|nuvo|nouvo|new
+vie|vje|vié|old
+lib|lib|libe|free (not busy)
+okipe|okipe|okipé|busy
+fatige|fatiɡe|fatigué|tired
+malad|malad|malade|sick
+fin|fɛ̃|fin|hunger|Mo gagn fin = I'm hungry.
+swaf|swaf|soif|thirsty
+fre|fʁe|fré|cold / fresh
+dilo|dilo|dilo|water
+diri|diʁi|diri|rice
+dipin|dipɛ̃|dipain|bread
+kari|kaʁi|kari|curry
+dite|dite|dité|tea
+kafe|kafe|kafé|coffee
+lasam|lasam|lassame|room / bedroom
+lili|lili|lili|bed
+lakwizinn|lakwizin|lakouizine|kitchen
+laport|lapɔʁt|laportte|door
+latab|latab|latabe|table
+lakle|lakle|laklé|key
+lalimier|lalimjɛʁ|lalimièr|light
+portab|pɔʁtab|portabe|mobile phone
+telefonn|telefɔn|téléfonne|phone / to phone
+mesaz|mesaz|méssaze|message
+madam|madam|madame|wife / woman / Mrs
+misie|misje|missié|man / sir / Mr
+fam|fam|fame|woman / wife
+zom|zɔm|zome|man
+garson|ɡaʁsɔ̃|garson|boy / son
+tifi|tifi|tifi|girl / daughter
+bebe|bebe|bébé|baby / babe
+mama|mama|mama|mum / mother
+papa|papa|papa|dad / father
+frer|fʁɛʁ|frèr|brother
+ser|sɛʁ|sèr|sister / expensive
+fami|fami|fami|family
+kamarad|kamaʁad|camarade|friend
+lami|lami|lami|friend
+kopin|kopɛ̃|kopin|girlfriend / friend
+leker|lekɛʁ|lékèr|heart / darling
+lamour|lamuʁ|lamour|love
+cheri|tʃeʁi|tchéri|darling
+anbrase|ɑ̃bʁase|anbrassé|to kiss / hug
+bizou|bizu|bizou|a kiss / to kiss
+mank|mɑ̃k|manque|to miss / lack
+manke|mɑ̃ke|manké|to miss / lack
+pardon|paʁdɔ̃|pardon|sorry / forgive me
+kontinie|kɔ̃tinje|kontinié|to continue
+koumans|kumɑ̃s|koumansse|to start
+aret|aʁɛt|arètte|to stop
+arive|aʁive|arivé|to arrive / happen
+kit|kit|kitte|to leave (behind)
+lese|lese|léssé|to let / leave alone
+asiz|asiz|assize|to sit
+leve|leve|lévé|to get up / lift
+kouse|kuse|koussé|to lie down / go to bed
+reveye|ʁeveje|révéyé|to wake up
+benye|benje|bényé|to bathe / shower
+abiye|abije|abiyé|to get dressed
+ouver|uvɛʁ|ouvèr|to open
+ferm|fɛʁm|fèrme|to close
+port|pɔʁt|portte|to carry / wear
+amenn|amɛn|amène|to bring (along)
+anvoy|ɑ̃vɔj|anvoye|to send
+demann|deman|démanne|to ask
+reponn|ʁepɔn|réponne|to answer
+esplik|ɛsplik|èsplique|to explain
+konte|kɔ̃te|konté|to count / count on
+lir|liʁ|lir|to read
+ekrir|ekʁiʁ|ékrir|to write
+aprann|apʁan|apranne|to learn
+ansegne|ɑ̃sɛɡne|anssègné|to teach
+zwe|zwe|zoué|to play
+riye|ʁije|riyé|to laugh
+plore|ploʁe|ploré|to cry
+kriye|kʁije|kriyé|to shout / call
+lager|laɡɛʁ|laguèr|to fight / argue
+dispite|dispite|dispité|to quarrel
+trakase|tʁakase|trakassé|to worry
+anvi|ɑ̃vi|anvi|to want / feel like|Mo anvi dormi = I feel like sleeping.
+per|pɛʁ|pèr|afraid / scared
+tris|tʁis|trisse|sad
+fache|fatʃe|fatché|angry
+kontante|kɔ̃tɑ̃te|kontanté|to please / satisfy
+zalou|zalu|zalou|jealous
+ere|eʁe|éré|happy / glad
+gayar|ɡajaʁ|gayar|great / cool
+pare|paʁe|paré|ready
+dimal|dimal|dimal|pain|Mo gagn dimal = it hurts.
+lazourne|lazuʁne|lazourné|day (daytime)
+gramatin|ɡʁamatɛ̃|gramatin|morning
+apremidi|apʁemidi|aprémidi|afternoon
+#Words 251–500
+aswar|aswaʁ|asoir|evening
+lanwit|lɑ̃wit|lanouitte|night
+semenn|semɛn|sémène|week
+lane|lane|lané|year
+minit|minit|minitte|minute
+boner|bonɛʁ|bonèr|early
+tar|taʁ|tar|late
+detanzantan|detɑ̃zɑ̃tɑ̃|détanzantan|sometimes
+touletan|tultɑ̃|toultan|always
+touzour|tuzuʁ|touzour|always / still
+zame|zame|zamé|never
+depi|depi|dépi|since / from
+ziska|ziska|ziska|until / up to
+pandan|pɑ̃dɑ̃|pandan|during / while
+san|sɑ̃|san|without / hundred
+deor|deɔʁ|déor|outside
+andan|ɑ̃dɑ̃|andan|inside
+devan|devɑ̃|dévan|in front (of)
+deryer|deʁjɛʁ|déryèr|behind
+akote|akote|akoté|next to
+pre|pʁe|pré|near
+lwin|lwɛ̃|louin|far
+laba|laba|laba|over there
+partou|paʁtu|partou|everywhere
+lao|lao|lao|up / above
+anba|ɑ̃ba|anba|under / below
+ant|ɑ̃t|antte|between
+premie|pʁemje|prémié|first
+dernie|dɛʁnje|dèrnié|last
+de|de|dé|two
+trwa|tʁwa|trois|three
+kat|kat|quatte|four
+sink|sɛ̃k|cinq|five
+sis|sis|cisse|six
+set|sɛt|cette|seven
+wit|wit|huitte|eight
+nef|nɛf|neuf|nine
+dis|dis|disse|ten
+vin|vɛ̃|vin|twenty
+mil|mil|mil|thousand
+enn lot|ɛn lɔt|ène lotte|another (one)
+toulede|tulede|toulédé|both
+tou dimounn|tu dimun|tou dimoune|everyone
+sakenn|sakɛn|sakène|each one
+okenn|okɛn|okène|any / none
+plizir|pliziʁ|plizir|several
+detrwa|detʁwa|détroi|a few (two or three)
+boukou|buku|boukou|a lot / many
+enn pe|ɛn pe|ène pé|a bit
+ditou|ditu|ditou|at all
+kote|kote|koté|side / place / where
+pli|pli|pli|more / any more|Mo pa le pli = I don't want any more.
+mwins|mwɛ̃s|mouinsse|less
+osi|osi|ossi|also / too
+sinon|sinɔ̃|sinon|otherwise
+donk|dɔ̃k|donque|so / therefore
+akoz|akɔz|akoze|because of
+manyer|manjɛʁ|manyèr|way / manner
+ki fer|ki fɛʁ|ki fèr|why / how come
+ki zafer|ki zafɛʁ|ki zafèr|what's wrong? / why?
+ki kalite|ki kalite|ki kalité|what kind of
+kouma dir|kuma diʁ|kouma dir|as if / like
+kisannla|kisanla|kissanla|who
+komie|komje|komié|how much / how many
+kalite|kalite|kalité|kind / sort / quality
+latet|latɛt|latètte|head
+lizye|lizje|lizyé|eye(s)
+labous|labus|labousse|mouth
+lamin|lamɛ̃|lamin|hand
+lipie|lipje|lipié|foot / leg
+vant|vɑ̃t|vantte|belly
+anfin|ɑ̃fɛ̃|anfin|anyway / well
+ledo|ledo|lédo|back
+lekor|lekɔʁ|lékor|body
+seve|seve|sévé|hair
+figir|fiɡiʁ|figuir|face
+nene|nene|néné|nose
+zorey|zoʁɛj|zoreille|ear
+kanmem|kɑ̃mɛm|kanmème|anyway / even so
+ledan|ledɑ̃|lédan|tooth / teeth
+lavian|lavjɑ̃|lavian|meat
+poul|pul|poul|chicken / hen
+pwason|pwasɔ̃|poisson|fish
+dizef|dizɛf|dizèf|egg
+legim|leɡim|léguime|vegetables
+presk|pʁɛsk|prèsque|almost
+fri|fʁi|fri|fruit
+dile|dile|dilé|milk
+disik|disik|dissique|sugar
+disel|disɛl|dissèl|salt
+lwil|lwil|louil|oil
+lasos|lasɔs|lassosse|sauce
+sirtou|siʁtu|sirtou|especially
+lasoup|lasup|lassoupe|soup
+gato|ɡato|gato|cake / biscuit
+dine|dine|diné|lunch
+soupe|supe|soupé|dinner
+dezennen|dezɛnɛn|dézèneèn|breakfast
+kwi|kwi|koui|cooked
+seleman|selemɑ̃|séléman|only
+fer manze|fɛʁ mɑ̃ze|fèr manzé|to cook
+lavesel|lavesɛl|lavéssèl|dishes
+linz|lɛ̃z|linze|clothes / laundry
+lasiet|lasjɛt|lassiètte|plate
+ver|vɛʁ|vèr|glass / green
+tas|tas|tasse|cup
+meyer|mejɛʁ|méyèr|better / best
+kwiyer|kwijɛʁ|kouiyèr|spoon
+fourset|fuʁsɛt|foursètte|fork
+kouto|kuto|kouto|knife
+kaserol|kaseʁɔl|kassérol|pot / saucepan
+reso|ʁeso|résso|gas stove
+frizider|fʁizidɛʁ|frizidèr|fridge
+pir|piʁ|pir|worse
+televizion|televizjɔ̃|télévizion|television
+sofa|sofa|sofa|sofa
+sez|sɛz|sèze|chair / sixteen
+lafnet|lafnɛt|lafnètte|window
+salon|salɔ̃|salon|living room
+twalet|twalɛt|toilètte|toilet
+normal|nɔʁmal|normal|normal
+douss|duss|doussse|shower
+savon|savɔ̃|savon|soap
+servyet|sɛʁvjɛt|sèrvyètte|towel
+zardin|zaʁdɛ̃|zardin|garden
+lakour|lakuʁ|lakour|yard
+loto|loto|loto|car
+sanble|sɑ̃ble|sanblé|to seem / look like
+bis|bis|bisse|bus
+larout|laʁut|laroutte|road
+lavil|lavil|laville|town / city
+laboutik|labutik|laboutique|shop
+bazar|bazaʁ|bazar|market
+lopital|lopital|lopital|hospital
+repete|ʁepete|répété|to repeat
+lekol|lekɔl|lécolle|school
+biro|biʁo|biro|office
+lavi|lavi|lavi|life
+lasante|lasɑ̃te|lassanté|health
+problem|pʁoblɛm|problème|problem
+rezon|ʁezɔ̃|rézon|reason / right|To ena rezon = you're right.
+fier|fjɛʁ|fièr|proud
+kestion|kɛstjɔ̃|kèstion|question
+repons|ʁepɔ̃s|réponsse|answer
+lide|lide|lidé|idea
+laverite|laveʁite|lavérité|the truth
+manti|mɑ̃ti|manti|to lie / a lie
+sekre|sekʁe|sékré|secret
+zene|zene|zéné|embarrassed / bothered
+kado|kado|kado|gift
+promes|pʁomɛs|promèsse|promise
+konfians|kɔ̃fjɑ̃s|konfiansse|trust
+maryaz|maʁjaz|maryaze|wedding / marriage
+marye|maʁje|maryé|to marry / married
+fianse|fjɑ̃se|fianssé|fiancé(e)
+inkiet|ɛ̃kjɛt|inkiètte|worried
+anniverser|anivɛʁsɛʁ|anneivèrsèr|birthday / anniversary
+ansam|ɑ̃sam|anssame|together
+tousel|tusɛl|toussèl|alone
+vwazin|vwazɛ̃|voizin|neighbour
+paran|paʁɑ̃|paran|parents / relatives
+tonton|tɔ̃tɔ̃|tonton|uncle
+prese|pʁese|préssé|in a hurry
+tantinn|tɑ̃tin|tantine|aunt
+kouzin|kuzɛ̃|kouzin|cousin
+granmama|ɡʁɑ̃mama|granmama|grandmother
+granpapa|ɡʁɑ̃papa|granpapa|grandfather
+sante|sɑ̃te|santé|to sing
+danse|dɑ̃se|danssé|to dance
+anretar|ɑ̃ʁetaʁ|anrétar|late (running behind)
+vizite|vizite|vizité|to visit
+zwenn|zwɛn|zouène|to meet
+invite|ɛ̃vite|invité|to invite
+pase|pase|passé|to pass / spend (time) / happen
+viv|viv|vive|to live (one's life)
+mor|mɔʁ|mor|to die / dead
+tansion|tɑ̃sjɔ̃|tanssion|careful!
+ne|ne|né|to be born
+grandi|ɡʁɑ̃di|grandi|to grow up
+deside|deside|déssidé|to decide
+swazir|swaziʁ|soizir|to choose
+prefere|pʁefeʁe|préféré|to prefer
+deteste|detɛste|détèsté|to hate
+zistwar|zistwaʁ|zistoir|story
+pardonn|paʁdɔn|pardonne|to forgive
+remersie|ʁemɛʁsje|rémèrsié|to thank
+promet|pʁomɛt|promètte|to promise
+kasiet|kasjɛt|kassiètte|to hide
+perdi|pɛʁdi|pèrdi|to lose / get lost
+sanze|sɑ̃ze|sanzé|to change
+lapel|lapɛl|lapèl|(phone) call
+bouze|buze|bouzé|to move
+tom|tɔm|tome|to fall
+kouri|kuʁi|kouri|to run
+sote|sote|soté|to jump
+tous|tus|tousse|to touch
+santi|sɑ̃ti|santi|to smell / feel
+nimero|nimeʁo|niméro|number
+goute|ɡute|gouté|to taste
+tini|tini|tini|to hold
+pous|pus|pousse|to push
+lans|lɑ̃s|lansse|to throw
+ramase|ʁamase|ramassé|to pick up
+servi|sɛʁvi|sèrvi|to use
+laz|laz|laze|age
+netway|netwaj|nétoiille|to clean
+balye|balje|balyé|to sweep
+ranze|ʁɑ̃ze|ranzé|to tidy / fix
+kas|kas|kasse|to break
+repare|ʁepaʁe|réparé|to repair
+mars|maʁs|marsse|March / to walk
+lakoler|lakolɛʁ|lakolèr|anger
+dibout|dibut|diboutte|standing
+kout|kut|koutte|to cost
+vann|van|vanne|to sell
+depans|depɑ̃s|dépansse|to spend (money)
+okip|okip|okipe|to take care of / handle
+partaz|paʁtaz|partaze|to share
+bri|bʁi|bri|noise
+prete|pʁete|prété|to lend
+rakonte|ʁakɔ̃te|rakonté|to tell (a story)
+rann|ʁan|ranne|to give back
+rekonet|ʁekonɛt|rékonètte|to recognize
+remarke|ʁemaʁke|rémarké|to notice
+respekte|ʁɛspɛkte|rèspèkté|to respect
+lavwa|lavwa|lavoi|voice
+reysi|ʁɛjsi|rèysi|to succeed / manage
+souri|suʁi|souri|to smile
+badine|badine|badiné|to joke / tease
+zete|zete|zété|to throw away
+tegn|tɛɡn|tègn|to switch off
+alim|alim|alime|to switch on / light
+sourir|suʁiʁ|sourir|smile
+repase|ʁepase|répassé|to iron
+koupe|kupe|koupé|to cut
+melanz|melɑ̃z|mélanze|to mix
+bouyi|buji|bouyi|to boil
+sofe|sofe|sofé|to heat up
+sere|seʁe|séré|to squeeze / tighten
+trompe|tʁɔmpe|trompé|to cheat / deceive
+rakros|ʁakʁɔs|rakrosse|to hang up (phone)
+retourne|ʁetuʁne|rétourné|to go back / come back
+desann|desan|déssanne|to go down / get off
+monte|mɔ̃te|monté|to go up / get on
+roule|ʁule|roulé|to drive / roll
+tir|tiʁ|tir|to take off / remove / pull
+separe|sepaʁe|séparé|to separate / split up
+lafreyer|lafʁejɛʁ|lafréyèr|fear
+lazwa|lazwa|lazoi|joy
+lapenn|lapɛn|lapène|trouble / effort|Pa vo lapenn = it's not worth it.
+#Words 501–1000
+strese|stʁese|stréssé|stressed
+kalm|kalm|kalme|calm
+nerve|nɛʁve|nèrvé|annoyed / on edge
+dezord|dezɔʁd|dézorde|mess
+etone|etone|étoné|surprised
+bizar|bizaʁ|bizar|weird
+drol|dʁɔl|drol|funny / strange
+zanti|zɑ̃ti|zanti|kind / nice
+mesan|mesɑ̃|méssan|mean / nasty
+seryez|seʁjɛz|séryèze|serious
+zouzou|zuzu|zouzou|toy
+inportan|ɛ̃pɔʁtɑ̃|inportan|important
+posib|posib|possibe|possible
+diferan|difeʁɑ̃|diféran|different
+parey|paʁɛj|pareille|the same / alike
+fasil|fasil|fassil|easy
+difisil|difisil|difissil|difficult
+remed|ʁemɛd|rémède|medicine / remedy
+long|lɔ̃ɡ|longue|long
+kourt|kuʁt|kourtte|short
+lour|luʁ|lour|heavy
+leze|leze|lézé|light (weight)
+prop|pʁɔp|prope|clean
+sal|sal|sal|dirty
+fou|fu|fou|crazy
+fos|fɔs|fosse|false / wrong
+lede|lede|lédé|ugly
+ris|ʁis|risse|rich
+pov|pɔv|pove|poor
+gras|ɡʁas|grasse|fat
+mens|mɛns|mènsse|thin
+trankil|tʁɑ̃kil|trankil|quiet / calm
+for|fɔʁ|for|strong / loud
+feb|fɛb|fèbe|weak
+mou|mu|mou|soft
+dou|du|dou|sweet / gentle
+sale|sale|salé|salty
+pike|pike|piké|spicy (hot)
+espere|ɛspeʁe|èspéré|to hope
+vid|vid|vide|empty
+kri|kʁi|kri|raw
+sek|sɛk|sèque|dry
+mouye|muje|mouyé|wet
+zenn|zɛn|zène|young
+rouz|ʁuz|rouze|red
+rant|ʁɑ̃t|rantte|to enter
+ble|ble|blé|blue
+zonn|zɔn|zonne|yellow
+nwar|nwaʁ|noir|black
+blan|blɑ̃|blan|white
+gri|ɡʁi|gri|grey
+roz|ʁɔz|roze|pink
+telman|tɛlmɑ̃|tèlman|so much
+marron|maʁʁɔ̃|marron|brown
+dokter|dɔktɛʁ|doktèr|doctor
+profeser|pʁofesɛʁ|proféssèr|teacher
+patron|patʁɔ̃|patron|boss
+lapolis|lapolis|lapolisse|police
+sofer|sofɛʁ|sofèr|driver
+apepre|apepʁe|apépré|about / roughly
+pei|pei|péi|country
+lemond|lemɔ̃d|lémonde|the world / people
+lalang|lalɑ̃ɡ|lalangue|language / tongue
+morisien|moʁisjɛ̃|morissien|Mauritian
+moris|moʁis|morisse|Mauritius
+angle|ɑ̃ɡle|anglé|English (language)
+bolom|bolɔm|bolome|guy / old man
+franse|fʁɑ̃se|franssé|French (language)
+liv|liv|live|book
+papie|papje|papié|paper
+plim|plim|plime|pen
+foto|foto|foto|photo
+lamizik|lamizik|lamizique|music
+fot|fɔt|fotte|fault / mistake
+film|film|filme|film
+lafiev|lafjɛv|lafiève|fever
+lagrip|laɡʁip|lagripe|flu
+lafarinn|lafaʁin|lafarine|flour
+diber|dibɛʁ|dibèr|butter
+fromaz|fʁomaz|fromaze|cheese
+lakoz|lakɔz|lakoze|cause / reason
+labier|labjɛʁ|labièr|beer
+divin|divɛ̃|divin|wine
+zi|zi|zi|juice
+mine|mine|miné|noodles
+farata|faʁata|farata|flatbread (farata)
+dolpouri|dɔlpuʁi|dolpouri|dholl puri
+zelev|zelɛv|zélève|pupil / student
+rougay|ʁuɡaj|rougaille|rougaille (tomato stew)
+satini|satini|satini|chutney
+briani|bʁjani|briani|biryani
+gato piman|ɡato pimɑ̃|gato piman|chilli fritters
+banann|banan|bananne|banana
+mang|mɑ̃ɡ|mangue|mango
+devwar|devwaʁ|dévoir|homework
+zoranz|zoʁɑ̃z|zoranze|orange
+sitron|sitʁɔ̃|sitron|lemon / lime
+koko|koko|koko|coconut
+pomdamour|pɔmdamuʁ|pomdamour|tomato
+pomdeter|pɔmdetɛʁ|pomdétèr|potato
+zonion|zonjɔ̃|zonion|onion
+lapey|lapɛj|lapeille|pay / salary
+lay|laj|laille|garlic
+piman|pimɑ̃|piman|chilli
+karot|kaʁɔt|karotte|carrot
+zariko|zaʁiko|zariko|beans
+mayi|maji|mayi|corn
+pistas|pistas|pistasse|peanuts
+faktir|faktiʁ|faktir|bill
+bwat|bwat|boitte|box / tin
+boutey|butɛj|bouteille|bottle
+lasandel|lasɑ̃dɛl|lassandèl|candle
+alimet|alimɛt|alimètte|matches
+sizo|sizo|sizo|scissors
+lakol|lakɔl|lakol|glue
+vizit|vizit|vizitte|visit
+matla|matla|matla|mattress
+kousin|kusɛ̃|koussin|cushion
+dra|dʁa|dra|bedsheet
+zoreye|zoʁeje|zoréyé|pillow
+kouvertir|kuvɛʁtiʁ|kouvèrtir|blanket
+rido|ʁido|rido|curtain
+sezon|sezɔ̃|sézon|season
+tapi|tapi|tapi|mat / carpet
+larmwar|laʁmwaʁ|larmoir|wardrobe
+tirwar|tiʁwaʁ|tiroir|drawer
+etazer|etazɛʁ|étazèr|shelf
+vantilater|vɑ̃tilatɛʁ|vantilatèr|fan
+lalanp|lalɑ̃p|lalanpe|lamp
+lafin|lafɛ̃|lafin|the end
+priz|pʁiz|prize|socket / plug
+sarzer|saʁzɛʁ|sarzèr|charger
+batri|batʁi|batri|battery
+ordinater|ɔʁdinatɛʁ|ordinatèr|computer
+rezo|ʁezo|rézo|signal / network
+miray|miʁaj|miraille|wall
+lespwar|lɛspwaʁ|lèspoir|hope
+plafon|plafɔ̃|plafon|ceiling
+later|latɛʁ|latèr|floor / ground
+lesel|lesɛl|léssèl|ladder
+leskalie|lɛskalje|lèskalié|stairs
+balkon|balkɔ̃|balkon|balcony
+lagaraz|laɡaʁaz|lagaraze|garage
+bondie|bɔ̃dje|bondié|God
+pisinn|pisin|pissine|swimming pool
+bisiklet|bisiklɛt|bissiklètte|bicycle
+taksi|taksi|taksi|taxi
+avion|avjɔ̃|avion|plane
+bato|bato|bato|boat
+lagar|laɡaʁ|lagar|bus station
+supermarse|supɛʁmaʁse|supèrmarsé|supermarket
+farmasi|faʁmasi|farmassi|pharmacy
+labank|labɑ̃k|labanque|bank
+park|paʁk|parque|park
+lakanpagn|lakɑ̃paɡn|lakanpagn|countryside
+lamontagn|lamɔ̃taɡn|lamontagn|mountain
+larivier|laʁivjɛʁ|larivièr|river
+lamer|lamɛʁ|lamère|sea
+laplaz|laplaz|laplaze|beach
+legliz|leɡliz|léglize|church
+soley|solɛj|soleille|sun
+lalinn|lalin|laline|moon
+lapli|lapli|lapli|rain
+divan|divɑ̃|divan|wind
+lasaler|lasalɛʁ|lassalèr|heat
+siklonn|siklɔn|siklonne|cyclone
+pie|pje|pié|tree
+fler|flɛʁ|flèr|flower
+lerb|lɛʁb|lèrbe|grass
+ros|ʁɔs|rosse|stone / rock
+lisien|lisjɛ̃|lissien|dog
+sat|sat|satte|cat
+zwazo|zwazo|zoizo|bird
+lapin|lapɛ̃|lapin|rabbit
+koson|kosɔ̃|kosson|pig
+bef|bɛf|bèf|cow / ox
+kabri|kabʁi|kabri|goat
+lezar|lezaʁ|lézar|lizard
+moustik|mustik|moustique|mosquito
+ravet|ʁavɛt|ravètte|cockroach
+fourmi|fuʁmi|fourmi|ant
+mous|mus|mousse|fly
+krab|kʁab|krabe|crab
+sourit|suʁit|souritte|mouse
+kok|kɔk|koque|rooster
+lindi|lɛ̃di|lindi|Monday
+mardi|maʁdi|mardi|Tuesday
+merkredi|mɛʁkʁedi|mèrkrédi|Wednesday
+zedi|zedi|zédi|Thursday
+vandredi|vɑ̃dʁedi|vandrédi|Friday
+samdi|samdi|samdi|Saturday
+dimans|dimɑ̃s|dimansse|Sunday
+vakans|vakɑ̃s|vakansse|holidays
+konze|kɔ̃ze|konzé|holiday / day off
+moman|momɑ̃|moman|moment
+segonn|seɡɔn|ségonne|second
+apredemin|apʁedemɛ̃|aprédémin|the day after tomorrow
+avanyer|avanjɛʁ|avanyèr|the day before yesterday
+onz|ɔ̃z|onze|eleven
+douz|duz|douze|twelve
+trez|tʁɛz|trèze|thirteen
+katorz|katɔʁz|katorze|fourteen
+kenz|kɛnz|kènze|fifteen
+disset|dissɛt|dissètte|seventeen
+dizwit|dizwit|dizouitte|eighteen
+diznef|diznɛf|diznèf|nineteen
+trant|tʁɑ̃t|trantte|thirty
+karant|kaʁɑ̃t|karantte|forty
+sinkant|sɛ̃kɑ̃t|sinkantte|fifty
+swasant|swasɑ̃t|soissantte|sixty
+katrevin|katʁevɛ̃|katrévin|eighty
+zero|zeʁo|zéro|zero
+dezyem|dezjɛm|dézyème|second (2nd)
+lamwatie|lamwatje|lamoitié|half
+agos|aɡɔs|agosse|left
+drwat|dʁwat|droitte|right
+lebra|lebʁa|lébra|arm
+ledwa|ledwa|lédoi|finger
+zepol|zepɔl|zépol|shoulder
+likou|liku|likou|neck
+zenou|zenu|zénou|knee
+lapo|lapo|lapo|skin
+disan|disɑ̃|dissan|blood
+dezer|dezɛʁ|dézèr|dessert
+resto|ʁɛsto|rèsto|restaurant
+plat|plat|platte|dish
+labwason|labwasɔ̃|laboisson|drink
+gouter|ɡutɛʁ|goutèr|snack
+ziromon|ziʁomɔ̃|ziromon|pumpkin
+patat|patat|patatte|sweet potato
+manyok|manjɔk|manyoque|cassava
+kokom|kokɔm|kokome|cucumber
+bringel|bʁɛ̃ɡɛl|bringuèl|aubergine
+lalo|lalo|lalo|okra
+sou|su|sou|cabbage
+ananas|ananas|ananasse|pineapple
+papay|papaj|papaille|papaya
+letchi|lɛttʃi|lèttchi|lychee
+sokola|sokola|sokola|chocolate
+bonbon|bɔ̃bɔ̃|bonbon|sweets
+glas|ɡlas|glasse|mirror / ice
+romantik|ʁomɑ̃tik|romantique|romantic
+bofrer|bofʁɛʁ|bofrèr|brother-in-law
+beleser|belesɛʁ|béléssèr|sister-in-law
+boper|bopɛʁ|bopèr|father-in-law
+belmer|bɛlmɛʁ|bèlmèr|mother-in-law
+neve|neve|névé|nephew
+nies|njɛs|nièsse|niece
+anbras|ɑ̃bʁas|anbrasse|a hug
+fidel|fidɛl|fidèl|faithful
+onte|ɔ̃te|onté|ashamed
+timid|timid|timide|shy
+konfian|kɔ̃fjɑ̃|konfian|confident
+pasians|pasjɑ̃s|passiansse|patience
+soulaze|sulaze|soulazé|relieved
+deprime|depʁime|déprimé|depressed
+dekouraze|dekuʁaze|dékourazé|discouraged
+kontrarie|kɔ̃tʁaʁje|kontrarié|to upset
+boude|bude|boudé|to sulk
+anmerde|ɑ̃mɛʁde|anmèrdé|to bother / annoy
+ennwiye|ɛnwije|èneouiyé|to bore / be bored
+gate|ɡate|gaté|to spoil
+pinse|pɛ̃se|pinssé|to pinch
+tap|tap|tape|to slap / type
+soufle|sufle|souflé|to blow
+fane|fane|fané|to hang out (laundry)
+rakomode|ʁakomode|rakomodé|to patch up / mend
+konfese|kɔ̃fese|konféssé|to confess
+verifie|veʁifje|vérifié|to check
+kontrol|kɔ̃tʁɔl|kontrol|to check / control
+oblize|oblize|oblizé|to force / oblige
+permet|pɛʁmɛt|pèrmètte|to allow
+defann|defan|défanne|to forbid / defend
+konsey|kɔ̃sɛj|konsseille|to advise
+dekouver|dekuvɛʁ|dékouvèr|to discover
+reflesi|ʁeflesi|réfléssi|to think it over
+rate|ʁate|raté|to miss (a bus, a chance)
+rande-vou|ʁɑ̃de vu|randé vou|date / appointment
+zournal|zuʁnal|zournal|newspaper
+let|lɛt|lètte|letter
+kart|kaʁt|kartte|card
+kaye|kaje|kayé|notebook
+pake|pake|paké|packet / parcel
+lakord|lakɔʁd|lakorde|rope / string
+klou|klu|klou|nail
+marto|maʁto|marto|hammer
+kadna|kadna|kadna|padlock
+moustiker|mustikɛʁ|moustikèr|mosquito net
+lavabo|lavabo|lavabo|sink
+tiyo|tijo|tiyo|tap / pipe
+poubel|pubɛl|poubèl|bin
+bros|bʁɔs|brosse|to brush
+dantifris|dɑ̃tifʁis|dantifrisse|toothpaste
+linet|linɛt|linètte|glasses
+sapo|sapo|sapo|hat
+soulie|sulje|soulié|shoes
+pantalon|pɑ̃talɔ̃|pantalon|trousers
+simiz|simiz|simize|shirt
+rob|ʁɔb|robe|dress
+short|sɔʁt|shortte|shorts
+fotey|fotɛj|foteille|armchair
+fourno|fuʁno|fourno|oven
+bol|bɔl|bol|bowl
+lesans|lesɑ̃s|léssansse|petrol
+lestasion|lɛstasjɔ̃|lèstassion|petrol station
+lapos|lapɔs|laposse|post office
+sinema|sinema|sinéma|cinema
+nouvel|nuvɛl|nouvèl|news
+listwar|listwaʁ|listoir|story
+diplom|diplɔm|diplome|diploma
+lezame|lezame|lézamé|exam
+kolez|kolɛz|kolèze|secondary school
+liniversite|linivɛʁsite|linivèrsité|university
+lakann|lakan|lakanne|sugar cane
+lorz|lɔʁz|lorze|storm
+tonner|tɔnɛʁ|tonneèr|thunder
+lekler|leklɛʁ|léklèr|lightning
+lapousier|lapusjɛʁ|lapoussièr|dust
+bravo|bʁavo|bravo|well done!
+salam|salam|salame|hi / bye (casual)
+wala|wala|oila|there you go
+Orevwar|oʁevwaʁ|orévoir|Goodbye
+Silvouple|silvuple|silvouplé|Please
+Bonswar|bɔ̃swaʁ|bonsoir|Good evening
+sa-la|sa la|sa la|that one
+-la|la|la|the (after the noun)|Lisien-la = the dog.
+akonpagn|akɔ̃paɡn|akonpagn|to go with
+aksepte|aksɛpte|aksèpté|to accept
+abandone|abɑ̃done|abandoné|to give up
+imazine|imazine|imaziné|to imagine
+kalkile|kalkile|kalkilé|to calculate / think about
+protez|pʁotɛz|protèze|to protect
+rasir|ʁasiʁ|rassir|to reassure
+konstrir|kɔ̃stʁiʁ|konstrir|to build
+brile|bʁile|brilé|to burn
+frape|fʁape|frapé|to knock / hit
+gaspiye|ɡaspije|gaspiyé|to waste
+ronfle|ʁɔ̃fle|ronflé|to snore
+sove|sove|sové|to save / run away
+soufer|sufɛʁ|soufèr|to suffer
+sonn|sɔn|sonne|to ring
+tranble|tʁɑ̃ble|tranblé|to shake / shiver
+vey|vɛj|veille|to watch over / stay up
+vole|vole|volé|to steal / fly
+vomi|vomi|vomi|to vomit
+demenaze|demenaze|déménazé|to move house
+diskite|diskite|diskité|to discuss / chat
+prepare|pʁepaʁe|préparé|to prepare
+plante|plɑ̃te|planté|to plant
+kares|kaʁɛs|karèsse|to caress / cuddle
+lavites|lavitɛs|lavitèsse|speed
+lafors|lafɔʁs|laforsse|strength
+okontrer|okɔ̃tʁɛʁ|okontrèr|on the contrary
+otan|otɑ̃|otan|as much
+apel|apɛl|apèl|to call / be called|Mo apel Anna = my name is Anna.
+kone|kone|koné|to know (long form)|Mo pa kone = I don't know.
+koze|koze|causé|to talk / speak|Short form: koz. Koz kreol = speak Creole.
+ekzanp|ɛkzɑ̃p|èkzanpe|example
+pou vre|pu vʁe|pou vré|for real / seriously
+labitid|labitid|labitide|habit|Mo ena labitid = I'm used to it.
+lafet|lafɛt|lafètte|party / celebration
+fet|fɛt|fètte|party / to celebrate
+pwen|pwɛn|pouèn|point / dot
+fason|fasɔ̃|fasson|way / manner|Dan sa fason-la = in that way.
+dal|dal|dal|lentils (dal)
+rev|ʁɛv|rève|dream
+pri|pʁi|pri|price
+sans|sɑ̃s|sansse|luck / chance
+kouran|kuʁɑ̃|kouran|electricity / current
+gou|ɡu|gou|taste
+repoze|ʁepoze|répozé|to rest
+reve|ʁeve|révé|to dream
+zoure|zuʁe|zouré|to scold / swear at
+oranz|oʁɑ̃z|oranze|orange (colour)
+salad|salad|salade|salad
+zetwal|zetwal|zétoil|star
+divorse|divɔʁse|divorsé|to divorce
+swasann-dis|swasan dis|soissanne disse|seventy
+katrevin-dis|katʁevɛ̃ dis|katrévin disse|ninety
+zanvie|zɑ̃vje|zanvié|January
+fevriye|fevʁije|févriyé|February
+avril|avʁil|avril|April
+zin|zɛ̃|zin|June
+zilye|zilje|zilyé|July
+out|ut|outte|August
+septam|sɛptam|sèptame|September
+oktob|ɔktɔb|oktobe|October
+novam|novam|novame|November
+desam|desam|déssame|December
+kamaron|kamaʁɔ̃|kamaron|freshwater prawns
+ourit|uʁit|ouritte|octopus
+plito|plito|plito|rather
+direk|diʁɛk|dirèque|directly / straight
+zisteman|zistemɑ̃|zistéman|exactly / that's why
+egzakteman|ɛɡzaktemɑ̃|ègzaktéman|exactly
+parfe|paʁfe|parfé|perfect
+spesial|spesjal|spéssial|special
+alere|aleʁe|aléré|on time
+ladres|ladʁɛs|ladrèsse|address
+kouler|kulɛʁ|koulèr|colour
+lodor|lodɔʁ|lodor|smell
+regar|ʁeɡaʁ|régar|look / gaze
+lanvi|lɑ̃vi|lanvi|desire / craving
+konpliman|kɔ̃plimɑ̃|konpliman|compliment
+dodo|dodo|dodo|sleep (to a child) / dodo
+blese|blese|bléssé|injured / to hurt
+lestoma|lɛstoma|lèstoma|stomach
+lagorz|laɡɔʁz|lagorze|throat
+kouyon|kujɔ̃|kouyon|silly / idiot (rude)
+fatigan|fatiɡɑ̃|fatigan|tiring
+interesan|ɛ̃teʁesɑ̃|intéréssan|interesting
+doute|dute|douté|to doubt
+kalme|kalme|kalmé|to calm down
+ofer|ofɛʁ|ofèr|to offer
+resevwar|ʁesevwaʁ|réssévoir|to receive
+kontakte|kɔ̃takte|kontakté|to contact
+ranpli|ʁɑ̃pli|ranpli|to fill
+tourn|tuʁn|tourn|to turn
+respir|ʁɛspiʁ|rèspir|to breathe
+kreve|kʁeve|krévé|to burst / be exhausted
+sarze|saʁze|sarzé|to charge / load
+selebre|selebʁe|sélébré|to celebrate
+felisite|felisite|félissité|to congratulate
+konvink|kɔ̃vɛ̃k|konvinque|to convince
+anpes|ɑ̃pɛs|anpèsse|to prevent
+trap|tʁap|trape|to catch / grab
+kouver|kuvɛʁ|kouvèr|to cover
+bat|bat|batte|to beat / hit
+touy|tuj|touille|to kill
+pik|pik|pique|to sting / prick
+sonze|sɔ̃ze|sonzé|to think of / remember
+kwafe|kwafe|koifé|to do (someone's) hair
+teste|tɛste|tèsté|to test / try out
+tradwir|tʁadwiʁ|tradouir|to translate
+zanimo|zanimo|zanimo|animal
+laplas|laplas|laplasse|place / square / space
+landrwa|lɑ̃dʁwa|landroi|place / spot
+vilaz|vilaz|vilaze|village
+kartie|kaʁtje|kartié|neighbourhood
+lari|laʁi|lari|street
+roupi|ʁupi|roupi|rupee
+monnen|mɔnɛn|monneèn|change (coins)
+travayer|tʁavajɛʁ|travayèr|worker
+konesans|konesɑ̃s|konéssansse|acquaintance / knowledge
+lapriyer|lapʁijɛʁ|lapriyèr|prayer
+lafwa|lafwa|lafoi|faith
+liver|livɛʁ|livèr|winter
+lete|lete|lété|summer
+minwi|mɛ̃wi|minoui|midnight
+midi|midi|midi|noon
+milyon|miljɔ̃|milyon|million
+koumansman|kumɑ̃smɑ̃|koumansman|the beginning
+kouraz|kuʁaz|kouraze|courage
+sagrin|saɡʁɛ̃|sagrin|sorrow / grief
+pitie|pitje|pitié|pity
+lafimen|lafimɛn|lafimèn|smoke
+dife|dife|difé|fire
+bout|but|boutte|piece / end
+morso|mɔʁso|morso|piece / bit
+zouti|zuti|zouti|tool
+lamenaz|lamenaz|laménaze|housework
+zanbon|zɑ̃bɔ̃|zanbon|ham
+sosis|sosis|sossisse|sausage
+pom|pɔm|pome|apple
+rezin|ʁezɛ̃|rézin|grapes
+masala|masala|massala|masala
+safran|safʁɑ̃|safran|turmeric
+kotomili|kotomili|kotomili|coriander
+tamaren|tamaʁɛn|tamarèn|tamarind
+lapolitik|lapolitik|lapolitique|politics
+radio|ʁadjo|radio|radio
+internet|ɛ̃tɛʁnɛt|intèrnètte|internet
+video|video|vidéo|video
+sel|sɛl|sèl|only / single
+otour|otuʁ|otour|around
+atraver|atʁavɛʁ|atravèr|through
+kont|kɔ̃t|kontte|against
+selon|selɔ̃|sélon|according to
+malgre|malɡʁe|malgré|despite
+fon|fɔ̃|fon|deep / bottom
+ot|ɔt|otte|high
+ba|ba|ba|low
+larz|laʁz|larze|wide
+solid|solid|solide|solid / strong
+fragil|fʁaɡil|fraguil|fragile
+kar|kaʁ|kar|quarter
+douzenn|duzɛn|douzène|dozen
+kilo|kilo|kilo|kilo
+lit|lit|litte|litre
+labarb|labaʁb|labarbe|beard
+anfas|ɑ̃fas|anfasse|opposite
+bonfam|bɔ̃fam|bonfame|old woman / lady
+leson|lesɔ̃|lésson|lesson
+lerer|leʁɛʁ|lérèr|error / mistake
+loyer|lojɛʁ|loyèr|rent
+siro|siʁo|siro|cordial / syrup
+lapat|lapat|lapatte|dough / paste
+lizinn|lizin|lizine|factory
+sap|sap|sape|to get away / escape
+lasirans|lasiʁɑ̃s|lassiransse|insurance
+#Phrases
+Ki manyer?|ki manje|ki maniè|How are you? / How's it going?|The everyday greeting.
+Mo bien|mo bjɛ̃|mo bien|I'm fine
+Ki nouvel?|ki nuvɛl|ki nouvelle|What's new? / How are you?
+Mersi boukou|mɛʁsi buku|merci boukou|Thank you very much
+Eskiz mwa|ɛskiz mwa|esquize moi|Excuse me / sorry
+Ki to apel?|ki to apɛl|ki to apelle|What's your name? (informal)
+Mo apel…|mo apɛl|mo apelle|My name is…
+Ki ler?|ki lɛʁ|ki lère|What time is it?
+enn tigit|ɛn tiɡit|ène tiguitte|a little
+Mo pa konpran|mo pa kɔ̃pʁɑ̃|mo pas compran|I don't understand
+Koz plis dousman|koz plis dusmɑ̃|cose plisse doussman|Speak more slowly
+Ki sa?|ki sa|ki ça|What's that?
+Komie sa?|komje sa|komié ça|How much is that?
+Kot to res?|kot to ʁɛs|cotte to resse|Where do you live?
+Mo pe aprann kreol|mo pe apʁan kʁeol|mo pé apranne kréol|I'm learning Creole
+Mo kontan twa|mo kɔ̃tɑ̃ twa|mo content toi|I love you / I like you
+Pena problem|pena pʁoblɛm|péna problème|No problem
+Ki to pe fer?|ki to pe fɛʁ|ki to pé faire|What are you doing?
+Mo finn fini|mo fin fini|mo fine fini|I've finished
+ki ena?|ki ena|ki éna|what's up? / what is there?
+ki pase?|ki pase|ki passé|what's happening?
+mo leker|mo lekɛʁ|mo lékèr|my darling (lit. my heart)
+pa kone|pa kone|pa koné|dunno
+mo lamour|mo lamuʁ|mo lamour|my love
+atann enn ti moman|atan ɛn ti momɑ̃|atanne ène ti moman|wait a moment
+pa fer sa|pa fɛʁ sa|pa fèr sa|don't do that
+mo kontan twa boukou|mo kɔ̃tɑ̃ twa buku|mo kontan toi boukou|I love you so much
+ki ler to pou retourne?|ki lɛʁ to pu ʁetuʁne|ki lèr to pou rétourné|what time will you be back?
+bon dimounn|bɔ̃ dimun|bon dimoune|a good person
+to manke mwa|to mɑ̃ke mwa|to manké moi|I miss you
+mo pe al travay|mo pe al tʁavaj|mo pé al travaille|I'm going to work
+mo pans twa|mo pɑ̃s twa|mo pansse toi|I'm thinking of you
+mo finn arive|mo fin aʁive|mo fine arivé|I've arrived
+mo bizin twa|mo bizɛ̃ twa|mo bizin toi|I need you
+mo lor semin|mo lɔʁ semɛ̃|mo lor sémin|I'm on my way
+res ar mwa|ʁɛs aʁ mwa|rèsse ar moi|stay with me
+to'nn manze?|tɔn mɑ̃ze|tonne manzé|have you eaten?
+ki nou pou manze aswar?|ki nu pu mɑ̃ze aswaʁ|ki nou pou manzé asoir|what are we eating tonight?
+ti frer|ti fʁɛʁ|ti frèr|little brother
+pa mal|pa mal|pa mal|not bad
+mo gagn fin|mo ɡaɡn fɛ̃|mo gagn fin|I'm hungry
+bon marse|bɔ̃ maʁse|bon marsé|cheap
+gran ser|ɡʁɑ̃ sɛʁ|gran sèr|big sister
+mo swaf|mo swaf|mo soif|I'm thirsty
+semenn prosenn|semɛn pʁosɛn|sémène prossène|next week
+mo fatige|mo fatiɡe|mo fatigué|I'm tired
+fer mal|fɛʁ mal|fèr mal|to hurt|Mo latet fer mal = my head hurts.
+semenn pase|semɛn pase|sémène passé|last week
+mo pe al dormi|mo pe al dɔʁmi|mo pé al dormi|I'm going to sleep
+mo pe al benye|mo pe al benje|mo pé al bényé|I'm going to shower
+ferm laport|fɛʁm lapɔʁt|fèrme laportte|close the door
+tou drwat|tu dʁwat|tou droitte|straight ahead
+kot mo kamarad|kɔt mo kamaʁad|kotte mo kamarade|at my friend's place
+tegn lalimier|tɛɡn lalimjɛʁ|tègn lalimièr|turn off the light
+travay lakaz|tʁavaj lakaz|travaille lakaze|housework
+alim lalimier|alim lalimjɛʁ|alime lalimièr|turn on the light
+kot lakle?|kɔt lakle|kotte laklé|where's the key?
+pas mwa dilo|pas mwa dilo|passe moi dilo|pass me the water
+ki to anvi fer?|ki to ɑ̃vi fɛʁ|ki to anvi fèr|what do you want to do?
+lekol primer|lekɔl pʁimɛʁ|lékol primèr|primary school
+sorti ansam|sɔʁti ɑ̃sam|sorti anssame|to go out together
+ki to anvi manze?|ki to ɑ̃vi mɑ̃ze|ki to anvi manzé|what do you feel like eating?
+lamer kalm|lamɛʁ kalm|lamèr kalme|calm sea
+to bel|to bɛl|to bèl|you're beautiful
+nou sorti?|nu sɔʁti|nou sorti|shall we go out?
+mo fier ar twa|mo fjɛʁ aʁ twa|mo fièr ar toi|I'm proud of you
+anvi plore|ɑ̃vi ploʁe|anvi ploré|feel like crying
+to kontan?|to kɔ̃tɑ̃|to kontan|do you like it?
+mo regret|mo ʁeɡʁɛt|mo régrètte|I'm sorry
+mo kontan sa|mo kɔ̃tɑ̃ sa|mo kontan sa|I like that
+mo pa kontan sa|mo pa kɔ̃tɑ̃ sa|mo pa kontan sa|I don't like that
+pa ankor|pa ɑ̃kɔʁ|pa ankor|not yet
+pa fache|pa fatʃe|pa fatché|don't be angry
+pa grav|pa ɡʁav|pa grave|never mind / no big deal
+pa zame|pa zame|pa zamé|never
+pa trakase|pa tʁakase|pa trakassé|don't worry
+ti zanfan|ti zɑ̃fɑ̃|ti zanfan|little child
+mersi pou tou|mɛʁsi pu tu|mèrsi pou tou|thanks for everything
+to korek?|to koʁɛk|to korèque|are you OK?
+zanfan gate|zɑ̃fɑ̃ ɡate|zanfan gaté|spoiled child
+zot bien?|zɔt bjɛ̃|zotte bien|are you all well?
+pa bizin|pa bizɛ̃|pa bizin|don't / no need|Pa bizin trakase = don't worry.
+mo pa korek|mo pa koʁɛk|mo pa korèque|I'm not OK
+mo pa kone|mo pa kone|mo pa koné|I don't know
+to ena rezon|to ena ʁezɔ̃|to éna rézon|you're right
+mo kone|mo kone|mo koné|I know
+ti pe|ti pe|ti pé|was …-ing|Mo ti pe dormi = I was sleeping.
+atann mwa|atan mwa|atanne moi|wait for me
+ki to pe dir?|ki to pe diʁ|ki to pé dir|what are you saying?
+ti pou|ti pu|ti pou|would|Mo ti pou vini = I would have come.
+vinn isi|vin isi|vine issi|come here
+repete silvouple|ʁepete silvuple|répété silvouplé|please repeat
+get mwa|ɡɛt mwa|guètte moi|look at me
+sa mem!|sa mɛm|sa mème|exactly! / that's it!
+ekout mwa|ekut mwa|ékoutte moi|listen to me
+pa vre?|pa vʁe|pa vré|isn't it? / right?
+dir mwa|diʁ mwa|dir moi|tell me
+zordi gramatin|zɔʁdi ɡʁamatɛ̃|zordi gramatin|this morning
+vremem?|vʁemɛm|vrémème|really?
+lese mwa|lese mwa|léssé moi|leave me alone
+zordi aswar|zɔʁdi aswaʁ|zordi asoir|this evening / tonight
+pa posib!|pa posib|pa possibe|no way!
+mo la|mo la|mo la|I'm here
+yer aswar|jɛʁ aswaʁ|yèr asoir|last night
+mo pa krwar|mo pa kʁwaʁ|mo pa kroir|I don't think so
+mo pe vini|mo pe vini|mo pé vini|I'm coming
+demin gramatin|demɛ̃ ɡʁamatɛ̃|démin gramatin|tomorrow morning
+mo krwar wi|mo kʁwaʁ wi|mo kroir oui|I think so
+kan to pe vini?|kɑ̃ to pe vini|kan to pé vini|when are you coming?
+tou le zour|tu le zuʁ|tou lé zour|every day
+kifer pa?|kifɛʁ pa|kifèr pa|why not?
+ki to finn fer zordi?|ki to fin fɛʁ zɔʁdi|ki to fine fèr zordi|what did you do today?
+fin semenn|fɛ̃ semɛn|fin sémène|weekend
+pa mo problem|pa mo pʁoblɛm|pa mo problème|not my problem
+bros dan|bʁɔs dɑ̃|brosse dan|toothbrush
+bonn nwit|bɔn nwit|bonne nouitte|good night
+mo pe badine|mo pe badine|mo pé badiné|I'm joking
+dormi bien|dɔʁmi bjɛ̃|dormi bien|sleep well
+bonn zourne|bɔn zuʁne|bonne zourné|have a good day
+bonn fet|bɔn fɛt|bonne fètte|happy birthday / happy holidays
+bonn apeti|bɔn apeti|bonne apéti|enjoy your meal
+lerla mem|lɛʁla mɛm|lèrla mème|right then
+bonn lane|bɔn lane|bonne lané|happy new year
+bon gou|bɔ̃ ɡu|bon gou|tasty
+amize twa|amize twa|amizé toi|have fun
+pa mem|pa mɛm|pa mème|not even
+kot to ete?|kɔt to ete|kotte to été|where are you?
+pa bon|pa bɔ̃|pa bon|not good
+mo dan lakaz|mo dɑ̃ lakaz|mo dan lakaze|I'm at home
+tro bon|tʁo bɔ̃|tro bon|so good
+mo pe al lakaz|mo pe al lakaz|mo pé al lakaze|I'm going home
+mari bon|maʁi bɔ̃|mari bon|really good
+mo lavi|mo lavi|mo lavi|my life (darling)
+to pe vini manze?|to pe vini mɑ̃ze|to pé vini manzé|are you coming to eat?
+pa ditou|pa ditu|pa ditou|not at all
+mo pou twa|mo pu twa|mo pou toi|I'm yours
+manze pare|mɑ̃ze paʁe|manzé paré|food's ready
+to pou mwa|to pu mwa|to pou moi|you're mine
+lav to lamin|lav to lamɛ̃|lave to lamin|wash your hands
+ki to pe fer aswar?|ki to pe fɛʁ aswaʁ|ki to pé fèr asoir|what are you doing tonight?
+pa bliye|pa blije|pa bliyé|don't forget
+to'nn bien dormi?|tɔn bjɛ̃ dɔʁmi|tonne bien dormi|did you sleep well?
+mo pe sorti|mo pe sɔʁti|mo pé sorti|I'm going out
+mo finn reve twa|mo fin ʁeve twa|mo fine révé toi|I dreamt of you
+mo pa pou tar|mo pa pu taʁ|mo pa pou tar|I won't be late
+boukou dimounn|buku dimun|boukou dimoune|lots of people
+to tro zoli|to tʁo zoli|to tro zoli|you're so pretty
+telefonn mwa|telefɔn mwa|téléfonne moi|call me
+to tro bon|to tʁo bɔ̃|to tro bon|you're too kind / so good
+anvoy mwa enn mesaz|ɑ̃vɔj mwa ɛn mesaz|anvoye moi ène méssaze|send me a message
+pa kit mwa|pa kit mwa|pa kitte moi|don't leave me
+ki to pe get?|ki to pe ɡɛt|ki to pé guètte|what are you watching?
+mo pa pou kit twa|mo pa pu kit twa|mo pa pou kitte toi|I won't leave you
+met televizion|mɛt televizjɔ̃|mètte télévizion|put the TV on
+fer mwa konfians|fɛʁ mwa kɔ̃fjɑ̃s|fèr moi konfiansse|trust me
+tegn televizion|tɛɡn televizjɔ̃|tègn télévizion|turn the TV off
+mo pe atann twa|mo pe atan twa|mo pé atanne toi|I'm waiting for you
+to finn trouv mo lakle?|to fin tʁuv mo lakle|to fine trouve mo laklé|have you seen my key?
+pa koz koumsa|pa kɔz kumsa|pa koze koumsa|don't talk like that
+pa ena dipin|pa ena dipɛ̃|pa éna dipin|there's no bread
+nou bizin koze|nu bizɛ̃ koze|nou bizin kozé|we need to talk
+bizin al aste|bizɛ̃ al aste|bizin al asté|we need to go shopping
+mo pa ti rod dir sa|mo pa ti ʁɔd diʁ sa|mo pa ti rode dir sa|I didn't mean that
+ki ler li ete?|ki lɛʁ li ete|ki lèr li été|what time is it?
+anou fer lapes|anu fɛʁ lapɛs|anou fèr lapèsse|let's make up
+li tar|li taʁ|li tar|it's late
+bon ale|bɔ̃ ale|bon alé|alright then / bye
+mo kontan to sourir|mo kɔ̃tɑ̃ to suʁiʁ|mo kontan to sourir|I love your smile
+li boner|li bonɛʁ|li bonèr|it's early
+mo kontan kan to riye|mo kɔ̃tɑ̃ kɑ̃ to ʁije|mo kontan kan to riyé|I love it when you laugh
+fer enn dite|fɛʁ ɛn dite|fèr ène dité|make some tea
+mo pe fer manze|mo pe fɛʁ mɑ̃ze|mo pé fèr manzé|I'm cooking
+sa bon sa!|sa bɔ̃ sa|sa bon sa|that's good!
+dipin mezon|dipɛ̃ mezɔ̃|dipin mézon|homemade bread
+mo kontan to kari|mo kɔ̃tɑ̃ to kaʁi|mo kontan to kari|I love your curry
+nou pou trouve|nu pu tʁuve|nou pou trouvé|we'll see
+pa kone ki pou fer|pa kone ki pu fɛʁ|pa koné ki pou fèr|don't know what to do
+ki problem?|ki pʁoblɛm|ki problème|what's the problem?
+pena nanye|pena nanje|péna nanyé|it's nothing
+mo bien kontan|mo bjɛ̃ kɔ̃tɑ̃|mo bien kontan|I'm really glad
+ena kiken?|ena kikɛn|éna kikèn|is anyone there?
+poul kari|pul kaʁi|poul kari|chicken curry
+mo dakor|mo dakɔʁ|mo dakor|I agree
+pwason fri|pwasɔ̃ fʁi|poisson fri|fried fish
+pa ankor fini|pa ɑ̃kɔʁ fini|pa ankor fini|not finished yet
+diri fri|diʁi fʁi|diri fri|fried rice
+mine bouyi|mine buji|miné bouyi|boiled noodles
+dite dile|dite dile|dité dilé|milk tea
+dilo so|dilo so|dilo so|hot water
+dilo fre|dilo fʁe|dilo fré|cold water
+manze lakaz|mɑ̃ze lakaz|manzé lakaze|home cooking
+lakaz mama|lakaz mama|lakaze mama|mum's house
+pran prete|pʁɑ̃ pʁete|pran prété|to borrow
+fer lavesel|fɛʁ lavesɛl|fèr lavéssèl|to do the dishes
+fer menaz|fɛʁ menaz|fèr ménaze|to do the housework
+fer komision|fɛʁ komisjɔ̃|fèr komission|to do the shopping / run errands
+fer sport|fɛʁ spɔʁt|fèr sportte|to exercise
+fer kado|fɛʁ kado|fèr kado|to give a present
+fer konesans|fɛʁ konesɑ̃s|fèr konéssansse|to get to know
+fer enn tour|fɛʁ ɛn tuʁ|fèr ène tour|to go for a walk / drive
+fer atansion|fɛʁ atɑ̃sjɔ̃|fèr atanssion|to be careful
+fer vit|fɛʁ vit|fèr vitte|to hurry
+fer dodo|fɛʁ dodo|fèr dodo|to sleep (to a child)
+tir foto|tiʁ foto|tir foto|to take a photo
+ariv tar|aʁiv taʁ|arive tar|to be late
+fer lapes|fɛʁ lapɛs|fèr lapèsse|to make peace / make up`;
+
+const BUILT=[];{let tag='',seen={};for(const l of RAW.split('\n')){if(l[0]==='#'){tag=l.slice(1);continue}const[kr,ipa,say,en,note]=l.split('|');let id='b-'+kr.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(seen[id])id+='-'+BUILT.length;seen[id]=1;BUILT.push({id,kr,ipa,say,en,note:note||'',tag})}}
+
+const EXTRA='sa:this / that|si:if|me:but|parski:because|so:his / her / its|isi:here|laba:over there|tou:all / every|zis:just / only|bien:well / very|fini:finish / finished|al:go|vinn:come / become|koz:talk|manz:eat|gagn:get|trouv:find / see|zwe:play|sant:sing|kreol:Creole|morisien:Mauritian|moris:Mauritius|lavi:life|fam:woman / wife|zom:man|garson:boy|tifi:girl|ser:sister|frer:brother|lazourne:day|lanwit:night|semenn:week|lane:year|ler:hour / time|tan:time / weather|mem:even / same|ankor:still / again|plis:more|pli:more|dousman:slowly|problem:problem|la:the / there|avek:with|nn:have (done)|ki:what / that|ou:you (polite) / or|mama:mother|papa:father|manze:eat / food';
+const BG={};
+for(const c of BUILT)if(!/\s/.test(c.kr.trim()))BG[c.kr.toLowerCase().replace(/[?!…]/g,'').replace(/^-/,'')]=c.en;
+for(const p of EXTRA.split('|')){const[k,v]=p.split(':');if(!BG[k])BG[k]=v}
+
+/* ---------- storage: localStorage now, db when it arrives ---------- */
+const COLS=['srs','cards','gloss','clips','meta'];
+const LS={get(k,d){try{const v=localStorage.getItem('kmz.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kmz.'+k,JSON.stringify(v))}catch(e){}}};
+const D={};for(const c of COLS)D[c]=LS.get(c,{});
+let db=null,sample=null,ctts=null,assets=null;
+const hash=s=>{let h=5381;for(const ch of s)h=((h*33)^ch.codePointAt(0))>>>0;return h.toString(36)};
+const dbId=(col,key)=>col==='gloss'?'g'+hash(key):key;
+function put(col,key,val){val={...val,_k:key};D[col][key]=val;LS.set(col,D[col]);if(db){try{db.doc(col+'/'+dbId(col,key)).set(val).catch(()=>{})}catch(e){}}}
+function del(col,key){delete D[col][key];LS.set(col,D[col]);if(db){try{db.doc(col+'/'+dbId(col,key)).delete().catch(()=>{})}catch(e){}}}
+
+const S=()=>({dir:'kr',newPerDay:20,voice:'',rate:.85,cc:true,kara:true,loop:false,pauseEach:false,speed:1,...(D.meta.settings||{})});
+const setS=p=>put('meta','settings',{...S(),...p});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayN=()=>D.meta.day&&D.meta.day.d===today()?D.meta.day.n:0;
+/* deck v2 (frequency-ranked): progress from older decks is cleared once */
+const DECKV=2;
+function wipeProgress(){for(const k of Object.keys(D.srs))del('srs',k);for(const k of Object.keys(D.cards))del('cards',k);put('meta','day',{d:today(),n:0})}
+if(!(D.meta.deck&&D.meta.deck.v===DECKV)){try{wipeProgress()}catch(e){}D.meta.deck={v:DECKV,_k:'deck'};LS.set('meta',D.meta)}
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hid');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hid'),3200)}
+
+/* ---------- voice ---------- */
+let fr=[];
+function loadVoices(){try{fr=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>(b.lang==='fr-FR')-(a.lang==='fr-FR'))}catch(e){fr=[]}fillVoice()}
+if('speechSynthesis' in window){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}}
+function fillVoice(){const sel=$('#svoice');if(!sel)return;const s=S();sel.innerHTML=fr.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')+(ctts?'<option value="claude">Claude voice (French)</option>':'')+((!fr.length&&!ctts)?'<option value="">No French voice found on this device</option>':'');if(s.voice&&[...sel.options].some(o=>o.value===s.voice))sel.value=s.voice}
+function speak(text){const s=S();text=String(text||'').replace(/…/g,'');if(s.voice!=='claude'&&fr.length){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=fr.find(v=>v.voiceURI===s.voice)||fr[0];u.lang=u.voice.lang;u.rate=s.rate;speechSynthesis.speak(u);return}catch(e){}}
+if(ctts){ctts.speak(text,{language:'fr',rate:Math.min(1.5,Math.max(.7,s.rate))}).catch(e=>{if(e&&e.code==='not_granted'){ctts=null;fillVoice()}});return}
+toast('No French voice is available on this device. Try another browser, or add a French voice in your phone settings.')}
+const SPK='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---------- cards ---------- */
+function allCards(){const out=[];for(const b of BUILT){const o=D.cards[b.id];if(o&&o.hidden)continue;out.push(o?{...b,...o,id:b.id,builtin:true}:{...b,builtin:true})}for(const[k,c]of Object.entries(D.cards))if(c.custom&&!c.hidden)out.push({...c,id:k});return out}
+const cardBy=id=>allCards().find(c=>c.id===id);
+const sayFor=w=>{const n=norm(w);const c=allCards().find(c=>norm(c.kr)===n);return c?(c.say||c.kr):w};
+let queue=[],cur=null,flipped=false,view='';
+function buildQueue(){const now=Date.now(),cs=allCards();const due=cs.filter(c=>D.srs[c.id]&&D.srs[c.id].due<=now).sort((a,b)=>D.srs[a.id].due-D.srs[b.id].due);const left=Math.max(0,S().newPerDay-dayN());const nw=cs.filter(c=>!D.srs[c.id]).slice(0,left);queue=[];const a=due.map(c=>c.id),b=nw.map(c=>c.id);while(a.length||b.length){if(a.length)queue.push(a.shift());if(a.length)queue.push(a.shift());if(b.length)queue.push(b.shift())}}
+function sched(id,g){const s=D.srs[id]||{ivl:0,ease:2.5,reps:0};const now=Date.now(),MIN=6e4,DAY=864e5;let{ivl,ease,reps}=s,due;
+if(g===1){reps=0;ivl=0;ease=Math.max(1.3,ease-.2);due=now+MIN}
+else if(!reps){if(g===2)due=now+6*MIN;else if(g===3){ivl=1;reps=1;due=now+DAY}else{ivl=4;reps=1;ease+=.15;due=now+4*DAY}}
+else{if(g===2){ivl=Math.max(1,ivl*1.2);ease=Math.max(1.3,ease-.15)}else if(g===3)ivl=Math.max(ivl+1,ivl*ease);else{ivl=Math.max(ivl+2,ivl*ease*1.3);ease+=.15}reps++;due=now+ivl*DAY}
+return{ivl:Math.round(ivl*10)/10,ease:Math.round(ease*100)/100,reps,due}}
+function dur(ms){const m=ms/6e4;if(m<60)return Math.max(1,Math.round(m))+' min';const h=m/60;if(h<24)return Math.round(h)+' h';const d=h/24;return d<60?Math.round(d)+' d':Math.round(d/30)+' mo'}
+function stats(){const cs=allCards(),now=Date.now();const due=cs.filter(c=>D.srs[c.id]&&D.srs[c.id].due<=now).length;const nw=Math.min(cs.filter(c=>!D.srs[c.id]).length,Math.max(0,S().newPerDay-dayN()));const known=cs.filter(c=>D.srs[c.id]&&D.srs[c.id].reps>0).length;
+$('#stats').innerHTML=`<span><b>${queue.length}</b>in this session</span><span class="mut"><b>${due}</b>due</span><span class="mut"><b>${nw}</b>new</span><span class="mut"><b>${known}</b>of ${cs.length} learned</span><span class="dir"><select id="sdir" aria-label="Card direction"><option value="kr">Creole → English</option><option value="en">English → Creole</option></select></span>`;$('#sdir').value=S().dir}
+function renderCard(){stats();const box=$('#cardbox');if(!queue.length){cur=null;const nx=allCards().map(c=>D.srs[c.id]&&D.srs[c.id].due).filter(Boolean).sort((a,b)=>a-b)[0];const left=allCards().filter(c=>!D.srs[c.id]).length;
+box.innerHTML=`<div class="done"><h2>Bravo! All done for now</h2><p class="mut">${nx?'Next review in '+esc(dur(Math.max(0,nx-Date.now())))+'.':''} ${left?left+' new cards are still waiting.':''}</p>${left?'<button class="pri" id="more">Learn 10 more new cards</button>':''}</div>`;return}
+cur=cardBy(queue[0]);if(!cur){queue.shift();return renderCard()}flipped=false;const kr=S().dir==='kr';
+const sp=`<button class="spk" data-say aria-label="Play pronunciation">${SPK}</button>`;
+const front=kr?`<div class="big">${esc(cur.kr)}</div>${sp}`:`<div class="big2">${esc(cur.en)}</div>`;
+const back=`<div class="big">${esc(cur.kr)}</div>${cur.ipa?`<div class="ipa">/${esc(cur.ipa)}/</div>`:''}${sp}<div class="en">${esc(cur.en)}</div>${cur.note?`<p class="note">${esc(cur.note)}</p>`:''}`;
+const isNew=!D.srs[cur.id];
+box.innerHTML=`<div class="flip"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="face front"><span class="tag">${esc(cur.tag||'')}${isNew?' · new':''}</span>${front}<span class="hint">Tap to flip</span></div><div class="face back" aria-hidden="true">${back}</div></div></div><div class="grade" id="grade" style="visibility:hidden">${['Again','Hard','Good','Easy'].map((t,i)=>`<button data-g="${i+1}">${t}<small>${esc(dur(sched(cur.id,i+1).due-Date.now()))}</small></button>`).join('')}</div>`}
+function flip(){if(!cur)return;flipped=!flipped;$('#fc').classList.toggle('on',flipped);$('#fc .back').setAttribute('aria-hidden',!flipped);$('#fc .front').setAttribute('aria-hidden',flipped);$('#grade').style.visibility=flipped?'visible':'hidden'}
+function grade(g){if(!cur||!flipped)return;const id=cur.id,wasNew=!D.srs[id];const s=sched(id,g);put('srs',id,s);if(wasNew)put('meta','day',{d:today(),n:dayN()+1});queue.shift();if(s.due<Date.now()+25*6e4)queue.splice(Math.min(3,queue.length),0,id);renderCard()}
+$('#cardbox').addEventListener('click',e=>{const t=e.target.closest('button,#fc');if(!t)return;if(t.matches('[data-say]')){e.stopPropagation();cur&&speak(cur.say||cur.kr);return}if(t.id==='fc')return flip();if(t.dataset.g)return grade(+t.dataset.g);if(t.id==='more'){put('meta','day',{d:today(),n:dayN()-10});buildQueue();renderCard()}});
+$('#stats').addEventListener('change',e=>{if(e.target.id==='sdir'){setS({dir:e.target.value});renderCard()}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||!$('#dlg').classList.contains('hid'))return;
+if(view==='cards'){if(e.key===' '||e.key==='Enter'){if(document.activeElement&&document.activeElement.matches('button:not(#fc)'))return;e.preventDefault();flip()}else if(/^[1-4]$/.test(e.key))grade(+e.key);else if(e.key==='s'&&cur)speak(cur.say||cur.kr)}
+else if(view==='listen'&&clip){if(syncI>=0&&(e.key==='m'||e.key==='Enter')){e.preventDefault();mark();return}if(e.key===' '){if(document.activeElement&&document.activeElement.matches('button,.w'))return;e.preventDefault();togglePlay()}else if(e.key==='ArrowLeft'){e.preventDefault();prevLine()}else if(e.key==='ArrowRight'){e.preventDefault();nextLine()}}});
+
+/* ---------- dialogs ---------- */
+function openDlg(html){$('#sheet').innerHTML=html;$('#dlg').classList.remove('hid');const f=$('#sheet input,#sheet textarea');f&&setTimeout(()=>f.focus(),30)}
+function closeDlg(){$('#dlg').classList.add('hid');$('#sheet').innerHTML=''}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]'))closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').classList.contains('hid'))closeDlg()});
+
+/* ---------- deck ---------- */
+function renderDeck(){const tags=['All',...new Set(allCards().map(c=>c.tag||'My cards'))];const sel=$('#dtag'),cv=sel.value||'All';sel.innerHTML=tags.map(t=>`<option>${esc(t)}</option>`).join('');sel.value=tags.includes(cv)?cv:'All';
+const q=$('#dq').value.trim().toLowerCase(),tg=sel.value,now=Date.now();
+const cs=allCards().filter(c=>(tg==='All'||(c.tag||'My cards')===tg)&&(!q||(c.kr+' '+c.en).toLowerCase().includes(q)));
+$('#dlist').innerHTML=cs.length?cs.map(c=>{const s=D.srs[c.id];const st=!s?'new':s.due<=now?'due now':'in '+dur(s.due-now);return`<div class="dr" data-id="${esc(c.id)}"><div><b>${esc(c.kr)}</b><span class="ip">${c.ipa?'/'+esc(c.ipa)+'/':''}</span></div><div class="m">${esc(c.en)}</div><span class="st">${esc(st)}</span><button class="spk s" data-say aria-label="Play ${esc(c.kr)}">${SPK}</button></div>`}).join(''):'<p class="mut">No cards match.</p>';
+fillSettings()}
+$('#dq').addEventListener('input',renderDeck);$('#dtag').addEventListener('change',renderDeck);
+$('#dlist').addEventListener('click',e=>{const r=e.target.closest('.dr');if(!r)return;const c=cardBy(r.dataset.id);if(!c)return;if(e.target.closest('[data-say]'))return speak(c.say||c.kr);editCard(c)});
+$('#addcard').addEventListener('click',()=>editCard(null));
+function editCard(c,pre){const n=!c;c=c||{kr:'',ipa:'',say:'',en:'',note:'',...(pre||{})};
+openDlg(`<h2>${n?'New card':'Edit card'}</h2>
+<label for="ek">Creole</label><input id="ek" value="${esc(c.kr)}">
+<label for="ee">English</label><input id="ee" value="${esc(c.en)}">
+<label for="ei">IPA</label><input id="ei" value="${esc(c.ipa)}" placeholder="e.g. mɑ̃ze">
+<label for="es">Say-as (French respelling for the voice)</label><div style="display:flex;gap:8px"><input id="es" value="${esc(c.say)}" placeholder="e.g. manzé"><button class="spk s" id="etest" aria-label="Test pronunciation">${SPK}</button></div>
+<label for="en">Note</label><input id="en" value="${esc(c.note)}">
+<p class="sm mut hid" id="eai"></p>
+<div class="acts">${sample?'<button id="esug" class="sp">Suggest with Claude</button>':'<span class="sp"></span>'}${!n&&c.builtin&&D.cards[c.id]&&!D.cards[c.id].hidden?'<button id="ereset">Reset</button>':''}${!n?`<button id="edel">${c.builtin?'Hide':'Delete'}</button>`:''}<button data-close>Cancel</button><button class="pri" id="esave">Save</button></div>`);
+const v=()=>({kr:$('#ek').value.trim(),en:$('#ee').value.trim(),ipa:$('#ei').value.trim().replace(/^\/|\/$/g,''),say:$('#es').value.trim(),note:$('#en').value.trim()});
+$('#etest').onclick=()=>{const x=v();speak(x.say||x.kr)};
+$('#esave').onclick=()=>{const x=v();if(!x.kr){$('#ek').focus();return}if(n)put('cards','u'+Date.now().toString(36),{...x,tag:pre&&pre.tag||'My cards',custom:true});else if(c.builtin)put('cards',c.id,x);else put('cards',c.id,{...D.cards[c.id],...x});closeDlg();after()};
+const dl=$('#edel');dl&&(dl.onclick=()=>{if(c.builtin)put('cards',c.id,{hidden:true});else del('cards',c.id);del('srs',c.id);closeDlg();after()});
+const rs=$('#ereset');rs&&(rs.onclick=()=>{del('cards',c.id);closeDlg();after()});
+const sg=$('#esug');sg&&(sg.onclick=async()=>{const x=v();if(!x.kr){$('#ek').focus();return}sg.disabled=true;sg.textContent='Asking…';try{const r=await suggestCard(x.kr);if(r){if(r.en&&!x.en)$('#ee').value=r.en;if(r.ipa)$('#ei').value=String(r.ipa).replace(/^\/|\/$/g,'');if(r.say)$('#es').value=r.say;$('#eai').textContent='Filled in by Claude. Check the IPA against native audio.';$('#eai').classList.remove('hid')}}catch(e){toast('Claude could not answer right now.')}sg.disabled=false;sg.textContent='Suggest with Claude'})}
+function after(){if(view==='deck')renderDeck();if(!flipped){buildQueue();if(view==='cards')renderCard()}}
+async function suggestCard(kr){if(!sample)return null;return await sample.json(`For the Mauritian Creole (Kreol Morisien) word or phrase "${kr}", return a JSON object with three string fields: "en" = a short English meaning (max 6 words); "ipa" = an IPA transcription of the usual Mauritian pronunciation, without slashes; "say" = a respelling in French spelling that a French text-to-speech voice would read aloud as close as possible to the Mauritian pronunciation (for example manze -> "manzé", lisien -> "lissien"). Return only the JSON.`,{modelTier:'default'})}
+
+function fillSettings(){const s=S();$('#snew').value=s.newPerDay;$('#srate').value=s.rate;$('#sratev').textContent=Number(s.rate).toFixed(2)+'×';fillVoice()}
+$('#snew').addEventListener('change',e=>{setS({newPerDay:Math.max(0,Math.min(200,parseInt(e.target.value)||0))});buildQueue()});
+$('#svoice').addEventListener('change',e=>setS({voice:e.target.value}));
+$('#srate').addEventListener('input',e=>{setS({rate:+e.target.value});$('#sratev').textContent=(+e.target.value).toFixed(2)+'×'});
+$('#stest').addEventListener('click',()=>speak('bonzour, ki maniè?'));
+$('#sreset').addEventListener('click',()=>{openDlg(`<h2>Reset all card progress?</h2><p>Every card goes back to new and today's count starts again. Your recordings, word meanings and card edits are kept.</p><div class="acts"><span class="sp"></span><button data-close>Cancel</button><button class="pri" id="rsok" style="background:var(--acc);border-color:var(--acc)">Reset</button></div>`);$('#rsok').onclick=()=>{for(const k of Object.keys(D.srs))del('srs',k);put('meta','day',{d:today(),n:0});closeDlg();cur=null;buildQueue();renderDeck();toast('Progress reset.')}});
+
+/* ---------- listening ---------- */
+const vid=$('#vid'),blobs={};let clip=null,clipId=null,lineIdx=-1,shown=new Set(),syncI=-1,stopAt=null,raf=0;const pending=new Set();
+const WRE=/[\p{L}\p{M}\p{N}'’-]+/gu;
+const norm=w=>String(w).toLowerCase().replace(/[?!…]/g,'').replace(/^['’-]+|['’-]+$/g,'');
+function tok(text){const out=[];let last=0;for(const m of text.matchAll(WRE)){if(m.index>last)out.push({t:text.slice(last,m.index)});const isW=/[\p{L}\p{N}]/u.test(m[0]);out.push({t:m[0],w:isW});last=m.index+m[0].length}if(last<text.length)out.push({t:text.slice(last)});return out}
+const toks={};const tokOf=i=>toks[i]||(toks[i]=tok(clip.lines[i].text));
+function gl(w){const n=norm(w),u=D.gloss[n];return u?u.en:BG[n]||null}
+function meaning(w){const m=gl(w);if(m)return m;const n=norm(w);
+if(/-la$/.test(n)&&gl(n.slice(0,-3)))return 'the '+gl(n.slice(0,-3));
+if(/[-'’]/.test(n)){const ps=n.split(/[-'’]/).filter(Boolean);const ms=ps.map(p=>p==='nn'?'have (done)':gl(p)&&gl(p).split(' / ')[0]);if(ps.length>1&&ms.every(Boolean))return ms.join(' + ')}return null}
+const isAI=w=>{const u=D.gloss[norm(w)];return u&&u.src==='ai'};
+const fmt=t=>{if(t==null||!isFinite(t))return '–';t=Math.max(0,t);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+const fmtP=t=>t==null?'':Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0');
+const parseT=s=>{s=String(s).trim();if(!s)return null;const p=s.split(':').map(Number);if(p.some(isNaN))return null;return p.length===1?p[0]:p.length===2?p[0]*60+p[1]:p[0]*3600+p[1]*60+p[2]};
+const mediaURL=id=>blobs[id]||(D.clips[id]&&D.clips[id].asset?'/_blob/'+D.clips[id].asset:null);
+function nextT0(i){const L=clip.lines;for(let j=i+1;j<L.length;j++)if(L[j].t0!=null)return L[j].t0;return null}
+function end(i){const L=clip.lines;if(L[i].t1!=null)return L[i].t1;const n=nextT0(i);if(n!=null)return n;return isFinite(vid.duration)&&vid.duration>L[i].t0?vid.duration:L[i].t0+6}
+function findLine(ct){const L=clip.lines;for(let i=L.length-1;i>=0;i--)if(L[i].t0!=null&&L[i].t0<=ct)return ct<end(i)?i:-1;return -1}
+const synced=c=>c.lines.length&&c.lines.every(l=>l.t0!=null);
+
+function renderLib(){const cs=Object.entries(D.clips).sort((a,b)=>(b[1].created||0)-(a[1].created||0));$('#libempty').classList.toggle('hid',cs.length>0);
+$('#cliplist').innerHTML=cs.map(([id,c])=>`<div class="clip" data-id="${esc(id)}"><div class="ct"><h3>${esc(c.title)}</h3><span class="sm mut">${c.lines.length} lines · ${synced(c)?'synced':'not synced yet'}${mediaURL(id)?'':' · file not on this device'}</span></div><button data-open class="pri">Open</button><button data-del aria-label="Delete ${esc(c.title)}">Delete</button></div>`).join('')+(cs.length?'<p class="sm mut">Tip: an italki tutor can record a short dialogue and send you the transcript. It makes ideal material here.</p>':'')}
+$('#cliplist').addEventListener('click',e=>{const r=e.target.closest('.clip');if(!r)return;const id=r.dataset.id;if(e.target.closest('[data-del]')){const c=D.clips[id];openDlg(`<h2>Delete “${esc(c.title)}”?</h2><p>This removes the transcript${c.asset?' and the stored media file':''}. It can't be undone.</p><div class="acts"><span class="sp"></span><button data-close>Cancel</button><button class="pri" id="cdel" style="background:var(--acc);border-color:var(--acc)">Delete</button></div>`);$('#cdel').onclick=async()=>{if(c.asset&&assets){try{await assets.delete(c.asset)}catch(e){}}del('clips',id);closeDlg();renderLib()};return}openClip(id)});
+$('#addclip').addEventListener('click',()=>{openDlg(`<h2>Add a recording</h2>
+<label for="cf">Audio or video file</label><input type="file" id="cf" accept="audio/*,video/*">
+<label for="cti">Title</label><input id="cti" placeholder="e.g. Market dialogue with my tutor">
+<label for="cs">Subtitles file (.srt or .vtt) — optional</label><input type="file" id="cs" accept=".srt,.vtt,.txt,text/*">
+<label for="ctx">…or paste the Creole transcript, one sentence per line</label><textarea id="ctx" rows="6" placeholder="Bonzour, ki manyer?&#10;Mo bien, mersi. Ek twa?"></textarea>
+<p class="sm warn hid" id="cerr"></p>
+<div class="acts"><span class="sp"></span><button data-close>Cancel</button><button class="pri" id="csave">Add</button></div>`);
+$('#csave').onclick=async()=>{const f=$('#cf').files[0],sf=$('#cs').files[0],tx=$('#ctx').value.trim();const er=m=>{$('#cerr').textContent=m;$('#cerr').classList.remove('hid')};
+if(!f)return er('Choose an audio or video file first.');let lines=[];try{if(sf)lines=parseSubs(await sf.text());else if(tx)lines=splitText(tx)}catch(e){}if(!lines.length)return er('Add a subtitle file or paste the transcript.');
+const id='c'+Date.now().toString(36);const c={title:$('#cti').value.trim()||f.name.replace(/\.[^.]+$/,''),lines,created:Date.now(),fname:f.name};blobs[id]=URL.createObjectURL(f);put('clips',id,c);closeDlg();openClip(id);store(id,f)}});
+async function store(id,f){if(!assets){toast('Saved the transcript. The media file plays on this device until you close the page.');return}toast('Saving the media file…');try{const r=await assets.upload(f);const c=D.clips[id];if(c){put('clips',id,{...c,asset:r.id});toast('Saved. It will be here next time, on any device.')}}catch(e){toast((e&&e.message?e.message+' — ':'')+'The transcript is saved, but the file itself could not be stored. Re-attach it next time. MP4 video stores most reliably.')}}
+function splitText(s){let ls=s.replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean);if(ls.length<=2)ls=ls.flatMap(l=>l.split(/(?<=[.!?…])\s+/)).map(x=>x.trim()).filter(Boolean);return ls.map(text=>({t0:null,t1:null,text}))}
+function parseSubs(s){const out=[];for(const b of s.replace(/\r/g,'').split(/\n\s*\n/)){const ls=b.split('\n');const k=ls.findIndex(l=>l.includes('-->'));if(k<0)continue;const m=ls[k].match(/([\d:.,]+)\s*-->\s*([\d:.,]+)/);if(!m)continue;const text=ls.slice(k+1).join(' ').replace(/<[^>]+>/g,'').replace(/\{[^}]+\}/g,'').trim();if(text)out.push({t0:parseT(m[1].replace(',','.')),t1:parseT(m[2].replace(',','.')),text})}return out.length?out.sort((a,b)=>a.t0-b.t0):splitText(s)}
+
+function openClip(id){clip=JSON.parse(JSON.stringify(D.clips[id]));clipId=id;for(const k in toks)delete toks[k];shown.clear();lineIdx=-1;syncI=-1;stopAt=null;hideBar();
+$('#lib').classList.add('hid');$('#player').classList.remove('hid');$('#ptitle').textContent=clip.title;$('#audname').textContent=clip.fname||'Audio';$('#sync').classList.add('hid');
+const u=mediaURL(id);$('#reattach').classList.toggle('hid',!!u);if(u)vid.src=u;else vid.removeAttribute('src');
+const s=S();vid.playbackRate=s.speed;$('#speed').value=String(s.speed);setTg('tcc',s.cc);setTg('tkara',s.kara);setTg('tloop',s.loop);setTg('tpause',s.pauseEach);
+renderTrans();renderStage();playIcon();window.scrollTo({top:0});if(!synced(clip))toast('This transcript has no timings yet. Tap “Sync timing” to set them.')}
+function saveClip(){for(const k in toks)delete toks[k];put('clips',clipId,clip)}
+$('#pback').addEventListener('click',()=>{vid.pause();clip=null;clipId=null;hideBar();$('#player').classList.add('hid');$('#lib').classList.remove('hid');renderLib()});
+$('#refile').addEventListener('change',e=>{const f=e.target.files[0];if(!f||!clipId)return;blobs[clipId]=URL.createObjectURL(f);vid.src=blobs[clipId];$('#reattach').classList.add('hid');if(!D.clips[clipId].asset)store(clipId,f)});
+
+function wordsHTML(i){return tokOf(i).map((t,wi)=>{if(!t.w)return esc(t.t);const k=i+':'+wi,on=shown.has(k);return`<span class="w${on?' tr':''}" data-k="${k}" tabindex="0" role="button">${esc(on?wordShown(t.t):t.t)}</span>`}).join('')}
+function wordShown(w){return meaning(w)||(pending.has(norm(w))?'…':'?')}
+function renderTrans(){$('#trans').innerHTML=clip.lines.map((l,i)=>`<div class="ln${i===lineIdx?' on':''}" data-i="${i}"><button class="ts" data-seek="${i}" ${l.t0==null?'disabled':''}>${l.t0==null?'–:––':fmt(l.t0)}</button><p>${wordsHTML(i)}</p></div>`).join('')}
+let stageW=[];
+function renderStage(){const st=$('#stage'),s=S();st.classList.toggle('kara',s.kara&&lineIdx>=0);
+if(!s.cc){st.innerHTML='<span class="off">Subtitles are off. The transcript below still works.</span>';stageW=[];return}
+if(lineIdx<0){st.innerHTML=`<span class="off">${synced(clip)||clip.lines.some(l=>l.t0!=null)?'…':'Not synced yet. Tap “Sync timing” and mark each line as you hear it.'}</span>`;stageW=[];return}
+st.innerHTML=wordsHTML(lineIdx);const els=$$('#stage .w');const ts=tokOf(lineIdx).filter(t=>t.w);let tot=ts.reduce((a,t)=>a+t.t.length+1,0),c=0;stageW=els.map((el,j)=>{const f=c/tot;c+=ts[j].t.length+1;return{el,f}})}
+function hiWords(ct){if(lineIdx<0||!stageW.length||!S().kara)return;const t0=clip.lines[lineIdx].t0,e=end(lineIdx);const f=Math.min(1,(ct-t0)/Math.max(.3,(e-t0)*.88));let now=-1;stageW.forEach((w,j)=>{if(w.f<=f)now=j});stageW.forEach((w,j)=>{w.el.classList.toggle('said',j<now);w.el.classList.toggle('now',j===now)})}
+function markTrans(){$$('#trans .ln.on').forEach(e=>e.classList.remove('on'));if(lineIdx<0)return;const el=$(`#trans .ln[data-i="${lineIdx}"]`);if(!el)return;el.classList.add('on');const box=$('#trans'),top=el.offsetTop;if(top<box.scrollTop||top+el.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTo({top:Math.max(0,top-box.clientHeight/3),behavior:'smooth'})}
+function tick(){if(!clip)return;const ct=vid.currentTime,s=S();
+if(isFinite(vid.duration)&&vid.duration>0){$('#seek').value=Math.round(ct/vid.duration*1000)}$('#tcur').textContent=fmt(ct);
+const i=findLine(ct);if(i!==lineIdx){const prev=lineIdx;if(s.loop&&prev>=0&&!vid.paused&&syncI<0&&!tick.seeking){vid.currentTime=clip.lines[prev].t0;return}lineIdx=i;if(i>=0)stopAt=end(i);renderStage();markTrans()}
+if(s.pauseEach&&!s.loop&&syncI<0&&stopAt!=null&&!vid.paused&&ct>=stopAt-.06){vid.pause();stopAt=null}
+if(s.loop&&lineIdx>=0&&!vid.paused&&syncI<0&&ct>=end(lineIdx)-.05)vid.currentTime=clip.lines[lineIdx].t0;
+hiWords(ct);tick.seeking=false}
+function loop(){tick();if(!vid.paused)raf=requestAnimationFrame(loop)}
+function seekTo(t){tick.seeking=true;vid.currentTime=Math.max(0,t);stopAt=null;tick()}
+vid.addEventListener('play',()=>{playIcon();cancelAnimationFrame(raf);loop()});
+vid.addEventListener('pause',()=>{playIcon();tick()});
+vid.addEventListener('timeupdate',()=>{if(vid.paused)tick()});
+vid.addEventListener('loadedmetadata',()=>{$('#tdur').textContent=fmt(vid.duration);$('#media').classList.toggle('aud',!vid.videoWidth);vid.playbackRate=S().speed;tick()});
+vid.addEventListener('error',()=>{if(clipId&&vid.getAttribute('src')){$('#reattach').classList.remove('hid')}});
+function playIcon(){$('#bplay').innerHTML=vid.paused?'<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>':'<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';$('#bplay').setAttribute('aria-label',vid.paused?'Play':'Pause')}
+function togglePlay(){if(!vid.getAttribute('src')){toast('Choose the media file first.');return}if(vid.paused){vid.play().catch(()=>{})}else vid.pause()}
+function prevLine(){const ct=vid.currentTime;let i=lineIdx>=0?lineIdx:findPrev(ct);if(i<0)return seekTo(0);if(ct-clip.lines[i].t0<1.2){let j=i-1;while(j>=0&&clip.lines[j].t0==null)j--;if(j>=0)i=j}seekTo(clip.lines[i].t0)}
+function findPrev(ct){for(let i=clip.lines.length-1;i>=0;i--)if(clip.lines[i].t0!=null&&clip.lines[i].t0<=ct)return i;return -1}
+function nextLine(){const ct=vid.currentTime;for(let i=0;i<clip.lines.length;i++){const t=clip.lines[i].t0;if(t!=null&&t>ct+.05&&i!==lineIdx){seekTo(t);if(vid.paused&&S().pauseEach)vid.play().catch(()=>{});return}}}
+$('#bplay').addEventListener('click',togglePlay);$('#b5').addEventListener('click',()=>seekTo(vid.currentTime-5));$('#f5').addEventListener('click',()=>seekTo(vid.currentTime+5));
+$('#bprev').addEventListener('click',prevLine);$('#bnext').addEventListener('click',nextLine);
+$('#seek').addEventListener('input',e=>{if(isFinite(vid.duration))seekTo(e.target.value/1000*vid.duration)});
+$('#speed').addEventListener('change',e=>{vid.playbackRate=+e.target.value;setS({speed:+e.target.value})});
+function setTg(id,on){$('#'+id).setAttribute('aria-pressed',on?'true':'false')}
+const TG={tcc:'cc',tkara:'kara',tloop:'loop',tpause:'pauseEach'};
+for(const[id,key]of Object.entries(TG))$('#'+id).addEventListener('click',()=>{const v=!S()[key];setS({[key]:v});setTg(id,v);if(key==='loop'&&v){setS({pauseEach:false});setTg('tpause',false)}if(key==='pauseEach'&&v){setS({loop:false});setTg('tloop',false);stopAt=lineIdx>=0?end(lineIdx):null}renderStage();hiWords(vid.currentTime)});
+$('#trans').addEventListener('click',e=>{const b=e.target.closest('[data-seek]');if(b){seekTo(clip.lines[+b.dataset.seek].t0);return}});
+
+/* word tap → translation */
+document.addEventListener('click',e=>{const w=e.target.closest('.w');if(w)toggleWord(w.dataset.k)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('w')){e.preventDefault();toggleWord(e.target.dataset.k)}});
+function wordAt(k){const[i,wi]=k.split(':').map(Number);return{i,w:tokOf(i)[wi].t}}
+function updWord(k){const{w}=wordAt(k),on=shown.has(k);$$(`.w[data-k="${k}"]`).forEach(el=>{el.classList.toggle('tr',on);el.textContent=on?wordShown(w):w});if(lineIdx>=0)renderStageKeep()}
+function renderStageKeep(){renderStage();hiWords(vid.currentTime)}
+function refreshNorm(n){for(const k of shown){const{w}=wordAt(k);if(norm(w)===n)$$(`.w[data-k="${k}"]`).forEach(el=>el.textContent=wordShown(w))}if(lineIdx>=0)renderStageKeep();if(bar&&norm(bar.w)===n)showBar(bar.w,bar.k)}
+let bar=null;
+function toggleWord(k){if(!clip)return;if(shown.has(k)){shown.delete(k);updWord(k);if(bar&&bar.k===k)hideBar();return}shown.add(k);updWord(k);const{i,w}=wordAt(k);showBar(w,k);if(!meaning(w))askClaude(w,clip.lines[i].text)}
+async function askClaude(w,line){const n=norm(w);if(!sample||pending.has(n))return;pending.add(n);refreshNorm(n);
+try{const r=await sample(`You are a Mauritian Creole (Kreol Morisien) to English dictionary. Give the English meaning of the word "${w}" as it is used in this Mauritian Creole sentence: "${line}". Reply with only the meaning in 1 to 4 English words. No quotes, no explanation.`,{modelTier:'quick'});
+const t=String(r&&r.text||'').trim().split('\n')[0].replace(/^["'“”]+|["'“”.]+$/g,'').slice(0,48);if(t)put('gloss',n,{w:n,en:t,src:'ai'})}
+catch(e){if(e&&e.code==='not_granted')sample=null;toast('Couldn’t look that word up. Tap “Edit” to add the meaning yourself.')}
+pending.delete(n);refreshNorm(n)}
+function showBar(w,k){bar={w,k};const m=meaning(w),p=pending.has(norm(w));
+$('#wb').innerHTML=`<div class="wt"><b>${esc(w)}</b> → <span class="mn">${esc(m||(p?'looking up…':'not in your glossary yet'))}</span>${m&&isAI(w)?'<small>Meaning suggested by Claude. Edit it if a tutor says otherwise.</small>':''}</div><button class="spk s" data-bsay aria-label="Play">${SPK}</button><button data-bedit>Edit</button>${m?'<button data-badd>+ Card</button>':''}<button data-bx aria-label="Close">×</button>`;$('#wb').classList.remove('hid')}
+function hideBar(){bar=null;$('#wb').classList.add('hid')}
+$('#wb').addEventListener('click',e=>{if(!bar)return;const w=bar.w;
+if(e.target.closest('[data-bx]'))return hideBar();
+if(e.target.closest('[data-bsay]'))return speak(sayFor(w));
+if(e.target.closest('[data-badd]')){editCard(null,{kr:norm(w),en:meaning(w)||'',tag:'From listening'});if(sample)setTimeout(()=>{const b=$('#esug');b&&b.click()},50);return}
+if(e.target.closest('[data-bedit]')){$('#wb').innerHTML=`<div class="wt"><b>${esc(w)}</b> →</div><input id="wbi" value="${esc(meaning(w)||'')}" placeholder="English meaning" aria-label="Meaning"><button class="pri" data-bsave>Save</button><button data-bx aria-label="Cancel">×</button>`;$('#wbi').focus();$('#wbi').addEventListener('keydown',ev=>{if(ev.key==='Enter')saveMeaning()});return}
+if(e.target.closest('[data-bsave]'))saveMeaning()});
+function saveMeaning(){if(!bar)return;const v=$('#wbi').value.trim(),n=norm(bar.w);if(v)put('gloss',n,{w:n,en:v,src:'me'});else del('gloss',n);refreshNorm(n);showBar(bar.w,bar.k)}
+
+/* sync */
+function renderSync(){const L=clip.lines,box=$('#sync');if(syncI<0){box.classList.add('hid');return}box.classList.remove('hid');
+box.innerHTML=`<b>Syncing: line ${Math.min(syncI+1,L.length)} of ${L.length}</b><p class="sm mut" style="margin:4px 0">Play the recording and tap Mark the moment each line begins. Keyboard: M or Enter.</p><div class="nx">${esc(L[syncI]?L[syncI].text:'')}</div><button class="mark" id="smark">Mark</button><div class="acts" style="justify-content:center"><button id="sundo" ${syncI?'':'disabled'}>Undo</button><button id="sstop">Cancel</button><button class="pri" id="sfin">Finish here</button></div>`;
+$('#smark').onclick=mark;$('#sundo').onclick=undoMark;$('#sstop').onclick=()=>{clip=JSON.parse(JSON.stringify(D.clips[clipId]));syncI=-1;vid.pause();renderSync();renderTrans();renderStage()};$('#sfin').onclick=finishSync}
+function mark(){if(syncI<0)return;if(!vid.getAttribute('src')){toast('Choose the media file first.');return}if(vid.paused)vid.play().catch(()=>{});const L=clip.lines,t=vid.currentTime;if(syncI>0&&t<=L[syncI-1].t0)return;L[syncI].t0=t;L[syncI].t1=null;syncI++;renderTrans();if(syncI>=L.length)finishSync();else renderSync()}
+function undoMark(){if(syncI<=0)return;syncI--;const L=clip.lines;L[syncI].t0=null;seekTo(Math.max(0,syncI>0?L[syncI-1].t0:0));renderTrans();renderSync()}
+function finishSync(){syncI=-1;saveClip();renderSync();renderTrans();lineIdx=-2;tick();toast('Timings saved.')}
+$('#bsync').addEventListener('click',()=>{if(!vid.getAttribute('src')){toast('Choose the media file first.');return}vid.pause();clip.lines.forEach(l=>{l.t0=null;l.t1=null});syncI=0;seekTo(0);renderTrans();renderStage();renderSync();$('#sync').scrollIntoView({block:'nearest',behavior:'smooth'})});
+
+/* edit lines */
+$('#bedit').addEventListener('click',()=>{const rows=clip.lines.map(l=>({t:fmtP(l.t0),x:l.text}));const draw=()=>{$('#erows').innerHTML=rows.map((r,i)=>`<div class="er" data-i="${i}"><button data-n="-0.25" aria-label="Earlier">−</button><input class="et" value="${esc(r.t)}" aria-label="Start time" placeholder="m:ss.s"><button data-n="0.25" aria-label="Later">+</button><button data-now title="Set to current playback time">Now</button><input class="ex" value="${esc(r.x)}" aria-label="Line text"><button data-x aria-label="Delete line">×</button></div>`).join('')};
+openDlg(`<h2>Edit lines</h2><p class="sm mut">Times are start times (minutes:seconds). “Now” sets the current playback position.</p><div id="erows"></div><div class="acts"><button id="eadd" class="sp">+ Add line</button><button data-close>Cancel</button><button class="pri" id="esv">Save</button></div>`);draw();
+const sync=()=>$$('#erows .er').forEach(el=>{const i=+el.dataset.i;rows[i].t=el.querySelector('.et').value;rows[i].x=el.querySelector('.ex').value});
+$('#erows').addEventListener('click',e=>{const el=e.target.closest('.er');if(!el)return;const i=+el.dataset.i;sync();const b=e.target.closest('button');if(!b)return;
+if(b.dataset.n){const t=parseT(rows[i].t);rows[i].t=fmtP(Math.max(0,(t??vid.currentTime)+ +b.dataset.n))}else if(b.hasAttribute('data-now'))rows[i].t=fmtP(vid.currentTime);else if(b.hasAttribute('data-x'))rows.splice(i,1);draw()});
+$('#eadd').onclick=()=>{sync();rows.push({t:fmtP(vid.currentTime),x:''});draw()};
+$('#esv').onclick=()=>{sync();clip.lines=rows.filter(r=>r.x.trim()).map(r=>({t0:parseT(r.t),t1:null,text:r.x.trim()})).sort((a,b)=>(a.t0??1e9)-(b.t0??1e9));shown.clear();saveClip();closeDlg();lineIdx=-2;renderTrans();tick();hideBar()}});
+$('#bsrt').addEventListener('click',async()=>{const p=t=>{t=Math.max(0,t||0);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60),ms=Math.round((t%1)*1000);return`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')},${String(ms).padStart(3,'0')}`};
+const srt=clip.lines.filter(l=>l.t0!=null).map((l,i)=>`${i+1}\n${p(l.t0)} --> ${p(end(clip.lines.indexOf(l)))}\n${l.text}\n`).join('\n');if(!srt){toast('Sync the lines first.');return}try{await navigator.clipboard.writeText(srt);toast('SRT copied. Paste it into a .srt file to keep a backup.')}catch(e){toast('Copy was blocked by the browser.')}});
+
+/* ---------- routing ---------- */
+function route(){const h=(location.hash||'#cards').slice(1);const v=['cards','listen','deck'].includes(h)?h:'cards';for(const x of['cards','listen','deck']){$('#v-'+x).classList.toggle('hid',x!==v);const a=$('#n-'+x);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}view=v;
+if(v!=='listen'){if(!vid.paused)vid.pause();hideBar()}
+if(v==='cards'){if(!cur){buildQueue();renderCard()}else stats()}if(v==='deck')renderDeck();if(v==='listen'&&!clip)renderLib()}
+addEventListener('hashchange',route);route();
+
+/* ---------- platform capabilities ---------- */
+use('sample').then(s=>{sample=s});
+use('tts').then(t=>{ctts=t;fillVoice()});
+use('assets').then(a=>{assets=a});
+use('db').then(async d=>{if(!d)return;db=d;let changed=false,wipe=false;
+try{const ms=await db.collection('meta').get();if(!(ms.metadata&&ms.metadata.fromCache)){const dv=ms.docs.map(x=>x.data()).find(v=>v&&v._k==='deck');wipe=!(dv&&dv.v===DECKV)}}catch(e){}
+if(wipe){for(const c of['srs','cards']){try{const snap=await db.collection(c).get();for(const doc of snap.docs){try{await db.doc(c+'/'+doc.id).delete()}catch(e){}}}catch(e){}}try{await db.doc('meta/deck').set({v:DECKV,_k:'deck'});await db.doc('meta/day').set({d:today(),n:dayN(),_k:'day'})}catch(e){}}
+for(const c of COLS){try{const snap=await db.collection(c).get();const remote={};for(const doc of snap.docs){const v=doc.data();const k=v&&v._k!=null?v._k:doc.id;remote[k]=v}
+for(const[k,v]of Object.entries(D[c]))if(!(k in remote)&&!(snap.metadata&&snap.metadata.fromCache)){try{db.doc(c+'/'+dbId(c,k)).set(v).catch(()=>{})}catch(e){}remote[k]=v}
+D[c]=snap.metadata&&snap.metadata.fromCache?{...D[c],...remote}:remote;LS.set(c,D[c]);changed=true}catch(e){}}
+if(changed){if(view==='cards'&&!flipped){buildQueue();renderCard()}else if(view==='deck')renderDeck();else if(view==='listen'&&!clip)renderLib()}});
+}
+</script>
+</body>
+</html>

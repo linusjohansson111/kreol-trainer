@@ -1,0 +1,928 @@
+#Core words
+sa|this / that
+sa-la|that one
+sanla|the one (who)|Sanla ki pe koze = the one who's talking.
+seki|what / that which|Seki to dir = what you're saying.
+kiken|someone
+personn|nobody
+nanye|nothing
+kitsoz|something
+tou|all / everything
+toulede|both
+sak|each / every / bag
+enn lot|another (one)
+lezot|the others
+mem|same / even / -self|Mo mem = myself.
+ankor|still / again / more
+zis|just / only
+nek|only / just|Mo nek arive = I just arrived.
+me|but
+si|if
+ou|or (also: you, polite)
+parski|because
+akoz|because of
+alor|so / then
+donk|so / therefore
+sinon|otherwise
+eski|question word (is it that…?)|Eski to kontan? = Do you like it?
+ayo|oh no! / oh dear!
+ala|here is / there is (look)|Ala li! = There he/she is!
+pa ankor|not yet
+pa zame|never
+pann|haven't (pa + finn)|Mo pann manze = I haven't eaten.
+pa bizin|don't / no need|Pa bizin trakase = don't worry.
+fode|must / it's necessary
+ti pe|was …-ing|Mo ti pe dormi = I was sleeping.
+ti pou|would|Mo ti pou vini = I would have come.
+vremem|really / truly
+sirman|surely / probably
+petet|maybe
+biensir|of course
+plis|more
+mwins|less
+tro|too (much)
+ase|enough
+bien|well / very
+mal|badly / bad
+pli|more / any more|Mo pa le pli = I don't want any more.
+vit|fast / quickly
+dousman|slowly / gently
+lontan|a long time / long ago
+souvan|often
+detanzantan|sometimes
+toutswit|right away
+talerla|later / in a bit
+apre|after / later
+avan|before
+pandan|during / while
+depi|since / from
+ziska|until / up to
+avek|with
+san|without / hundred
+kouma dir|as if / like
+ki fer|why / how come
+ki zafer|what's wrong? / why?
+ki kalite|what kind of
+anou|let's|Anou ale! = Let's go!
+dakor|OK / agreed
+bon ale|alright then / bye
+salam|hi / bye (casual)
+wala|there you go
+#Everyday verbs
+gagn|to get / have|Mo gagn fin = I'm hungry.
+met|to put / put on
+tir|to take off / remove / pull
+anvoy|to send
+rod|to look for
+trouv|to find / see
+ekout|to listen
+krwar|to believe / think
+panse|to think
+rapel|to remember
+bliye|to forget
+demann|to ask
+reponn|to answer
+esplik|to explain
+montre|to show
+ed|to help
+sey|to try
+fini|to finish
+koumans|to start
+aret|to stop
+kontinie|to continue
+atann|to wait
+arive|to arrive / happen
+sorti|to go out / come from
+rantre|to come in / come home
+retourne|to go back / come back
+kit|to leave (behind)
+lese|to let / leave alone
+asiz|to sit
+leve|to get up / lift
+kouse|to lie down / go to bed
+dibout|standing
+kouri|to run
+sote|to jump
+tom|to fall
+ouver|to open
+ferm|to close
+aste|to buy
+vann|to sell
+pey|to pay
+kout|to cost
+gard|to keep / look after
+amenn|to bring (along)
+port|to carry / wear
+servi|to use
+lav|to wash
+netway|to clean
+balye|to sweep
+ranze|to tidy / fix
+kas|to break
+repare|to repair
+zwe|to play
+sante|to sing
+danse|to dance
+riye|to laugh
+plore|to cry
+kriye|to shout / call
+zoure|to scold / swear at
+lager|to fight / argue
+dispite|to quarrel
+trakase|to worry
+anvi|to want / feel like|Mo anvi dormi = I feel like sleeping.
+konte|to count / count on
+ekrir|to write
+lir|to read
+ansegne|to teach
+repoze|to rest
+reve|to dream
+benye|to bathe / shower
+abiye|to get dressed
+bros|to brush
+goute|to taste
+santi|to smell / feel
+tous|to touch
+anbrase|to kiss / hug
+kares|to caress / cuddle
+tini|to hold
+pous|to push
+lans|to throw
+ramase|to pick up
+zwenn|to meet
+vizite|to visit
+invite|to invite
+pase|to pass / spend (time) / happen
+viv|to live (one's life)
+mor|to die / dead
+ne|to be born
+grandi|to grow up
+marye|to marry / married
+divorse|to divorce
+deside|to decide
+swazir|to choose
+prefere|to prefer
+deteste|to hate
+pardonn|to forgive
+remersie|to thank
+promet|to promise
+manti|to lie / a lie
+kasiet|to hide
+perdi|to lose / get lost
+sanze|to change
+bouze|to move
+reveye|to wake up
+sofe|to heat up
+koupe|to cut
+melanz|to mix
+plante|to plant
+roule|to drive / roll
+desann|to go down / get off
+monte|to go up / get on
+depans|to spend (money)
+demenaze|to move house
+diskite|to discuss / chat
+frape|to knock / hit
+gaspiye|to waste
+mank|to miss / lack
+okip|to take care of / handle
+partaz|to share
+prepare|to prepare
+prete|to lend
+rakonte|to tell (a story)
+rann|to give back
+rekonet|to recognize
+remarke|to notice
+respekte|to respect
+reysi|to succeed / manage
+ronfle|to snore
+sove|to save / run away
+souri|to smile
+soufer|to suffer
+sonn|to ring
+tranble|to shake / shiver
+vey|to watch over / stay up
+vole|to steal / fly
+vomi|to vomit
+zete|to throw away
+badine|to joke / tease
+akonpagn|to go with
+aksepte|to accept
+abandone|to give up
+imazine|to imagine
+kalkile|to calculate / think about
+protez|to protect
+rasir|to reassure
+sere|to squeeze / tighten
+konstrir|to build
+bouyi|to boil
+brile|to burn
+repase|to iron
+tegn|to switch off
+alim|to switch on / light
+rakros|to hang up (phone)
+pran prete|to borrow
+fer manze|to cook
+fer lavesel|to do the dishes
+fer menaz|to do the housework
+fer komision|to do the shopping / run errands
+fer sport|to exercise
+fer kado|to give a present
+fer konesans|to get to know
+fer enn tour|to go for a walk / drive
+fer atansion|to be careful
+fer vit|to hurry
+fer dodo|to sleep (to a child)
+tir foto|to take a photo
+#Home
+lasam|room / bedroom
+lili|bed
+lakwizinn|kitchen
+salon|living room
+twalet|toilet
+laport|door
+lafnet|window
+miray|wall
+lakour|yard
+zardin|garden
+latab|table
+sez|chair / sixteen
+sofa|sofa
+fotey|armchair
+later|floor / ground
+plafon|ceiling
+lakle|key
+lalimier|light
+kouran|electricity / current
+lalanp|lamp
+priz|socket / plug
+sarzer|charger
+batri|battery
+televizion|television
+frizider|fridge
+reso|gas stove
+fourno|oven
+kaserol|pot / saucepan
+lasiet|plate
+bol|bowl
+ver|glass / green
+tas|cup
+kwiyer|spoon
+fourset|fork
+kouto|knife
+lavesel|dishes
+lavabo|sink
+douss|shower
+tiyo|tap / pipe
+poubel|bin
+servyet|towel
+savon|soap
+bros dan|toothbrush
+dantifris|toothpaste
+glas|mirror / ice
+dra|bedsheet
+zoreye|pillow
+kouvertir|blanket
+linz|clothes / laundry
+rob|dress
+simiz|shirt
+pantalon|trousers
+short|shorts
+soulie|shoes
+sapo|hat
+linet|glasses
+larmwar|wardrobe
+tirwar|drawer
+etazer|shelf
+tapi|mat / carpet
+rido|curtain
+vantilater|fan
+portab|mobile phone
+telefonn|phone / to phone
+ordinater|computer
+rezo|signal / network
+bisiklet|bicycle
+lakord|rope / string
+klou|nail
+marto|hammer
+lesel|ladder
+pake|packet / parcel
+papie|paper
+plim|pen
+kaye|notebook
+liv|book
+zournal|newspaper
+let|letter
+mesaz|message
+foto|photo
+lamizik|music
+film|film
+kart|card
+bwat|box / tin
+boutey|bottle
+#Love & relationship
+lamour|love
+leker|heart / darling
+mo leker|my darling (lit. my heart)
+mo lamour|my love
+cheri|darling
+mo kontan twa boukou|I love you so much
+to manke mwa|I miss you
+mo pans twa|I'm thinking of you
+mo bizin twa|I need you
+res ar mwa|stay with me
+anbras|a hug
+bizou|a kiss / to kiss
+maryaz|wedding / marriage
+promes|promise
+konfians|trust
+zalou|jealous
+fidel|faithful
+sekre|secret
+kado|gift
+anniverser|birthday / anniversary
+ansam|together
+tousel|alone
+sorti ansam|to go out together
+to bel|you're beautiful
+mo fier ar twa|I'm proud of you
+mo regret|I'm sorry
+pardon|sorry / forgive me
+pa fache|don't be angry
+pa trakase|don't worry
+to korek?|are you OK?
+mo pa korek|I'm not OK
+to ena rezon|you're right
+atann mwa|wait for me
+vinn isi|come here
+get mwa|look at me
+ekout mwa|listen to me
+dir mwa|tell me
+lese mwa|leave me alone
+mo la|I'm here
+mo pe vini|I'm coming
+kan to pe vini?|when are you coming?
+ki to finn fer zordi?|what did you do today?
+bonn nwit|good night
+dormi bien|sleep well
+bonn zourne|have a good day
+bonn apeti|enjoy your meal
+amize twa|have fun
+kopin|girlfriend / friend
+fianse|fiancé(e)
+#Family
+madam|wife / woman / Mrs
+misie|man / sir / Mr
+fam|woman / wife
+zom|man
+garson|boy / son
+tifi|girl / daughter
+bebe|baby / babe
+mama|mum / mother
+papa|dad / father
+frer|brother
+ser|sister / expensive
+ti frer|little brother
+gran ser|big sister
+granmama|grandmother
+granpapa|grandfather
+tonton|uncle
+tantinn|aunt
+kouzin|cousin
+neve|nephew
+nies|niece
+bofrer|brother-in-law
+beleser|sister-in-law
+boper|father-in-law
+belmer|mother-in-law
+paran|parents / relatives
+vwazin|neighbour
+lami|friend
+#Feelings
+tris|sad
+fache|angry
+fatige|tired
+malad|sick
+per|afraid / scared
+strese|stressed
+kalm|calm
+nerve|annoyed / on edge
+etone|surprised
+ere|happy / glad
+gayar|great / cool
+pa mal|not bad
+bizar|weird
+dimal|pain|Mo gagn dimal = it hurts.
+fer mal|to hurt|Mo latet fer mal = my head hurts.
+lafiev|fever
+lagrip|flu
+pare|ready
+okipe|busy
+lib|free (not busy)
+lafreyer|fear
+lazwa|joy
+lapenn|trouble / effort|Pa vo lapenn = it's not worth it.
+lasante|health
+#Food & kitchen
+kari|curry
+dal|lentils (dal)
+mine|noodles
+farata|flatbread (farata)
+dolpouri|dholl puri
+rougay|rougaille (tomato stew)
+briani|biryani
+satini|chutney
+gato|cake / biscuit
+gato piman|chilli fritters
+dizef|egg
+poul|chicken / hen
+lavian|meat
+pwason|fish
+kamaron|freshwater prawns
+ourit|octopus
+legim|vegetables
+fri|fruit
+banann|banana
+mang|mango
+zoranz|orange
+ananas|pineapple
+papay|papaya
+letchi|lychee
+sitron|lemon / lime
+koko|coconut
+pomdamour|tomato
+pomdeter|potato
+zonion|onion
+lay|garlic
+piman|chilli
+karot|carrot
+sou|cabbage
+bringel|aubergine
+lalo|okra
+zariko|beans
+mayi|corn
+pistas|peanuts
+disel|salt
+disik|sugar
+lwil|oil
+lafarinn|flour
+dile|milk
+dite|tea
+kafe|coffee
+zi|juice
+labier|beer
+divin|wine
+fromaz|cheese
+diber|butter
+lasoup|soup
+lasos|sauce
+salad|salad
+sokola|chocolate
+bonbon|sweets
+dine|lunch
+soupe|dinner
+gou|taste
+dou|sweet / gentle
+sale|salty
+pike|spicy (hot)
+so|hot / his / her
+fre|cold / fresh
+fin|hunger|Mo gagn fin = I'm hungry.
+swaf|thirsty
+plin|full
+vid|empty
+kwi|cooked
+kri|raw
+#Time
+gramatin|morning
+apremidi|afternoon
+aswar|evening
+lanwit|night
+lazourne|day (daytime)
+zour|day
+semenn|week
+mwa|month (also: me)
+lane|year
+ler|hour / time
+minit|minute
+segonn|second
+apredemin|the day after tomorrow
+avanyer|the day before yesterday
+semenn prosenn|next week
+semenn pase|last week
+boner|early
+tar|late
+letan|weather / time
+lindi|Monday
+mardi|Tuesday
+merkredi|Wednesday
+zedi|Thursday
+vandredi|Friday
+samdi|Saturday
+dimans|Sunday
+zanvie|January
+fevriye|February
+mars|March / to walk
+avril|April
+zin|June
+zilye|July
+out|August
+septam|September
+oktob|October
+novam|November
+desam|December
+#Home phrases
+ki ena?|what's up? / what is there?
+ki pase?|what's happening?
+pa kone|dunno
+atann enn ti moman|wait a moment
+pa fer sa|don't do that
+ki ler to pou retourne?|what time will you be back?
+mo pe al travay|I'm going to work
+mo finn arive|I've arrived
+mo lor semin|I'm on my way
+to'nn manze?|have you eaten?
+ki nou pou manze aswar?|what are we eating tonight?
+mo gagn fin|I'm hungry
+mo swaf|I'm thirsty
+mo fatige|I'm tired
+mo pe al dormi|I'm going to sleep
+mo pe al benye|I'm going to shower
+ferm laport|close the door
+tegn lalimier|turn off the light
+alim lalimier|turn on the light
+kot lakle?|where's the key?
+pas mwa dilo|pass me the water
+ki to anvi fer?|what do you want to do?
+ki to anvi manze?|what do you feel like eating?
+nou sorti?|shall we go out?
+to kontan?|do you like it?
+mo kontan sa|I like that
+mo pa kontan sa|I don't like that
+pa grav|never mind / no big deal
+mersi pou tou|thanks for everything
+zot bien?|are you all well?
+mo pa kone|I don't know
+mo kone|I know
+ki to pe dir?|what are you saying?
+repete silvouple|please repeat
+sa mem!|exactly! / that's it!
+pa vre?|isn't it? / right?
+vremem?|really?
+pa posib!|no way!
+mo pa krwar|I don't think so
+mo krwar wi|I think so
+kifer pa?|why not?
+pa mo problem|not my problem
+mo pe badine|I'm joking
+tansion!|careful!
+bonn fet|happy birthday / happy holidays
+bonn lane|happy new year
+#Places & directions
+isi|here
+laba|over there
+la|there / here / the
+partou|everywhere
+andan|inside
+deor|outside
+devan|in front (of)
+deryer|behind
+akote|next to
+pre|near
+lwin|far
+lao|up / above
+anba|under / below
+ant|between
+agos|left
+drwat|right
+tou drwat|straight ahead
+#Body
+latet|head
+lizye|eye(s)
+nene|nose
+labous|mouth
+zorey|ear
+figir|face
+seve|hair
+ledan|tooth / teeth
+likou|neck
+zepol|shoulder
+lebra|arm
+lamin|hand
+ledwa|finger
+vant|belly
+ledo|back
+lipie|foot / leg
+zenou|knee
+lekor|body
+lapo|skin
+disan|blood
+#Describing
+gran|big / tall / grown-up
+pti|small
+long|long
+kourt|short
+lour|heavy
+leze|light (weight)
+fasil|easy
+difisil|difficult
+nouvo|new
+vie|old
+prop|clean
+sal|dirty
+vre|true
+fos|false / wrong
+zoli|pretty
+lede|ugly
+ris|rich
+pov|poor
+gras|fat
+mens|thin
+for|strong / loud
+feb|weak
+mou|soft
+seryez|serious
+drol|funny / strange
+zanti|kind / nice
+mesan|mean / nasty
+inportan|important
+posib|possible
+diferan|different
+parey|the same / alike
+premie|first
+dernie|last
+zenn|young
+mouye|wet
+sek|dry
+rouz|red
+ble|blue
+zonn|yellow
+nwar|black
+blan|white
+gri|grey
+roz|pink
+marron|brown
+oranz|orange (colour)
+#People & things
+dokter|doctor
+profeser|teacher
+patron|boss
+lapolis|police
+sofer|driver
+bon dimounn|a good person
+laverite|the truth
+rev|dream
+lide|idea
+problem|problem
+kestion|question
+repons|answer
+sans|luck / chance
+lavi|life
+pei|country
+lemond|the world / people
+#Out & about
+laboutik|shop
+bazar|market
+lopital|hospital
+lagar|bus station
+larout|road
+lakanpagn|countryside
+lamontagn|mountain
+larivier|river
+legliz|church
+biro|office
+pri|price
+bon marse|cheap
+bis|bus
+taksi|taxi
+avion|plane
+bato|boat
+#Nature
+soley|sun
+lalinn|moon
+zetwal|star
+divan|wind
+lasaler|heat
+pie|tree
+fler|flower
+lerb|grass
+ros|stone / rock
+zwazo|bird
+kok|rooster
+lapin|rabbit
+koson|pig
+bef|cow / ox
+kabri|goat
+lezar|lizard
+moustik|mosquito
+ravet|cockroach
+fourmi|ant
+mous|fly
+krab|crab
+sourit|mouse
+#More numbers
+zero|zero
+onz|eleven
+douz|twelve
+trez|thirteen
+katorz|fourteen
+kenz|fifteen
+disset|seventeen
+dizwit|eighteen
+diznef|nineteen
+vin|twenty
+trant|thirty
+karant|forty
+sinkant|fifty
+swasant|sixty
+swasann-dis|seventy
+katrevin|eighty
+katrevin-dis|ninety
+mil|thousand
+dezyem|second (2nd)
+lamwatie|half
+#Everyday verbs
+ariv tar|to be late
+rate|to miss (a bus, a chance)
+reflesi|to think it over
+konsey|to advise
+dekouver|to discover
+oblize|to force / oblige
+permet|to allow
+defann|to forbid / defend
+kontrarie|to upset
+kontante|to please / satisfy
+rakomode|to patch up / mend
+fer lapes|to make peace / make up
+boude|to sulk
+anmerde|to bother / annoy
+ennwiye|to bore / be bored
+konfese|to confess
+suspekte|to suspect
+kontrol|to check / control
+verifie|to check
+tap|to slap / type
+pinse|to pinch
+gate|to spoil
+soufle|to blow
+sek|to dry / dry
+fane|to hang out (laundry)
+pli|to fold / more
+#Home
+lakaz mama|mum's house
+lesans|petrol
+lagaraz|garage
+pisinn|swimming pool
+balkon|balcony
+leskalie|stairs
+letaz|floor (storey)
+kousin|cushion
+matla|mattress
+moustiker|mosquito net
+kadna|padlock
+alimet|matches
+lasandel|candle
+sizo|scissors
+lakol|glue
+#Love & relationship
+mo lavi|my life (darling)
+mo pou twa|I'm yours
+to pou mwa|you're mine
+ki to pe fer aswar?|what are you doing tonight?
+to'nn bien dormi?|did you sleep well?
+mo finn reve twa|I dreamt of you
+to tro zoli|you're so pretty
+to tro bon|you're too kind / so good
+pa kit mwa|don't leave me
+mo pa pou kit twa|I won't leave you
+fer mwa konfians|trust me
+mo pe atann twa|I'm waiting for you
+pa koz koumsa|don't talk like that
+nou bizin koze|we need to talk
+mo pa ti rod dir sa|I didn't mean that
+anou fer lapes|let's make up
+mo kontan to sourir|I love your smile
+mo kontan kan to riye|I love it when you laugh
+romantik|romantic
+rande-vou|date / appointment
+#Family
+lafami|the family
+ti zanfan|little child
+zanfan gate|spoiled child
+#Feelings
+kontan|happy
+anvi plore|feel like crying
+dekouraze|discouraged
+deprime|depressed
+soulaze|relieved
+kontrarie|upset
+onte|ashamed
+timid|shy
+konfian|confident
+pasians|patience
+#Food & kitchen
+dipin mezon|homemade bread
+dezennen|breakfast
+gouter|snack
+ziromon|pumpkin
+patat|sweet potato
+manyok|cassava
+kokom|cucumber
+poul kari|chicken curry
+pwason fri|fried fish
+diri fri|fried rice
+mine bouyi|boiled noodles
+dite dile|milk tea
+glas|ice cream / ice / mirror
+dilo so|hot water
+dilo fre|cold water
+labwason|drink
+manze lakaz|home cooking
+resto|restaurant
+plat|dish
+dezer|dessert
+#Time
+lontan|long ago
+zordi gramatin|this morning
+zordi aswar|this evening / tonight
+yer aswar|last night
+demin gramatin|tomorrow morning
+tou le zour|every day
+fin semenn|weekend
+konze|holiday / day off
+vakans|holidays
+moman|moment
+lerla mem|right then
+pa mem|not even
+#Describing
+bon gou|tasty
+pa bon|not good
+tro bon|so good
+mari bon|really good
+pa ditou|not at all
+enn pe|a bit
+ditou|at all
+okenn|any / none
+plizir|several
+boukou dimounn|lots of people
+detrwa|a few (two or three)
+#People & things
+zafer|thing / stuff / business
+travay lakaz|housework
+nouvel|news
+listwar|story
+sinema|cinema
+lekol primer|primary school
+kolez|secondary school
+liniversite|university
+diplom|diploma
+lezame|exam
+#Out & about
+kot mo kamarad|at my friend's place
+supermarse|supermarket
+farmasi|pharmacy
+labank|bank
+lapos|post office
+lestasion|petrol station
+park|park
+#Nature
+lamer kalm|calm sea
+siklonn|cyclone
+lorz|storm
+tonner|thunder
+lekler|lightning
+lapousier|dust
+lakann|sugar cane
+#Home phrases
+kot to ete?|where are you?
+mo dan lakaz|I'm at home
+mo pe al lakaz|I'm going home
+to pe vini manze?|are you coming to eat?
+manze pare|food's ready
+lav to lamin|wash your hands
+pa bliye|don't forget
+mo pe sorti|I'm going out
+mo pa pou tar|I won't be late
+telefonn mwa|call me
+anvoy mwa enn mesaz|send me a message
+ki to pe get?|what are you watching?
+met televizion|put the TV on
+tegn televizion|turn the TV off
+to finn trouv mo lakle?|have you seen my key?
+pa ena dipin|there's no bread
+bizin al aste|we need to go shopping
+ki ler li ete?|what time is it?
+li tar|it's late
+li boner|it's early
+fer enn dite|make some tea
+mo pe fer manze|I'm cooking
+sa bon sa!|that's good!
+mo kontan to kari|I love your curry
+nou pou trouve|we'll see
+pa kone ki pou fer|don't know what to do
+ki problem?|what's the problem?
+pena nanye|it's nothing
+mo bien kontan|I'm really glad
+ena kiken?|is anyone there?
+mo dakor|I agree
+pa ankor fini|not finished yet
