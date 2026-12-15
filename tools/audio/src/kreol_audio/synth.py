@@ -8,7 +8,7 @@ from .manifest import VOICE
 # VITS samples noise, so every clip is generated from the same seed: the same text gives the
 # same audio, whatever else is in the run.
 SEED = 1234
-PEAK = 0.89  # -1 dBFS
+PEAK = 0.71  # -3 dBFS: headroom for AAC overshoot
 
 
 class Voice:

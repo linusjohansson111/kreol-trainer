@@ -25,5 +25,5 @@ A full run regenerates a built-in card you edited in the app from its `data/deck
 ## How a clip is made
 
 - **Text:** lowercased, punctuation dropped, and Lortograf's "ch" spelled `CH` (`src/kreol_audio/text.py`), since the model's alphabet is a–z without c, j or q. A card with any other letter is skipped with a warning, never mangled.
-- **Audio:** fixed seed, so the same text always gives the same audio (the workflow checks this). Silence trimmed to 40 ms each end, peaks at −1 dBFS, AAC mono 32 kbps in `.m4a` at 16 kHz.
+- **Audio:** fixed seed, so the same text always gives the same audio (the workflow checks this). Silence trimmed to 40 ms each end, peaks at −3 dBFS, AAC mono 32 kbps in `.m4a` at 16 kHz.
 - **Setup:** `.claude/setup` installs only the pure-Python test deps. `uv sync --project tools/audio --group model` adds torch and transformers, which only CI needs.

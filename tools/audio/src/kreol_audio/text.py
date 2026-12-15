@@ -8,7 +8,7 @@ import unicodedata
 ALPHABET = frozenset("abdefghiklmnoprstuvwxyz '-")
 
 # Lortograf's "ch" (/tʃ/: cheri, fache, letchi) has no letter in the model's alphabet.
-# Chosen by ear at the sample gate.
+# "tsh" was chosen at the sample gate over "sh" and "ts", matching the deck's IPA /tʃ/.
 CH = "tsh"
 
 KEEP = frozenset("'-")
