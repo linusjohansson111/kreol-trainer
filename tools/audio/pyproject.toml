@@ -1,0 +1,33 @@
+[project]
+name = "kreol-audio"
+version = "0.1.0"
+description = "Pre-generates the trainer's card audio with Meta's MMS-TTS Mauritian Creole voice."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+kreol-audio = "kreol_audio.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+# The model stack. Only the GitHub Actions workflow installs it: uv sync --group model.
+model = ["numpy>=2", "torch>=2.5", "transformers>=4.45"]
+
+[tool.uv]
+default-groups = ["dev"]
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"

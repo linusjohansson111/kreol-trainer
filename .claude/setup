@@ -4,3 +4,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 if ! command -v npm >/dev/null; then export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"; fi
 npm ci --no-audit --no-fund
+uv sync --project tools/audio --locked

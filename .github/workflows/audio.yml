@@ -1,0 +1,55 @@
+# Generates card audio with facebook/mms-tts-mfe and uploads it as the `card-audio` artifact.
+# Nothing is committed here: apply the artifact from a checkout (see tools/audio/README.md).
+name: Card audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "sample: the clips to judge by ear. full: pending deck cards. cards: the cards input."
+        type: choice
+        options: [sample, full, cards]
+        default: sample
+      cards:
+        description: 'cards mode: {"<card id>": "<kr>"}, as `kreol-audio batch` sends it'
+        required: false
+        default: ""
+  # Until the workflow is on the default branch, workflow_dispatch can't start it.
+  push:
+    branches: [feat/card-audio]
+    paths: [".github/workflows/audio.yml", "tools/audio/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MODE: ${{ inputs.mode || 'sample' }}
+      CARDS: ${{ inputs.cards }}
+      UV_PROJECT: tools/audio
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+      - name: Install the generator and the model stack
+        run: uv sync --locked --group model --python 3.12
+      - name: Unit tests
+        run: uv run --no-sync pytest -q tools/audio/tests
+      - name: Same text, same audio
+        run: uv run --no-sync kreol-audio determinism
+      - name: Generate (${{ env.MODE }})
+        run: uv run --no-sync kreol-audio generate "$MODE" --out out --cards "$CARDS"
+      - name: Verify the clips as they'll be in public/audio
+        if: env.MODE != 'sample'
+        run: |
+          mkdir -p public/audio && cp -r out/. public/audio/
+          uv run --no-sync kreol-audio verify $([ "$MODE" = full ] && echo --deck)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.MODE == 'sample' && 'card-audio-samples' || 'card-audio' }}
+          path: out/
+          if-no-files-found: error

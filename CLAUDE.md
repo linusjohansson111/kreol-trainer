@@ -4,8 +4,9 @@ A personal iPhone home-screen web app for learning Mauritian Creole: spaced-repe
 
 ## Commands
 
-- `npm run dev`: dev server. `.claude/check`: typecheck + Biome lint + Vitest. `npm run build`: static build into `dist/`.
+- `npm run dev`: dev server. `.claude/check`: typecheck + Biome lint + Vitest + the audio generator's pytest. `npm run build`: static build into `dist/`.
 - `npx biome check --write .` fixes formatting and lint.
+- Card audio: `uv run --project tools/audio kreol-audio` (see `tools/audio/README.md`).
 
 ## handoff/
 

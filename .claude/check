@@ -6,3 +6,4 @@ if ! command -v npm >/dev/null; then export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nv
 npm run --silent typecheck
 npm run --silent lint
 npm run --silent test
+uv run --project tools/audio --no-sync pytest -q tools/audio/tests
