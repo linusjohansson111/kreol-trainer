@@ -1,0 +1,1211 @@
+#Top 100
+b-mo|mo|mo|I / my
+b-pa|pa|pa|not|Mo pa konpran = I don't understand.
+b-li|li|li|he / she / it|No gender: li covers him and her too.
+b-to|to|to|you / your (informal)
+b-pe|pe|pe|-ing (happening now)|Goes before the verb: mo pe manze = I'm eating.
+b-ki|ki|ki|what / which / that
+b-ena|ena|ena|there is / to have|Ena dilo? = Is there water?
+b-enn|enn|ɛn|a / one
+b-la|la|la|the / there / here
+b-sa|sa|sa|this / that
+b-nou|nou|nu|we / us / our
+b-zot|zot|zot|they / you all / their
+b-ti|ti|ti|past marker|Mo ti manze = I ate.
+b-finn|finn|fin|have (done) – finished action|Mo finn manze = I've eaten. Often shortened: mo'nn manze.
+b-pou|pou|pu|will (future) / for|Mo pou manze = I will eat.
+b-ek|ek|ɛk|and / with
+b-fer|fer|fɛʁ|to do / make
+b-ale|ale|ale|to go|Short form: al. Mo pe al lakaz = I'm going home.
+b-al|al|al|to go (short form)|Mo pe al lakaz = I'm going home.
+b-dir|dir|diʁ|to say / tell
+b-koz|koz|kɔz|to talk (short form)|Koz kreol = speak Creole.
+b-ou|ou|u|you (polite) / or
+b-bizin|bizin|bizɛ̃|to need / must
+b-kapav|kapav|kapav|can / be able to
+b-le|le|le|to want
+b-konn|konn|kɔn|to know
+b-si|si|si|if
+b-me|me|me|but
+b-bann|bann|ban|plural marker|Bann zanfan = (the) children.
+b-kan|kan|kɑ̃|when
+b-kot|kot|kot|where|Kot to res? = Where do you live?
+b-wi|Wi|wi|Yes
+b-non|Non|nɔ̃|no / name
+b-kouma|kouma|kuma|how / like
+b-koumsa|koumsa|kumsa|like this / like that
+b-aster|aster|astɛʁ|now|From French “à cette heure”.
+b-ankor|ankor|ɑ̃kɔʁ|still / again / more
+b-so|so|so|hot / his / her
+b-tou|tou|tu|all / everything
+b-mem|mem|mɛm|same / even / -self|Mo mem = myself.
+b-zis|zis|zis|just / only
+b-isi|isi|isi|here
+b-bien|bien|bjɛ̃|well / very
+b-bon|bon|bɔ̃|good
+b-bonn|bonn|bɔn|good (in set phrases)|Bonn nwit = good night.
+b-move|move|move|bad
+b-mari|mari|maʁi|very (slang) / husband|Mari bon! = Really good!
+b-pena|pena|pena|there isn't / not have|Pena problem = No problem.
+b-gagn|gagn|ɡaɡn|to get / have|Mo gagn fin = I'm hungry.
+b-get|get|ɡɛt|to look / watch
+b-manze|manze|mɑ̃ze|to eat|Short form before an object: manz diri = eat rice.
+b-manz|manz|mɑ̃z|to eat (short form)|Manz diri = eat rice.
+b-vini|vini|vini|to come
+b-vinn|vinn|vin|to come / become
+b-donn|donn|dɔn|to give
+b-pran|pran|pʁɑ̃|to take
+b-pas|pas|pas|to pass (short form)|Pas mwa disel = pass me the salt.
+b-met|met|mɛt|to put / put on
+b-trouv|trouv|tʁuv|to find / see
+b-kontan|kontan|kɔ̃tɑ̃|to like / love / happy
+b-konpran|konpran|kɔ̃pʁɑ̃|to understand
+b-mwa|mwa|mwa|me (stressed) / month
+b-twa|twa|twa|you (stressed)
+b-kifer|kifer|kifɛʁ|why
+b-parski|parski|paʁski|because
+b-apre|apre|apʁe|after / later
+b-plitar|plitar|plitaʁ|later
+b-dabor|dabor|dabɔʁ|first (of all)
+b-avan|avan|avɑ̃|before
+b-deza|deza|deza|already
+b-plis|plis|plis|more
+b-tro|tro|tʁo|too (much)
+b-korek|Korek|koʁɛk|Fine / OK / cool|A very common reply: “Korek!”
+b-ok|ok|ɔk|OK
+b-zordi|zordi|zɔʁdi|today
+b-demin|demin|demɛ̃|tomorrow
+b-yer|yer|jɛʁ|yesterday
+b-lerla|lerla|lɛʁla|then / at that time
+b-dan|dan|dɑ̃|in
+b-lor|lor|lɔʁ|on
+b-ar|ar|aʁ|with
+b-avek|avek|avɛk|with
+b-alor|alor|alɔʁ|so / then
+b-ase|ase|ase|enough
+b-vre|vre|vʁe|true
+b-vremem|vremem|vʁemɛm|really / truly
+b-dakor|dakor|dakɔʁ|OK / agreed
+b-mersi|Mersi|mɛʁsi|Thank you
+b-eskiz|eskiz|ɛskiz|excuse / sorry
+b-kreol|kreol|kʁeɔl|Creole
+b-bonzour|Bonzour|bɔ̃zuʁ|Hello / good morning
+b-ayo|ayo|ajo|oh no! / oh dear!
+b-ala|ala|ala|here is / there is (look)|Ala li! = There he/she is!
+b-tann|tann|tan|to hear
+b-res|res|ʁɛs|to live / stay
+b-rod|rod|ʁɔd|to look for
+b-atann|atann|atan|to wait
+b-sorti|sorti|sɔʁti|to go out / come from
+b-rantre|rantre|ʁɑ̃tʁe|to come in / come home
+b-dormi|dormi|dɔʁmi|to sleep
+#Words 101–250
+b-bwar|bwar|bwaʁ|to drink
+b-lakaz|lakaz|lakaz|house / home
+b-dimounn|dimounn|dimun|person / people
+b-zanfan|zanfan|zɑ̃fɑ̃|child
+b-marmay|marmay|maʁmaj|kids
+b-larzan|larzan|laʁzɑ̃|money
+b-travay|travay|tʁavaj|to work
+b-zafer|zafer|zafɛʁ|thing / stuff / business
+b-kitsoz|kitsoz|kitsɔz|something
+b-nanye|nanye|nanje|nothing
+b-personn|personn|pɛʁsɔn|nobody
+b-kiken|kiken|kikɛn|someone
+b-sak|sak|sak|each / every / bag
+b-lot|lot|lɔt|other
+b-lezot|lezot|lezɔt|the others
+b-ler|ler|lɛʁ|hour / time
+b-zour|zour|zuʁ|day
+b-fwa|fwa|fwa|time (occasion)|Enn fwa = once, de fwa = twice.
+b-letan|letan|letɑ̃|weather / time
+b-fini|fini|fini|to finish
+b-panse|panse|pɑ̃se|to think
+b-pans|pans|pɑ̃s|to think (short form)
+b-krwar|krwar|kʁwaʁ|to believe / think
+b-rapel|rapel|ʁapɛl|to remember
+b-bliye|bliye|blije|to forget
+b-gard|gard|ɡaʁd|to keep / look after
+b-montre|montre|mɔ̃tʁe|to show
+b-ekout|ekout|ekut|to listen
+b-aste|aste|aste|to buy
+b-pey|pey|pɛj|to pay
+b-ed|ed|ɛd|to help
+b-sey|sey|sɛj|to try
+b-lav|lav|lav|to wash
+b-seki|seki|seki|what / that which|Seki to dir = what you're saying.
+b-sanla|sanla|sɑ̃la|the one (who)|Sanla ki pe koze = the one who's talking.
+b-nek|nek|nɛk|only / just|Mo nek arive = I just arrived.
+b-toutswit|toutswit|tutswit|right away
+b-talerla|talerla|talɛʁla|later / in a bit
+b-lontan|lontan|lɔ̃tɑ̃|a long time / long ago
+b-souvan|souvan|suvɑ̃|often
+b-petet|petet|petɛt|maybe
+b-sirman|sirman|siʁmɑ̃|surely / probably
+b-biensir|biensir|bjɛ̃siʁ|of course
+b-pann|pann|pan|haven't (pa + finn)|Mo pann manze = I haven't eaten.
+b-fode|fode|fode|must / it's necessary
+b-anou|anou|anu|let's|Anou ale! = Let's go!
+b-eski|eski|ɛski|question word (is it that…?)|Eski to kontan? = Do you like it?
+b-dousman|dousman|dusmɑ̃|slowly / gently
+b-vit|vit|vit|fast / quickly
+b-plin|plin|plɛ̃|full
+b-mal|mal|mal|badly / bad
+b-gran|gran|ɡʁɑ̃|big / tall / grown-up
+b-pti|pti|pti|small
+b-tipti|tipti|tipti|small / little
+b-gro|gro|ɡʁo|big
+b-bel|bel|bɛl|beautiful / nice
+b-zoli|zoli|zoli|pretty
+b-nouvo|nouvo|nuvo|new
+b-vie|vie|vje|old
+b-lib|lib|lib|free (not busy)
+b-okipe|okipe|okipe|busy
+b-fatige|fatige|fatiɡe|tired
+b-malad|malad|malad|sick
+b-fin|fin|fɛ̃|hunger|Mo gagn fin = I'm hungry.
+b-swaf|swaf|swaf|thirsty
+b-fre|fre|fʁe|cold / fresh
+b-dilo|dilo|dilo|water
+b-diri|diri|diʁi|rice
+b-dipin|dipin|dipɛ̃|bread
+b-kari|kari|kaʁi|curry
+b-dite|dite|dite|tea
+b-kafe|kafe|kafe|coffee
+b-lasam|lasam|lasam|room / bedroom
+b-lili|lili|lili|bed
+b-lakwizinn|lakwizinn|lakwizin|kitchen
+b-laport|laport|lapɔʁt|door
+b-latab|latab|latab|table
+b-lakle|lakle|lakle|key
+b-lalimier|lalimier|lalimjɛʁ|light
+b-portab|portab|pɔʁtab|mobile phone
+b-telefonn|telefonn|telefɔn|phone / to phone
+b-mesaz|mesaz|mesaz|message
+b-madam|madam|madam|wife / woman / Mrs
+b-misie|misie|misje|man / sir / Mr
+b-fam|fam|fam|woman / wife
+b-zom|zom|zɔm|man
+b-garson|garson|ɡaʁsɔ̃|boy / son
+b-tifi|tifi|tifi|girl / daughter
+b-bebe|bebe|bebe|baby / babe
+b-mama|mama|mama|mum / mother
+b-papa|papa|papa|dad / father
+b-frer|frer|fʁɛʁ|brother
+b-ser|ser|sɛʁ|sister / expensive
+b-fami|fami|fami|family
+b-kamarad|kamarad|kamaʁad|friend
+b-lami|lami|lami|friend
+b-kopin|kopin|kopɛ̃|girlfriend / friend
+b-leker|leker|lekɛʁ|heart / darling
+b-lamour|lamour|lamuʁ|love
+b-cheri|cheri|tʃeʁi|darling
+b-anbrase|anbrase|ɑ̃bʁase|to kiss / hug
+b-bizou|bizou|bizu|a kiss / to kiss
+b-mank|mank|mɑ̃k|to miss / lack
+b-manke|manke|mɑ̃ke|to miss / lack
+b-pardon|pardon|paʁdɔ̃|sorry / forgive me
+b-kontinie|kontinie|kɔ̃tinje|to continue
+b-koumans|koumans|kumɑ̃s|to start
+b-aret|aret|aʁɛt|to stop
+b-arive|arive|aʁive|to arrive / happen
+b-kit|kit|kit|to leave (behind)
+b-lese|lese|lese|to let / leave alone
+b-asiz|asiz|asiz|to sit
+b-leve|leve|leve|to get up / lift
+b-kouse|kouse|kuse|to lie down / go to bed
+b-reveye|reveye|ʁeveje|to wake up
+b-benye|benye|benje|to bathe / shower
+b-abiye|abiye|abije|to get dressed
+b-ouver|ouver|uvɛʁ|to open
+b-ferm|ferm|fɛʁm|to close
+b-port|port|pɔʁt|to carry / wear
+b-amenn|amenn|amɛn|to bring (along)
+b-anvoy|anvoy|ɑ̃vɔj|to send
+b-demann|demann|deman|to ask
+b-reponn|reponn|ʁepɔn|to answer
+b-esplik|esplik|ɛsplik|to explain
+b-konte|konte|kɔ̃te|to count / count on
+b-lir|lir|liʁ|to read
+b-ekrir|ekrir|ekʁiʁ|to write
+b-aprann|aprann|apʁan|to learn
+b-ansegne|ansegne|ɑ̃sɛɡne|to teach
+b-zwe|zwe|zwe|to play
+b-riye|riye|ʁije|to laugh
+b-plore|plore|ploʁe|to cry
+b-kriye|kriye|kʁije|to shout / call
+b-lager|lager|laɡɛʁ|to fight / argue
+b-dispite|dispite|dispite|to quarrel
+b-trakase|trakase|tʁakase|to worry
+b-anvi|anvi|ɑ̃vi|to want / feel like|Mo anvi dormi = I feel like sleeping.
+b-per|per|pɛʁ|afraid / scared
+b-tris|tris|tʁis|sad
+b-fache|fache|fatʃe|angry
+b-kontante|kontante|kɔ̃tɑ̃te|to please / satisfy
+b-zalou|zalou|zalu|jealous
+b-ere|ere|eʁe|happy / glad
+b-gayar|gayar|ɡajaʁ|great / cool
+b-pare|pare|paʁe|ready
+b-dimal|dimal|dimal|pain|Mo gagn dimal = it hurts.
+b-lazourne|lazourne|lazuʁne|day (daytime)
+b-gramatin|gramatin|ɡʁamatɛ̃|morning
+b-apremidi|apremidi|apʁemidi|afternoon
+#Words 251–500
+b-aswar|aswar|aswaʁ|evening
+b-lanwit|lanwit|lɑ̃wit|night
+b-semenn|semenn|semɛn|week
+b-lane|lane|lane|year
+b-minit|minit|minit|minute
+b-boner|boner|bonɛʁ|early
+b-tar|tar|taʁ|late
+b-detanzantan|detanzantan|detɑ̃zɑ̃tɑ̃|sometimes
+b-touletan|touletan|tultɑ̃|always
+b-touzour|touzour|tuzuʁ|always / still
+b-zame|zame|zame|never
+b-depi|depi|depi|since / from
+b-ziska|ziska|ziska|until / up to
+b-pandan|pandan|pɑ̃dɑ̃|during / while
+b-san|san|sɑ̃|without / hundred
+b-deor|deor|deɔʁ|outside
+b-andan|andan|ɑ̃dɑ̃|inside
+b-devan|devan|devɑ̃|in front (of)
+b-deryer|deryer|deʁjɛʁ|behind
+b-akote|akote|akote|next to
+b-pre|pre|pʁe|near
+b-lwin|lwin|lwɛ̃|far
+b-laba|laba|laba|over there
+b-partou|partou|paʁtu|everywhere
+b-lao|lao|lao|up / above
+b-anba|anba|ɑ̃ba|under / below
+b-ant|ant|ɑ̃t|between
+b-premie|premie|pʁemje|first
+b-dernie|dernie|dɛʁnje|last
+b-de|de|de|two
+b-trwa|trwa|tʁwa|three
+b-kat|kat|kat|four
+b-sink|sink|sɛ̃k|five
+b-sis|sis|sis|six
+b-set|set|sɛt|seven
+b-wit|wit|wit|eight
+b-nef|nef|nɛf|nine
+b-dis|dis|dis|ten
+b-vin|vin|vɛ̃|twenty
+b-mil|mil|mil|thousand
+b-enn-lot|enn lot|ɛn lɔt|another (one)
+b-toulede|toulede|tulede|both
+b-tou-dimounn|tou dimounn|tu dimun|everyone
+b-sakenn|sakenn|sakɛn|each one
+b-okenn|okenn|okɛn|any / none
+b-plizir|plizir|pliziʁ|several
+b-detrwa|detrwa|detʁwa|a few (two or three)
+b-boukou|boukou|buku|a lot / many
+b-enn-pe|enn pe|ɛn pe|a bit
+b-ditou|ditou|ditu|at all
+b-kote|kote|kote|side / place / where
+b-pli|pli|pli|more / any more|Mo pa le pli = I don't want any more.
+b-mwins|mwins|mwɛ̃s|less
+b-osi|osi|osi|also / too
+b-sinon|sinon|sinɔ̃|otherwise
+b-donk|donk|dɔ̃k|so / therefore
+b-akoz|akoz|akɔz|because of
+b-manyer|manyer|manjɛʁ|way / manner
+b-ki-fer|ki fer|ki fɛʁ|why / how come
+b-ki-zafer|ki zafer|ki zafɛʁ|what's wrong? / why?
+b-ki-kalite|ki kalite|ki kalite|what kind of
+b-kouma-dir|kouma dir|kuma diʁ|as if / like
+b-kisannla|kisannla|kisanla|who
+b-komie|komie|komje|how much / how many
+b-kalite|kalite|kalite|kind / sort / quality
+b-latet|latet|latɛt|head
+b-lizye|lizye|lizje|eye(s)
+b-labous|labous|labus|mouth
+b-lamin|lamin|lamɛ̃|hand
+b-lipie|lipie|lipje|foot / leg
+b-vant|vant|vɑ̃t|belly
+b-anfin|anfin|ɑ̃fɛ̃|anyway / well
+b-ledo|ledo|ledo|back
+b-lekor|lekor|lekɔʁ|body
+b-seve|seve|seve|hair
+b-figir|figir|fiɡiʁ|face
+b-nene|nene|nene|nose
+b-zorey|zorey|zoʁɛj|ear
+b-kanmem|kanmem|kɑ̃mɛm|anyway / even so
+b-ledan|ledan|ledɑ̃|tooth / teeth
+b-lavian|lavian|lavjɑ̃|meat
+b-poul|poul|pul|chicken / hen
+b-pwason|pwason|pwasɔ̃|fish
+b-dizef|dizef|dizɛf|egg
+b-legim|legim|leɡim|vegetables
+b-presk|presk|pʁɛsk|almost
+b-fri|fri|fʁi|fruit
+b-dile|dile|dile|milk
+b-disik|disik|disik|sugar
+b-disel|disel|disɛl|salt
+b-lwil|lwil|lwil|oil
+b-lasos|lasos|lasɔs|sauce
+b-sirtou|sirtou|siʁtu|especially
+b-lasoup|lasoup|lasup|soup
+b-gato|gato|ɡato|cake / biscuit
+b-dine|dine|dine|lunch
+b-soupe|soupe|supe|dinner
+b-dezennen|dezennen|dezɛnɛn|breakfast
+b-kwi|kwi|kwi|cooked
+b-seleman|seleman|selemɑ̃|only
+b-fer-manze|fer manze|fɛʁ mɑ̃ze|to cook
+b-lavesel|lavesel|lavesɛl|dishes
+b-linz|linz|lɛ̃z|clothes / laundry
+b-lasiet|lasiet|lasjɛt|plate
+b-ver|ver|vɛʁ|glass / green
+b-tas|tas|tas|cup
+b-meyer|meyer|mejɛʁ|better / best
+b-kwiyer|kwiyer|kwijɛʁ|spoon
+b-fourset|fourset|fuʁsɛt|fork
+b-kouto|kouto|kuto|knife
+b-kaserol|kaserol|kaseʁɔl|pot / saucepan
+b-reso|reso|ʁeso|gas stove
+b-frizider|frizider|fʁizidɛʁ|fridge
+b-pir|pir|piʁ|worse
+b-televizion|televizion|televizjɔ̃|television
+b-sofa|sofa|sofa|sofa
+b-sez|sez|sɛz|chair / sixteen
+b-lafnet|lafnet|lafnɛt|window
+b-salon|salon|salɔ̃|living room
+b-twalet|twalet|twalɛt|toilet
+b-normal|normal|nɔʁmal|normal
+b-douss|douss|duss|shower
+b-savon|savon|savɔ̃|soap
+b-servyet|servyet|sɛʁvjɛt|towel
+b-zardin|zardin|zaʁdɛ̃|garden
+b-lakour|lakour|lakuʁ|yard
+b-loto|loto|loto|car
+b-sanble|sanble|sɑ̃ble|to seem / look like
+b-bis|bis|bis|bus
+b-larout|larout|laʁut|road
+b-lavil|lavil|lavil|town / city
+b-laboutik|laboutik|labutik|shop
+b-bazar|bazar|bazaʁ|market
+b-lopital|lopital|lopital|hospital
+b-repete|repete|ʁepete|to repeat
+b-lekol|lekol|lekɔl|school
+b-biro|biro|biʁo|office
+b-lavi|lavi|lavi|life
+b-lasante|lasante|lasɑ̃te|health
+b-problem|problem|pʁoblɛm|problem
+b-rezon|rezon|ʁezɔ̃|reason / right|To ena rezon = you're right.
+b-fier|fier|fjɛʁ|proud
+b-kestion|kestion|kɛstjɔ̃|question
+b-repons|repons|ʁepɔ̃s|answer
+b-lide|lide|lide|idea
+b-laverite|laverite|laveʁite|the truth
+b-manti|manti|mɑ̃ti|to lie / a lie
+b-sekre|sekre|sekʁe|secret
+b-zene|zene|zene|embarrassed / bothered
+b-kado|kado|kado|gift
+b-promes|promes|pʁomɛs|promise
+b-konfians|konfians|kɔ̃fjɑ̃s|trust
+b-maryaz|maryaz|maʁjaz|wedding / marriage
+b-marye|marye|maʁje|to marry / married
+b-fianse|fianse|fjɑ̃se|fiancé(e)
+b-inkiet|inkiet|ɛ̃kjɛt|worried
+b-anniverser|anniverser|anivɛʁsɛʁ|birthday / anniversary
+b-ansam|ansam|ɑ̃sam|together
+b-tousel|tousel|tusɛl|alone
+b-vwazin|vwazin|vwazɛ̃|neighbour
+b-paran|paran|paʁɑ̃|parents / relatives
+b-tonton|tonton|tɔ̃tɔ̃|uncle
+b-prese|prese|pʁese|in a hurry
+b-tantinn|tantinn|tɑ̃tin|aunt
+b-kouzin|kouzin|kuzɛ̃|cousin
+b-granmama|granmama|ɡʁɑ̃mama|grandmother
+b-granpapa|granpapa|ɡʁɑ̃papa|grandfather
+b-sante|sante|sɑ̃te|to sing
+b-danse|danse|dɑ̃se|to dance
+b-anretar|anretar|ɑ̃ʁetaʁ|late (running behind)
+b-vizite|vizite|vizite|to visit
+b-zwenn|zwenn|zwɛn|to meet
+b-invite|invite|ɛ̃vite|to invite
+b-pase|pase|pase|to pass / spend (time) / happen
+b-viv|viv|viv|to live (one's life)
+b-mor|mor|mɔʁ|to die / dead
+b-tansion|tansion|tɑ̃sjɔ̃|careful!
+b-ne|ne|ne|to be born
+b-grandi|grandi|ɡʁɑ̃di|to grow up
+b-deside|deside|deside|to decide
+b-swazir|swazir|swaziʁ|to choose
+b-prefere|prefere|pʁefeʁe|to prefer
+b-deteste|deteste|detɛste|to hate
+b-zistwar|zistwar|zistwaʁ|story
+b-pardonn|pardonn|paʁdɔn|to forgive
+b-remersie|remersie|ʁemɛʁsje|to thank
+b-promet|promet|pʁomɛt|to promise
+b-kasiet|kasiet|kasjɛt|to hide
+b-perdi|perdi|pɛʁdi|to lose / get lost
+b-sanze|sanze|sɑ̃ze|to change
+b-lapel|lapel|lapɛl|(phone) call
+b-bouze|bouze|buze|to move
+b-tom|tom|tɔm|to fall
+b-kouri|kouri|kuʁi|to run
+b-sote|sote|sote|to jump
+b-tous|tous|tus|to touch
+b-santi|santi|sɑ̃ti|to smell / feel
+b-nimero|nimero|nimeʁo|number
+b-goute|goute|ɡute|to taste
+b-tini|tini|tini|to hold
+b-pous|pous|pus|to push
+b-lans|lans|lɑ̃s|to throw
+b-ramase|ramase|ʁamase|to pick up
+b-servi|servi|sɛʁvi|to use
+b-laz|laz|laz|age
+b-netway|netway|netwaj|to clean
+b-balye|balye|balje|to sweep
+b-ranze|ranze|ʁɑ̃ze|to tidy / fix
+b-kas|kas|kas|to break
+b-repare|repare|ʁepaʁe|to repair
+b-mars|mars|maʁs|March / to walk
+b-lakoler|lakoler|lakolɛʁ|anger
+b-dibout|dibout|dibut|standing
+b-kout|kout|kut|to cost
+b-vann|vann|van|to sell
+b-depans|depans|depɑ̃s|to spend (money)
+b-okip|okip|okip|to take care of / handle
+b-partaz|partaz|paʁtaz|to share
+b-bri|bri|bʁi|noise
+b-prete|prete|pʁete|to lend
+b-rakonte|rakonte|ʁakɔ̃te|to tell (a story)
+b-rann|rann|ʁan|to give back
+b-rekonet|rekonet|ʁekonɛt|to recognize
+b-remarke|remarke|ʁemaʁke|to notice
+b-respekte|respekte|ʁɛspɛkte|to respect
+b-lavwa|lavwa|lavwa|voice
+b-reysi|reysi|ʁɛjsi|to succeed / manage
+b-souri|souri|suʁi|to smile
+b-badine|badine|badine|to joke / tease
+b-zete|zete|zete|to throw away
+b-tegn|tegn|tɛɡn|to switch off
+b-alim|alim|alim|to switch on / light
+b-sourir|sourir|suʁiʁ|smile
+b-repase|repase|ʁepase|to iron
+b-koupe|koupe|kupe|to cut
+b-melanz|melanz|melɑ̃z|to mix
+b-bouyi|bouyi|buji|to boil
+b-sofe|sofe|sofe|to heat up
+b-sere|sere|seʁe|to squeeze / tighten
+b-trompe|trompe|tʁɔmpe|to cheat / deceive
+b-rakros|rakros|ʁakʁɔs|to hang up (phone)
+b-retourne|retourne|ʁetuʁne|to go back / come back
+b-desann|desann|desan|to go down / get off
+b-monte|monte|mɔ̃te|to go up / get on
+b-roule|roule|ʁule|to drive / roll
+b-tir|tir|tiʁ|to take off / remove / pull
+b-separe|separe|sepaʁe|to separate / split up
+b-lafreyer|lafreyer|lafʁejɛʁ|fear
+b-lazwa|lazwa|lazwa|joy
+b-lapenn|lapenn|lapɛn|trouble / effort|Pa vo lapenn = it's not worth it.
+#Words 501–1000
+b-strese|strese|stʁese|stressed
+b-kalm|kalm|kalm|calm
+b-nerve|nerve|nɛʁve|annoyed / on edge
+b-dezord|dezord|dezɔʁd|mess
+b-etone|etone|etone|surprised
+b-bizar|bizar|bizaʁ|weird
+b-drol|drol|dʁɔl|funny / strange
+b-zanti|zanti|zɑ̃ti|kind / nice
+b-mesan|mesan|mesɑ̃|mean / nasty
+b-seryez|seryez|seʁjɛz|serious
+b-zouzou|zouzou|zuzu|toy
+b-inportan|inportan|ɛ̃pɔʁtɑ̃|important
+b-posib|posib|posib|possible
+b-diferan|diferan|difeʁɑ̃|different
+b-parey|parey|paʁɛj|the same / alike
+b-fasil|fasil|fasil|easy
+b-difisil|difisil|difisil|difficult
+b-remed|remed|ʁemɛd|medicine / remedy
+b-long|long|lɔ̃ɡ|long
+b-kourt|kourt|kuʁt|short
+b-lour|lour|luʁ|heavy
+b-leze|leze|leze|light (weight)
+b-prop|prop|pʁɔp|clean
+b-sal|sal|sal|dirty
+b-fou|fou|fu|crazy
+b-fos|fos|fɔs|false / wrong
+b-lede|lede|lede|ugly
+b-ris|ris|ʁis|rich
+b-pov|pov|pɔv|poor
+b-gras|gras|ɡʁas|fat
+b-mens|mens|mɛns|thin
+b-trankil|trankil|tʁɑ̃kil|quiet / calm
+b-for|for|fɔʁ|strong / loud
+b-feb|feb|fɛb|weak
+b-mou|mou|mu|soft
+b-dou|dou|du|sweet / gentle
+b-sale|sale|sale|salty
+b-pike|pike|pike|spicy (hot)
+b-espere|espere|ɛspeʁe|to hope
+b-vid|vid|vid|empty
+b-kri|kri|kʁi|raw
+b-sek|sek|sɛk|dry
+b-mouye|mouye|muje|wet
+b-zenn|zenn|zɛn|young
+b-rouz|rouz|ʁuz|red
+b-rant|rant|ʁɑ̃t|to enter
+b-ble|ble|ble|blue
+b-zonn|zonn|zɔn|yellow
+b-nwar|nwar|nwaʁ|black
+b-blan|blan|blɑ̃|white
+b-gri|gri|ɡʁi|grey
+b-roz|roz|ʁɔz|pink
+b-telman|telman|tɛlmɑ̃|so much
+b-marron|marron|maʁʁɔ̃|brown
+b-dokter|dokter|dɔktɛʁ|doctor
+b-profeser|profeser|pʁofesɛʁ|teacher
+b-patron|patron|patʁɔ̃|boss
+b-lapolis|lapolis|lapolis|police
+b-sofer|sofer|sofɛʁ|driver
+b-apepre|apepre|apepʁe|about / roughly
+b-pei|pei|pei|country
+b-lemond|lemond|lemɔ̃d|the world / people
+b-lalang|lalang|lalɑ̃ɡ|language / tongue
+b-morisien|morisien|moʁisjɛ̃|Mauritian
+b-moris|moris|moʁis|Mauritius
+b-angle|angle|ɑ̃ɡle|English (language)
+b-bolom|bolom|bolɔm|guy / old man
+b-franse|franse|fʁɑ̃se|French (language)
+b-liv|liv|liv|book
+b-papie|papie|papje|paper
+b-plim|plim|plim|pen
+b-foto|foto|foto|photo
+b-lamizik|lamizik|lamizik|music
+b-fot|fot|fɔt|fault / mistake
+b-film|film|film|film
+b-lafiev|lafiev|lafjɛv|fever
+b-lagrip|lagrip|laɡʁip|flu
+b-lafarinn|lafarinn|lafaʁin|flour
+b-diber|diber|dibɛʁ|butter
+b-fromaz|fromaz|fʁomaz|cheese
+b-lakoz|lakoz|lakɔz|cause / reason
+b-labier|labier|labjɛʁ|beer
+b-divin|divin|divɛ̃|wine
+b-zi|zi|zi|juice
+b-mine|mine|mine|noodles
+b-farata|farata|faʁata|flatbread (farata)
+b-dolpouri|dolpouri|dɔlpuʁi|dholl puri
+b-zelev|zelev|zelɛv|pupil / student
+b-rougay|rougay|ʁuɡaj|rougaille (tomato stew)
+b-satini|satini|satini|chutney
+b-briani|briani|bʁjani|biryani
+b-gato-piman|gato piman|ɡato pimɑ̃|chilli fritters
+b-banann|banann|banan|banana
+b-mang|mang|mɑ̃ɡ|mango
+b-devwar|devwar|devwaʁ|homework
+b-zoranz|zoranz|zoʁɑ̃z|orange
+b-sitron|sitron|sitʁɔ̃|lemon / lime
+b-koko|koko|koko|coconut
+b-pomdamour|pomdamour|pɔmdamuʁ|tomato
+b-pomdeter|pomdeter|pɔmdetɛʁ|potato
+b-zonion|zonion|zonjɔ̃|onion
+b-lapey|lapey|lapɛj|pay / salary
+b-lay|lay|laj|garlic
+b-piman|piman|pimɑ̃|chilli
+b-karot|karot|kaʁɔt|carrot
+b-zariko|zariko|zaʁiko|beans
+b-mayi|mayi|maji|corn
+b-pistas|pistas|pistas|peanuts
+b-faktir|faktir|faktiʁ|bill
+b-bwat|bwat|bwat|box / tin
+b-boutey|boutey|butɛj|bottle
+b-lasandel|lasandel|lasɑ̃dɛl|candle
+b-alimet|alimet|alimɛt|matches
+b-sizo|sizo|sizo|scissors
+b-lakol|lakol|lakɔl|glue
+b-vizit|vizit|vizit|visit
+b-matla|matla|matla|mattress
+b-kousin|kousin|kusɛ̃|cushion
+b-dra|dra|dʁa|bedsheet
+b-zoreye|zoreye|zoʁeje|pillow
+b-kouvertir|kouvertir|kuvɛʁtiʁ|blanket
+b-rido|rido|ʁido|curtain
+b-sezon|sezon|sezɔ̃|season
+b-tapi|tapi|tapi|mat / carpet
+b-larmwar|larmwar|laʁmwaʁ|wardrobe
+b-tirwar|tirwar|tiʁwaʁ|drawer
+b-etazer|etazer|etazɛʁ|shelf
+b-vantilater|vantilater|vɑ̃tilatɛʁ|fan
+b-lalanp|lalanp|lalɑ̃p|lamp
+b-lafin|lafin|lafɛ̃|the end
+b-priz|priz|pʁiz|socket / plug
+b-sarzer|sarzer|saʁzɛʁ|charger
+b-batri|batri|batʁi|battery
+b-ordinater|ordinater|ɔʁdinatɛʁ|computer
+b-rezo|rezo|ʁezo|signal / network
+b-miray|miray|miʁaj|wall
+b-lespwar|lespwar|lɛspwaʁ|hope
+b-plafon|plafon|plafɔ̃|ceiling
+b-later|later|latɛʁ|floor / ground
+b-lesel|lesel|lesɛl|ladder
+b-leskalie|leskalie|lɛskalje|stairs
+b-balkon|balkon|balkɔ̃|balcony
+b-lagaraz|lagaraz|laɡaʁaz|garage
+b-bondie|bondie|bɔ̃dje|God
+b-pisinn|pisinn|pisin|swimming pool
+b-bisiklet|bisiklet|bisiklɛt|bicycle
+b-taksi|taksi|taksi|taxi
+b-avion|avion|avjɔ̃|plane
+b-bato|bato|bato|boat
+b-lagar|lagar|laɡaʁ|bus station
+b-supermarse|supermarse|supɛʁmaʁse|supermarket
+b-farmasi|farmasi|faʁmasi|pharmacy
+b-labank|labank|labɑ̃k|bank
+b-park|park|paʁk|park
+b-lakanpagn|lakanpagn|lakɑ̃paɡn|countryside
+b-lamontagn|lamontagn|lamɔ̃taɡn|mountain
+b-larivier|larivier|laʁivjɛʁ|river
+b-lamer|lamer|lamɛʁ|sea
+b-laplaz|laplaz|laplaz|beach
+b-legliz|legliz|leɡliz|church
+b-soley|soley|solɛj|sun
+b-lalinn|lalinn|lalin|moon
+b-lapli|lapli|lapli|rain
+b-divan|divan|divɑ̃|wind
+b-lasaler|lasaler|lasalɛʁ|heat
+b-siklonn|siklonn|siklɔn|cyclone
+b-pie|pie|pje|tree
+b-fler|fler|flɛʁ|flower
+b-lerb|lerb|lɛʁb|grass
+b-ros|ros|ʁɔs|stone / rock
+b-lisien|lisien|lisjɛ̃|dog
+b-sat|sat|sat|cat
+b-zwazo|zwazo|zwazo|bird
+b-lapin|lapin|lapɛ̃|rabbit
+b-koson|koson|kosɔ̃|pig
+b-bef|bef|bɛf|cow / ox
+b-kabri|kabri|kabʁi|goat
+b-lezar|lezar|lezaʁ|lizard
+b-moustik|moustik|mustik|mosquito
+b-ravet|ravet|ʁavɛt|cockroach
+b-fourmi|fourmi|fuʁmi|ant
+b-mous|mous|mus|fly
+b-krab|krab|kʁab|crab
+b-sourit|sourit|suʁit|mouse
+b-kok|kok|kɔk|rooster
+b-lindi|lindi|lɛ̃di|Monday
+b-mardi|mardi|maʁdi|Tuesday
+b-merkredi|merkredi|mɛʁkʁedi|Wednesday
+b-zedi|zedi|zedi|Thursday
+b-vandredi|vandredi|vɑ̃dʁedi|Friday
+b-samdi|samdi|samdi|Saturday
+b-dimans|dimans|dimɑ̃s|Sunday
+b-vakans|vakans|vakɑ̃s|holidays
+b-konze|konze|kɔ̃ze|holiday / day off
+b-moman|moman|momɑ̃|moment
+b-segonn|segonn|seɡɔn|second
+b-apredemin|apredemin|apʁedemɛ̃|the day after tomorrow
+b-avanyer|avanyer|avanjɛʁ|the day before yesterday
+b-onz|onz|ɔ̃z|eleven
+b-douz|douz|duz|twelve
+b-trez|trez|tʁɛz|thirteen
+b-katorz|katorz|katɔʁz|fourteen
+b-kenz|kenz|kɛnz|fifteen
+b-disset|disset|dissɛt|seventeen
+b-dizwit|dizwit|dizwit|eighteen
+b-diznef|diznef|diznɛf|nineteen
+b-trant|trant|tʁɑ̃t|thirty
+b-karant|karant|kaʁɑ̃t|forty
+b-sinkant|sinkant|sɛ̃kɑ̃t|fifty
+b-swasant|swasant|swasɑ̃t|sixty
+b-katrevin|katrevin|katʁevɛ̃|eighty
+b-zero|zero|zeʁo|zero
+b-dezyem|dezyem|dezjɛm|second (2nd)
+b-lamwatie|lamwatie|lamwatje|half
+b-agos|agos|aɡɔs|left
+b-drwat|drwat|dʁwat|right
+b-lebra|lebra|lebʁa|arm
+b-ledwa|ledwa|ledwa|finger
+b-zepol|zepol|zepɔl|shoulder
+b-likou|likou|liku|neck
+b-zenou|zenou|zenu|knee
+b-lapo|lapo|lapo|skin
+b-disan|disan|disɑ̃|blood
+b-dezer|dezer|dezɛʁ|dessert
+b-resto|resto|ʁɛsto|restaurant
+b-plat|plat|plat|dish
+b-labwason|labwason|labwasɔ̃|drink
+b-gouter|gouter|ɡutɛʁ|snack
+b-ziromon|ziromon|ziʁomɔ̃|pumpkin
+b-patat|patat|patat|sweet potato
+b-manyok|manyok|manjɔk|cassava
+b-kokom|kokom|kokɔm|cucumber
+b-bringel|bringel|bʁɛ̃ɡɛl|aubergine
+b-lalo|lalo|lalo|okra
+b-sou|sou|su|cabbage
+b-ananas|ananas|ananas|pineapple
+b-papay|papay|papaj|papaya
+b-letchi|letchi|lɛttʃi|lychee
+b-sokola|sokola|sokola|chocolate
+b-bonbon|bonbon|bɔ̃bɔ̃|sweets
+b-glas|glas|ɡlas|mirror / ice
+b-romantik|romantik|ʁomɑ̃tik|romantic
+b-bofrer|bofrer|bofʁɛʁ|brother-in-law
+b-beleser|beleser|belesɛʁ|sister-in-law
+b-boper|boper|bopɛʁ|father-in-law
+b-belmer|belmer|bɛlmɛʁ|mother-in-law
+b-neve|neve|neve|nephew
+b-nies|nies|njɛs|niece
+b-anbras|anbras|ɑ̃bʁas|a hug
+b-fidel|fidel|fidɛl|faithful
+b-onte|onte|ɔ̃te|ashamed
+b-timid|timid|timid|shy
+b-konfian|konfian|kɔ̃fjɑ̃|confident
+b-pasians|pasians|pasjɑ̃s|patience
+b-soulaze|soulaze|sulaze|relieved
+b-deprime|deprime|depʁime|depressed
+b-dekouraze|dekouraze|dekuʁaze|discouraged
+b-kontrarie|kontrarie|kɔ̃tʁaʁje|to upset
+b-boude|boude|bude|to sulk
+b-anmerde|anmerde|ɑ̃mɛʁde|to bother / annoy
+b-ennwiye|ennwiye|ɛnwije|to bore / be bored
+b-gate|gate|ɡate|to spoil
+b-pinse|pinse|pɛ̃se|to pinch
+b-tap|tap|tap|to slap / type
+b-soufle|soufle|sufle|to blow
+b-fane|fane|fane|to hang out (laundry)
+b-rakomode|rakomode|ʁakomode|to patch up / mend
+b-konfese|konfese|kɔ̃fese|to confess
+b-verifie|verifie|veʁifje|to check
+b-kontrol|kontrol|kɔ̃tʁɔl|to check / control
+b-oblize|oblize|oblize|to force / oblige
+b-permet|permet|pɛʁmɛt|to allow
+b-defann|defann|defan|to forbid / defend
+b-konsey|konsey|kɔ̃sɛj|to advise
+b-dekouver|dekouver|dekuvɛʁ|to discover
+b-reflesi|reflesi|ʁeflesi|to think it over
+b-rate|rate|ʁate|to miss (a bus, a chance)
+b-rande-vou|rande-vou|ʁɑ̃de vu|date / appointment
+b-zournal|zournal|zuʁnal|newspaper
+b-let|let|lɛt|letter
+b-kart|kart|kaʁt|card
+b-kaye|kaye|kaje|notebook
+b-pake|pake|pake|packet / parcel
+b-lakord|lakord|lakɔʁd|rope / string
+b-klou|klou|klu|nail
+b-marto|marto|maʁto|hammer
+b-kadna|kadna|kadna|padlock
+b-moustiker|moustiker|mustikɛʁ|mosquito net
+b-lavabo|lavabo|lavabo|sink
+b-tiyo|tiyo|tijo|tap / pipe
+b-poubel|poubel|pubɛl|bin
+b-bros|bros|bʁɔs|to brush
+b-dantifris|dantifris|dɑ̃tifʁis|toothpaste
+b-linet|linet|linɛt|glasses
+b-sapo|sapo|sapo|hat
+b-soulie|soulie|sulje|shoes
+b-pantalon|pantalon|pɑ̃talɔ̃|trousers
+b-simiz|simiz|simiz|shirt
+b-rob|rob|ʁɔb|dress
+b-short|short|sɔʁt|shorts
+b-fotey|fotey|fotɛj|armchair
+b-fourno|fourno|fuʁno|oven
+b-bol|bol|bɔl|bowl
+b-lesans|lesans|lesɑ̃s|petrol
+b-lestasion|lestasion|lɛstasjɔ̃|petrol station
+b-lapos|lapos|lapɔs|post office
+b-sinema|sinema|sinema|cinema
+b-nouvel|nouvel|nuvɛl|news
+b-listwar|listwar|listwaʁ|story
+b-diplom|diplom|diplɔm|diploma
+b-lezame|lezame|lezame|exam
+b-kolez|kolez|kolɛz|secondary school
+b-liniversite|liniversite|linivɛʁsite|university
+b-lakann|lakann|lakan|sugar cane
+b-lorz|lorz|lɔʁz|storm
+b-tonner|tonner|tɔnɛʁ|thunder
+b-lekler|lekler|leklɛʁ|lightning
+b-lapousier|lapousier|lapusjɛʁ|dust
+b-bravo|bravo|bʁavo|well done!
+b-salam|salam|salam|hi / bye (casual)
+b-wala|wala|wala|there you go
+b-orevwar|Orevwar|oʁevwaʁ|Goodbye
+b-silvouple|Silvouple|silvuple|Please
+b-bonswar|Bonswar|bɔ̃swaʁ|Good evening
+b-sa-la|sa-la|sa la|that one
+b-la-825|-la|la|the (after the noun)|Lisien-la = the dog.
+b-akonpagn|akonpagn|akɔ̃paɡn|to go with
+b-aksepte|aksepte|aksɛpte|to accept
+b-abandone|abandone|abɑ̃done|to give up
+b-imazine|imazine|imazine|to imagine
+b-kalkile|kalkile|kalkile|to calculate / think about
+b-protez|protez|pʁotɛz|to protect
+b-rasir|rasir|ʁasiʁ|to reassure
+b-konstrir|konstrir|kɔ̃stʁiʁ|to build
+b-brile|brile|bʁile|to burn
+b-frape|frape|fʁape|to knock / hit
+b-gaspiye|gaspiye|ɡaspije|to waste
+b-ronfle|ronfle|ʁɔ̃fle|to snore
+b-sove|sove|sove|to save / run away
+b-soufer|soufer|sufɛʁ|to suffer
+b-sonn|sonn|sɔn|to ring
+b-tranble|tranble|tʁɑ̃ble|to shake / shiver
+b-vey|vey|vɛj|to watch over / stay up
+b-vole|vole|vole|to steal / fly
+b-vomi|vomi|vomi|to vomit
+b-demenaze|demenaze|demenaze|to move house
+b-diskite|diskite|diskite|to discuss / chat
+b-prepare|prepare|pʁepaʁe|to prepare
+b-plante|plante|plɑ̃te|to plant
+b-kares|kares|kaʁɛs|to caress / cuddle
+b-lavites|lavites|lavitɛs|speed
+b-lafors|lafors|lafɔʁs|strength
+b-okontrer|okontrer|okɔ̃tʁɛʁ|on the contrary
+b-otan|otan|otɑ̃|as much
+b-apel|apel|apɛl|to call / be called|Mo apel Anna = my name is Anna.
+b-kone|kone|kone|to know (long form)|Mo pa kone = I don't know.
+b-koze|koze|koze|to talk / speak|Short form: koz. Koz kreol = speak Creole.
+b-ekzanp|ekzanp|ɛkzɑ̃p|example
+b-pou-vre|pou vre|pu vʁe|for real / seriously
+b-labitid|labitid|labitid|habit|Mo ena labitid = I'm used to it.
+b-lafet|lafet|lafɛt|party / celebration
+b-fet|fet|fɛt|party / to celebrate
+b-pwen|pwen|pwɛn|point / dot
+b-fason|fason|fasɔ̃|way / manner|Dan sa fason-la = in that way.
+b-dal|dal|dal|lentils (dal)
+b-rev|rev|ʁɛv|dream
+b-pri|pri|pʁi|price
+b-sans|sans|sɑ̃s|luck / chance
+b-kouran|kouran|kuʁɑ̃|electricity / current
+b-gou|gou|ɡu|taste
+b-repoze|repoze|ʁepoze|to rest
+b-reve|reve|ʁeve|to dream
+b-zoure|zoure|zuʁe|to scold / swear at
+b-oranz|oranz|oʁɑ̃z|orange (colour)
+b-salad|salad|salad|salad
+b-zetwal|zetwal|zetwal|star
+b-divorse|divorse|divɔʁse|to divorce
+b-swasann-dis|swasann-dis|swasan dis|seventy
+b-katrevin-dis|katrevin-dis|katʁevɛ̃ dis|ninety
+b-zanvie|zanvie|zɑ̃vje|January
+b-fevriye|fevriye|fevʁije|February
+b-avril|avril|avʁil|April
+b-zin|zin|zɛ̃|June
+b-zilye|zilye|zilje|July
+b-out|out|ut|August
+b-septam|septam|sɛptam|September
+b-oktob|oktob|ɔktɔb|October
+b-novam|novam|novam|November
+b-desam|desam|desam|December
+b-kamaron|kamaron|kamaʁɔ̃|freshwater prawns
+b-ourit|ourit|uʁit|octopus
+b-plito|plito|plito|rather
+b-direk|direk|diʁɛk|directly / straight
+b-zisteman|zisteman|zistemɑ̃|exactly / that's why
+b-egzakteman|egzakteman|ɛɡzaktemɑ̃|exactly
+b-parfe|parfe|paʁfe|perfect
+b-spesial|spesial|spesjal|special
+b-alere|alere|aleʁe|on time
+b-ladres|ladres|ladʁɛs|address
+b-kouler|kouler|kulɛʁ|colour
+b-lodor|lodor|lodɔʁ|smell
+b-regar|regar|ʁeɡaʁ|look / gaze
+b-lanvi|lanvi|lɑ̃vi|desire / craving
+b-konpliman|konpliman|kɔ̃plimɑ̃|compliment
+b-dodo|dodo|dodo|sleep (to a child) / dodo
+b-blese|blese|blese|injured / to hurt
+b-lestoma|lestoma|lɛstoma|stomach
+b-lagorz|lagorz|laɡɔʁz|throat
+b-kouyon|kouyon|kujɔ̃|silly / idiot (rude)
+b-fatigan|fatigan|fatiɡɑ̃|tiring
+b-interesan|interesan|ɛ̃teʁesɑ̃|interesting
+b-doute|doute|dute|to doubt
+b-kalme|kalme|kalme|to calm down
+b-ofer|ofer|ofɛʁ|to offer
+b-resevwar|resevwar|ʁesevwaʁ|to receive
+b-kontakte|kontakte|kɔ̃takte|to contact
+b-ranpli|ranpli|ʁɑ̃pli|to fill
+b-tourn|tourn|tuʁn|to turn
+b-respir|respir|ʁɛspiʁ|to breathe
+b-kreve|kreve|kʁeve|to burst / be exhausted
+b-sarze|sarze|saʁze|to charge / load
+b-selebre|selebre|selebʁe|to celebrate
+b-felisite|felisite|felisite|to congratulate
+b-konvink|konvink|kɔ̃vɛ̃k|to convince
+b-anpes|anpes|ɑ̃pɛs|to prevent
+b-trap|trap|tʁap|to catch / grab
+b-kouver|kouver|kuvɛʁ|to cover
+b-bat|bat|bat|to beat / hit
+b-touy|touy|tuj|to kill
+b-pik|pik|pik|to sting / prick
+b-sonze|sonze|sɔ̃ze|to think of / remember
+b-kwafe|kwafe|kwafe|to do (someone's) hair
+b-teste|teste|tɛste|to test / try out
+b-tradwir|tradwir|tʁadwiʁ|to translate
+b-zanimo|zanimo|zanimo|animal
+b-laplas|laplas|laplas|place / square / space
+b-landrwa|landrwa|lɑ̃dʁwa|place / spot
+b-vilaz|vilaz|vilaz|village
+b-kartie|kartie|kaʁtje|neighbourhood
+b-lari|lari|laʁi|street
+b-roupi|roupi|ʁupi|rupee
+b-monnen|monnen|mɔnɛn|change (coins)
+b-travayer|travayer|tʁavajɛʁ|worker
+b-konesans|konesans|konesɑ̃s|acquaintance / knowledge
+b-lapriyer|lapriyer|lapʁijɛʁ|prayer
+b-lafwa|lafwa|lafwa|faith
+b-liver|liver|livɛʁ|winter
+b-lete|lete|lete|summer
+b-minwi|minwi|mɛ̃wi|midnight
+b-midi|midi|midi|noon
+b-milyon|milyon|miljɔ̃|million
+b-koumansman|koumansman|kumɑ̃smɑ̃|the beginning
+b-kouraz|kouraz|kuʁaz|courage
+b-sagrin|sagrin|saɡʁɛ̃|sorrow / grief
+b-pitie|pitie|pitje|pity
+b-lafimen|lafimen|lafimɛn|smoke
+b-dife|dife|dife|fire
+b-bout|bout|but|piece / end
+b-morso|morso|mɔʁso|piece / bit
+b-zouti|zouti|zuti|tool
+b-lamenaz|lamenaz|lamenaz|housework
+b-zanbon|zanbon|zɑ̃bɔ̃|ham
+b-sosis|sosis|sosis|sausage
+b-pom|pom|pɔm|apple
+b-rezin|rezin|ʁezɛ̃|grapes
+b-masala|masala|masala|masala
+b-safran|safran|safʁɑ̃|turmeric
+b-kotomili|kotomili|kotomili|coriander
+b-tamaren|tamaren|tamaʁɛn|tamarind
+b-lapolitik|lapolitik|lapolitik|politics
+b-radio|radio|ʁadjo|radio
+b-internet|internet|ɛ̃tɛʁnɛt|internet
+b-video|video|video|video
+b-sel|sel|sɛl|only / single
+b-otour|otour|otuʁ|around
+b-atraver|atraver|atʁavɛʁ|through
+b-kont|kont|kɔ̃t|against
+b-selon|selon|selɔ̃|according to
+b-malgre|malgre|malɡʁe|despite
+b-fon|fon|fɔ̃|deep / bottom
+b-ot|ot|ɔt|high
+b-ba|ba|ba|low
+b-larz|larz|laʁz|wide
+b-solid|solid|solid|solid / strong
+b-fragil|fragil|fʁaɡil|fragile
+b-kar|kar|kaʁ|quarter
+b-douzenn|douzenn|duzɛn|dozen
+b-kilo|kilo|kilo|kilo
+b-lit|lit|lit|litre
+b-labarb|labarb|labaʁb|beard
+b-anfas|anfas|ɑ̃fas|opposite
+b-bonfam|bonfam|bɔ̃fam|old woman / lady
+b-leson|leson|lesɔ̃|lesson
+b-lerer|lerer|leʁɛʁ|error / mistake
+b-loyer|loyer|lojɛʁ|rent
+b-siro|siro|siʁo|cordial / syrup
+b-lapat|lapat|lapat|dough / paste
+b-lizinn|lizinn|lizin|factory
+b-sap|sap|sap|to get away / escape
+b-lasirans|lasirans|lasiʁɑ̃s|insurance
+#Phrases
+b-ki-manyer|Ki manyer?|ki manje|How are you? / How's it going?|The everyday greeting.
+b-mo-bien|Mo bien|mo bjɛ̃|I'm fine
+b-ki-nouvel|Ki nouvel?|ki nuvɛl|What's new? / How are you?
+b-mersi-boukou|Mersi boukou|mɛʁsi buku|Thank you very much
+b-eskiz-mwa|Eskiz mwa|ɛskiz mwa|Excuse me / sorry
+b-ki-to-apel|Ki to apel?|ki to apɛl|What's your name? (informal)
+b-mo-apel|Mo apel…|mo apɛl|My name is…
+b-ki-ler|Ki ler?|ki lɛʁ|What time is it?
+b-enn-tigit|enn tigit|ɛn tiɡit|a little
+b-mo-pa-konpran|Mo pa konpran|mo pa kɔ̃pʁɑ̃|I don't understand
+b-koz-plis-dousman|Koz plis dousman|koz plis dusmɑ̃|Speak more slowly
+b-ki-sa|Ki sa?|ki sa|What's that?
+b-komie-sa|Komie sa?|komje sa|How much is that?
+b-kot-to-res|Kot to res?|kot to ʁɛs|Where do you live?
+b-mo-pe-aprann-kreol|Mo pe aprann kreol|mo pe apʁan kʁeol|I'm learning Creole
+b-mo-kontan-twa|Mo kontan twa|mo kɔ̃tɑ̃ twa|I love you / I like you
+b-pena-problem|Pena problem|pena pʁoblɛm|No problem
+b-ki-to-pe-fer|Ki to pe fer?|ki to pe fɛʁ|What are you doing?
+b-mo-finn-fini|Mo finn fini|mo fin fini|I've finished
+b-ki-ena|ki ena?|ki ena|what's up? / what is there?
+b-ki-pase|ki pase?|ki pase|what's happening?
+b-mo-leker|mo leker|mo lekɛʁ|my darling (lit. my heart)
+b-pa-kone|pa kone|pa kone|dunno
+b-mo-lamour|mo lamour|mo lamuʁ|my love
+b-atann-enn-ti-moman|atann enn ti moman|atan ɛn ti momɑ̃|wait a moment
+b-pa-fer-sa|pa fer sa|pa fɛʁ sa|don't do that
+b-mo-kontan-twa-boukou|mo kontan twa boukou|mo kɔ̃tɑ̃ twa buku|I love you so much
+b-ki-ler-to-pou-retourne|ki ler to pou retourne?|ki lɛʁ to pu ʁetuʁne|what time will you be back?
+b-bon-dimounn|bon dimounn|bɔ̃ dimun|a good person
+b-to-manke-mwa|to manke mwa|to mɑ̃ke mwa|I miss you
+b-mo-pe-al-travay|mo pe al travay|mo pe al tʁavaj|I'm going to work
+b-mo-pans-twa|mo pans twa|mo pɑ̃s twa|I'm thinking of you
+b-mo-finn-arive|mo finn arive|mo fin aʁive|I've arrived
+b-mo-bizin-twa|mo bizin twa|mo bizɛ̃ twa|I need you
+b-mo-lor-semin|mo lor semin|mo lɔʁ semɛ̃|I'm on my way
+b-res-ar-mwa|res ar mwa|ʁɛs aʁ mwa|stay with me
+b-to-nn-manze|to'nn manze?|tɔn mɑ̃ze|have you eaten?
+b-ki-nou-pou-manze-aswar|ki nou pou manze aswar?|ki nu pu mɑ̃ze aswaʁ|what are we eating tonight?
+b-ti-frer|ti frer|ti fʁɛʁ|little brother
+b-pa-mal|pa mal|pa mal|not bad
+b-mo-gagn-fin|mo gagn fin|mo ɡaɡn fɛ̃|I'm hungry
+b-bon-marse|bon marse|bɔ̃ maʁse|cheap
+b-gran-ser|gran ser|ɡʁɑ̃ sɛʁ|big sister
+b-mo-swaf|mo swaf|mo swaf|I'm thirsty
+b-semenn-prosenn|semenn prosenn|semɛn pʁosɛn|next week
+b-mo-fatige|mo fatige|mo fatiɡe|I'm tired
+b-fer-mal|fer mal|fɛʁ mal|to hurt|Mo latet fer mal = my head hurts.
+b-semenn-pase|semenn pase|semɛn pase|last week
+b-mo-pe-al-dormi|mo pe al dormi|mo pe al dɔʁmi|I'm going to sleep
+b-mo-pe-al-benye|mo pe al benye|mo pe al benje|I'm going to shower
+b-ferm-laport|ferm laport|fɛʁm lapɔʁt|close the door
+b-tou-drwat|tou drwat|tu dʁwat|straight ahead
+b-kot-mo-kamarad|kot mo kamarad|kɔt mo kamaʁad|at my friend's place
+b-tegn-lalimier|tegn lalimier|tɛɡn lalimjɛʁ|turn off the light
+b-travay-lakaz|travay lakaz|tʁavaj lakaz|housework
+b-alim-lalimier|alim lalimier|alim lalimjɛʁ|turn on the light
+b-kot-lakle|kot lakle?|kɔt lakle|where's the key?
+b-pas-mwa-dilo|pas mwa dilo|pas mwa dilo|pass me the water
+b-ki-to-anvi-fer|ki to anvi fer?|ki to ɑ̃vi fɛʁ|what do you want to do?
+b-lekol-primer|lekol primer|lekɔl pʁimɛʁ|primary school
+b-sorti-ansam|sorti ansam|sɔʁti ɑ̃sam|to go out together
+b-ki-to-anvi-manze|ki to anvi manze?|ki to ɑ̃vi mɑ̃ze|what do you feel like eating?
+b-lamer-kalm|lamer kalm|lamɛʁ kalm|calm sea
+b-to-bel|to bel|to bɛl|you're beautiful
+b-nou-sorti|nou sorti?|nu sɔʁti|shall we go out?
+b-mo-fier-ar-twa|mo fier ar twa|mo fjɛʁ aʁ twa|I'm proud of you
+b-anvi-plore|anvi plore|ɑ̃vi ploʁe|feel like crying
+b-to-kontan|to kontan?|to kɔ̃tɑ̃|do you like it?
+b-mo-regret|mo regret|mo ʁeɡʁɛt|I'm sorry
+b-mo-kontan-sa|mo kontan sa|mo kɔ̃tɑ̃ sa|I like that
+b-mo-pa-kontan-sa|mo pa kontan sa|mo pa kɔ̃tɑ̃ sa|I don't like that
+b-pa-ankor|pa ankor|pa ɑ̃kɔʁ|not yet
+b-pa-fache|pa fache|pa fatʃe|don't be angry
+b-pa-grav|pa grav|pa ɡʁav|never mind / no big deal
+b-pa-zame|pa zame|pa zame|never
+b-pa-trakase|pa trakase|pa tʁakase|don't worry
+b-ti-zanfan|ti zanfan|ti zɑ̃fɑ̃|little child
+b-mersi-pou-tou|mersi pou tou|mɛʁsi pu tu|thanks for everything
+b-to-korek|to korek?|to koʁɛk|are you OK?
+b-zanfan-gate|zanfan gate|zɑ̃fɑ̃ ɡate|spoiled child
+b-zot-bien|zot bien?|zɔt bjɛ̃|are you all well?
+b-pa-bizin|pa bizin|pa bizɛ̃|don't / no need|Pa bizin trakase = don't worry.
+b-mo-pa-korek|mo pa korek|mo pa koʁɛk|I'm not OK
+b-mo-pa-kone|mo pa kone|mo pa kone|I don't know
+b-to-ena-rezon|to ena rezon|to ena ʁezɔ̃|you're right
+b-mo-kone|mo kone|mo kone|I know
+b-ti-pe|ti pe|ti pe|was …-ing|Mo ti pe dormi = I was sleeping.
+b-atann-mwa|atann mwa|atan mwa|wait for me
+b-ki-to-pe-dir|ki to pe dir?|ki to pe diʁ|what are you saying?
+b-ti-pou|ti pou|ti pu|would|Mo ti pou vini = I would have come.
+b-vinn-isi|vinn isi|vin isi|come here
+b-repete-silvouple|repete silvouple|ʁepete silvuple|please repeat
+b-get-mwa|get mwa|ɡɛt mwa|look at me
+b-sa-mem|sa mem!|sa mɛm|exactly! / that's it!
+b-ekout-mwa|ekout mwa|ekut mwa|listen to me
+b-pa-vre|pa vre?|pa vʁe|isn't it? / right?
+b-dir-mwa|dir mwa|diʁ mwa|tell me
+b-zordi-gramatin|zordi gramatin|zɔʁdi ɡʁamatɛ̃|this morning
+b-vremem-1098|vremem?|vʁemɛm|really?
+b-lese-mwa|lese mwa|lese mwa|leave me alone
+b-zordi-aswar|zordi aswar|zɔʁdi aswaʁ|this evening / tonight
+b-pa-posib|pa posib!|pa posib|no way!
+b-mo-la|mo la|mo la|I'm here
+b-yer-aswar|yer aswar|jɛʁ aswaʁ|last night
+b-mo-pa-krwar|mo pa krwar|mo pa kʁwaʁ|I don't think so
+b-mo-pe-vini|mo pe vini|mo pe vini|I'm coming
+b-demin-gramatin|demin gramatin|demɛ̃ ɡʁamatɛ̃|tomorrow morning
+b-mo-krwar-wi|mo krwar wi|mo kʁwaʁ wi|I think so
+b-kan-to-pe-vini|kan to pe vini?|kɑ̃ to pe vini|when are you coming?
+b-tou-le-zour|tou le zour|tu le zuʁ|every day
+b-kifer-pa|kifer pa?|kifɛʁ pa|why not?
+b-ki-to-finn-fer-zordi|ki to finn fer zordi?|ki to fin fɛʁ zɔʁdi|what did you do today?
+b-fin-semenn|fin semenn|fɛ̃ semɛn|weekend
+b-pa-mo-problem|pa mo problem|pa mo pʁoblɛm|not my problem
+b-bros-dan|bros dan|bʁɔs dɑ̃|toothbrush
+b-bonn-nwit|bonn nwit|bɔn nwit|good night
+b-mo-pe-badine|mo pe badine|mo pe badine|I'm joking
+b-dormi-bien|dormi bien|dɔʁmi bjɛ̃|sleep well
+b-bonn-zourne|bonn zourne|bɔn zuʁne|have a good day
+b-bonn-fet|bonn fet|bɔn fɛt|happy birthday / happy holidays
+b-bonn-apeti|bonn apeti|bɔn apeti|enjoy your meal
+b-lerla-mem|lerla mem|lɛʁla mɛm|right then
+b-bonn-lane|bonn lane|bɔn lane|happy new year
+b-bon-gou|bon gou|bɔ̃ ɡu|tasty
+b-amize-twa|amize twa|amize twa|have fun
+b-pa-mem|pa mem|pa mɛm|not even
+b-kot-to-ete|kot to ete?|kɔt to ete|where are you?
+b-pa-bon|pa bon|pa bɔ̃|not good
+b-mo-dan-lakaz|mo dan lakaz|mo dɑ̃ lakaz|I'm at home
+b-tro-bon|tro bon|tʁo bɔ̃|so good
+b-mo-pe-al-lakaz|mo pe al lakaz|mo pe al lakaz|I'm going home
+b-mari-bon|mari bon|maʁi bɔ̃|really good
+b-mo-lavi|mo lavi|mo lavi|my life (darling)
+b-to-pe-vini-manze|to pe vini manze?|to pe vini mɑ̃ze|are you coming to eat?
+b-pa-ditou|pa ditou|pa ditu|not at all
+b-mo-pou-twa|mo pou twa|mo pu twa|I'm yours
+b-manze-pare|manze pare|mɑ̃ze paʁe|food's ready
+b-to-pou-mwa|to pou mwa|to pu mwa|you're mine
+b-lav-to-lamin|lav to lamin|lav to lamɛ̃|wash your hands
+b-ki-to-pe-fer-aswar|ki to pe fer aswar?|ki to pe fɛʁ aswaʁ|what are you doing tonight?
+b-pa-bliye|pa bliye|pa blije|don't forget
+b-to-nn-bien-dormi|to'nn bien dormi?|tɔn bjɛ̃ dɔʁmi|did you sleep well?
+b-mo-pe-sorti|mo pe sorti|mo pe sɔʁti|I'm going out
+b-mo-finn-reve-twa|mo finn reve twa|mo fin ʁeve twa|I dreamt of you
+b-mo-pa-pou-tar|mo pa pou tar|mo pa pu taʁ|I won't be late
+b-boukou-dimounn|boukou dimounn|buku dimun|lots of people
+b-to-tro-zoli|to tro zoli|to tʁo zoli|you're so pretty
+b-telefonn-mwa|telefonn mwa|telefɔn mwa|call me
+b-to-tro-bon|to tro bon|to tʁo bɔ̃|you're too kind / so good
+b-anvoy-mwa-enn-mesaz|anvoy mwa enn mesaz|ɑ̃vɔj mwa ɛn mesaz|send me a message
+b-pa-kit-mwa|pa kit mwa|pa kit mwa|don't leave me
+b-ki-to-pe-get|ki to pe get?|ki to pe ɡɛt|what are you watching?
+b-mo-pa-pou-kit-twa|mo pa pou kit twa|mo pa pu kit twa|I won't leave you
+b-met-televizion|met televizion|mɛt televizjɔ̃|put the TV on
+b-fer-mwa-konfians|fer mwa konfians|fɛʁ mwa kɔ̃fjɑ̃s|trust me
+b-tegn-televizion|tegn televizion|tɛɡn televizjɔ̃|turn the TV off
+b-mo-pe-atann-twa|mo pe atann twa|mo pe atan twa|I'm waiting for you
+b-to-finn-trouv-mo-lakle|to finn trouv mo lakle?|to fin tʁuv mo lakle|have you seen my key?
+b-pa-koz-koumsa|pa koz koumsa|pa kɔz kumsa|don't talk like that
+b-pa-ena-dipin|pa ena dipin|pa ena dipɛ̃|there's no bread
+b-nou-bizin-koze|nou bizin koze|nu bizɛ̃ koze|we need to talk
+b-bizin-al-aste|bizin al aste|bizɛ̃ al aste|we need to go shopping
+b-mo-pa-ti-rod-dir-sa|mo pa ti rod dir sa|mo pa ti ʁɔd diʁ sa|I didn't mean that
+b-ki-ler-li-ete|ki ler li ete?|ki lɛʁ li ete|what time is it?
+b-anou-fer-lapes|anou fer lapes|anu fɛʁ lapɛs|let's make up
+b-li-tar|li tar|li taʁ|it's late
+b-bon-ale|bon ale|bɔ̃ ale|alright then / bye
+b-mo-kontan-to-sourir|mo kontan to sourir|mo kɔ̃tɑ̃ to suʁiʁ|I love your smile
+b-li-boner|li boner|li bonɛʁ|it's early
+b-mo-kontan-kan-to-riye|mo kontan kan to riye|mo kɔ̃tɑ̃ kɑ̃ to ʁije|I love it when you laugh
+b-fer-enn-dite|fer enn dite|fɛʁ ɛn dite|make some tea
+b-mo-pe-fer-manze|mo pe fer manze|mo pe fɛʁ mɑ̃ze|I'm cooking
+b-sa-bon-sa|sa bon sa!|sa bɔ̃ sa|that's good!
+b-dipin-mezon|dipin mezon|dipɛ̃ mezɔ̃|homemade bread
+b-mo-kontan-to-kari|mo kontan to kari|mo kɔ̃tɑ̃ to kaʁi|I love your curry
+b-nou-pou-trouve|nou pou trouve|nu pu tʁuve|we'll see
+b-pa-kone-ki-pou-fer|pa kone ki pou fer|pa kone ki pu fɛʁ|don't know what to do
+b-ki-problem|ki problem?|ki pʁoblɛm|what's the problem?
+b-pena-nanye|pena nanye|pena nanje|it's nothing
+b-mo-bien-kontan|mo bien kontan|mo bjɛ̃ kɔ̃tɑ̃|I'm really glad
+b-ena-kiken|ena kiken?|ena kikɛn|is anyone there?
+b-poul-kari|poul kari|pul kaʁi|chicken curry
+b-mo-dakor|mo dakor|mo dakɔʁ|I agree
+b-pwason-fri|pwason fri|pwasɔ̃ fʁi|fried fish
+b-pa-ankor-fini|pa ankor fini|pa ɑ̃kɔʁ fini|not finished yet
+b-diri-fri|diri fri|diʁi fʁi|fried rice
+b-mine-bouyi|mine bouyi|mine buji|boiled noodles
+b-dite-dile|dite dile|dite dile|milk tea
+b-dilo-so|dilo so|dilo so|hot water
+b-dilo-fre|dilo fre|dilo fʁe|cold water
+b-manze-lakaz|manze lakaz|mɑ̃ze lakaz|home cooking
+b-lakaz-mama|lakaz mama|lakaz mama|mum's house
+b-pran-prete|pran prete|pʁɑ̃ pʁete|to borrow
+b-fer-lavesel|fer lavesel|fɛʁ lavesɛl|to do the dishes
+b-fer-menaz|fer menaz|fɛʁ menaz|to do the housework
+b-fer-komision|fer komision|fɛʁ komisjɔ̃|to do the shopping / run errands
+b-fer-sport|fer sport|fɛʁ spɔʁt|to exercise
+b-fer-kado|fer kado|fɛʁ kado|to give a present
+b-fer-konesans|fer konesans|fɛʁ konesɑ̃s|to get to know
+b-fer-enn-tour|fer enn tour|fɛʁ ɛn tuʁ|to go for a walk / drive
+b-fer-atansion|fer atansion|fɛʁ atɑ̃sjɔ̃|to be careful
+b-fer-vit|fer vit|fɛʁ vit|to hurry
+b-fer-dodo|fer dodo|fɛʁ dodo|to sleep (to a child)
+b-tir-foto|tir foto|tiʁ foto|to take a photo
+b-ariv-tar|ariv tar|aʁiv taʁ|to be late
+b-fer-lapes|fer lapes|fɛʁ lapɛs|to make peace / make up

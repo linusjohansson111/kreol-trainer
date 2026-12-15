@@ -9,11 +9,16 @@ A personal iPhone home-screen web app for learning Mauritian Creole: spaced-repe
 
 ## handoff/
 
-The original single-file app and its notes (`handoff/README.md`). It's reference material to port from, not built or linted. The deck data (`RAW` in `handoff/index.html`, `data/ranked.json`) is the source of truth for card content until it's moved into `src/`.
+The original single-file app and its notes (`handoff/README.md`). It's reference material to port from, not built or linted.
+
+## data/
+
+- `data/deck.txt`: the built-in deck, the source of truth for card content. Lines are `id|kr|ipa|en|note` (note optional). A `#Group` line sets the group for the lines after it. Line order is the order new cards are introduced.
+- `data/glossary.txt`: extra `kr|en` meanings for Listen's tap-to-translate, used alongside the single-word cards.
 
 ## Gotchas
 
-- A card's id is `b-` + a slug of its Kreol text. Changing the Kreol text changes the id, which orphans that card's progress and its audio file (audio is named by card id).
+- Card ids are stored explicitly in `data/deck.txt`. Never change an existing id: progress, sync records and audio files (`<id>.m4a`) are keyed by it. Editing a card's Kreol text keeps its id.
 - Hosting is GitHub Pages from a public repo, so builds use a relative base (`base: "./"`). Never put user data (progress, transcripts, tokens) in the repo: it lives on the device and in the user's private GitHub Gist.
 - Card audio is pre-generated with Meta's MMS-TTS Mauritian model (`facebook/mms-tts-mfe`, CC-BY-NC 4.0, credited in the app). It doesn't run on the phone. Its alphabet is Lortograf spelling (no c, j or q).
 - The French Web Speech voice and the "say-as" respellings from the handoff are intentionally dropped.
