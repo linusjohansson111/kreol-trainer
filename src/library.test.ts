@@ -192,16 +192,18 @@ describe("Library line edits", () => {
     const base = L(2000);
     const open = libLines(store, "sc-1", base);
     expect(open).toEqual({ lines: base, stale: false });
-    saveLibLines(store, "sc-1", base, open.lines);
+    saveLibLines(store, "sc-1", base, open.lines, "Ep 1");
     expect(store.snapshot().clips).toEqual({});
 
     const edited = structuredClone(open.lines);
     edited[1500].text = "Mo pe aprann kreol";
     edited.splice(10, 1);
-    saveLibLines(store, "sc-1", base, edited);
+    saveLibLines(store, "sc-1", base, edited, "Ep 1");
     const rec = store.snapshot().clips[libKey("sc-1")];
     expect(rec).toBeDefined();
     expect(JSON.stringify(rec).length).toBeLessThan(300);
+    // Builds from before the Library list it as a recording instead of crashing.
+    expect(rec).toMatchObject({ title: "Ep 1", lines: [] });
     expect(libLines(store, "sc-1", base)).toEqual({
       lines: edited,
       stale: false,
@@ -215,7 +217,7 @@ describe("Library line edits", () => {
     });
 
     // Back to the gist's version: the edits go.
-    saveLibLines(store, "sc-1", base, base);
+    saveLibLines(store, "sc-1", base, base, "Ep 1");
     expect(store.all("clips")).toEqual({});
   });
 
@@ -233,7 +235,10 @@ function fakeGitHub() {
   const files: Record<string, unknown> = {
     "index.json": {
       version: 1,
-      items: [item({ id: "sc-1", bytes: 6 })],
+      items: [
+        item({ id: "sc-1", bytes: 6 }),
+        { ...item({ id: "typo" }), durationSec: "600" },
+      ],
     },
     "sc-1.lines.json": { lines: [{ t0: 0, t1: 1, text: "Bonzour" }] },
   };
@@ -293,6 +298,8 @@ describe("reading the media gist", () => {
     const got = await loadIndex("tok", gh.fetchFn);
     expect(got?.gist).toEqual({ owner: "me", id: "media" });
     expect(got?.items.map((i) => i.id)).toEqual(["sc-1"]);
+    // A download is dropped only once the index stops naming it, not when one field is bad.
+    expect(got?.listed).toEqual(new Set(["sc-1", "typo"]));
     const g = got?.gist ?? { owner: "", id: "" };
     const it = got?.items[0] as LibItem;
     expect(await fetchTranscript(g, it, gh.fetchFn)).toEqual([

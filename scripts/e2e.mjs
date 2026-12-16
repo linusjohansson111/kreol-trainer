@@ -248,6 +248,21 @@ try {
     "opening it puts no lines in the clips collection",
   );
 
+  // Fixing one line's text keeps only that line, times intact, as the synced edit.
+  await page.locator("#l-bedit").tap();
+  await page.locator("#sheet .ex").first().fill("To pe vini la");
+  await page.locator("#e-save").tap();
+  const rec = await page.evaluate(
+    (id) =>
+      JSON.parse(localStorage.getItem("kreol.clips") ?? "{}")[`lib:${id}`],
+    ID,
+  );
+  check(
+    JSON.stringify(rec?.hunks) ===
+      JSON.stringify([[0, 1, [{ t0: 0, t1: 0.7, text: "To pe vini la" }]]]),
+    "an edit to one line stores just that line",
+  );
+
   await page.locator("#l-back").tap();
   await shot(page, "downloaded");
   check(
@@ -273,6 +288,10 @@ try {
   check(
     (await page.locator("#l-trans .line").count()) === 2,
     "offline, the transcript is shown",
+  );
+  check(
+    (await page.locator("#l-trans").innerText()).includes("To pe vini la"),
+    "offline, the user's edit is applied",
   );
 
   check(

@@ -258,14 +258,34 @@ async function rawJson(
   }
 }
 
-/** The media gist and its items, or null when there is no media gist. */
+/** Every id the index names, usable item or not; null when it has no items list at all. */
+function listedIds(data: unknown): Set<string> | null {
+  const raw = (data as { items?: unknown } | null)?.items;
+  if (!Array.isArray(raw)) return null;
+  const ids = new Set<string>();
+  for (const x of raw) {
+    const id = (x as { id?: unknown } | null)?.id;
+    if (typeof id === "string") ids.add(id);
+  }
+  return ids;
+}
+
+/**
+ * The media gist and its items, or null when there is no media gist. `listed` holds every id
+ * the index names, so a download is only dropped once its item is really gone.
+ */
 export async function loadIndex(
   token: string,
   fetchFn: typeof fetch = fetch,
-): Promise<{ gist: MediaGist; items: LibItem[] } | null> {
+): Promise<{
+  gist: MediaGist;
+  items: LibItem[];
+  listed: Set<string> | null;
+} | null> {
   const gist = await findMediaGist(token, fetchFn);
   if (!gist) return null;
-  return { gist, items: parseIndex(await rawJson(gist, INDEX, fetchFn)) };
+  const data = await rawJson(gist, INDEX, fetchFn);
+  return { gist, items: parseIndex(data), listed: listedIds(data) };
 }
 
 export async function fetchTranscript(
@@ -420,8 +440,14 @@ export function applyHunks(base: Line[], hunks: Hunk[]): Line[] {
 export const libKey = (id: string) => `lib:${id}`;
 export const isLibKey = (key: string) => key.startsWith("lib:");
 
+/**
+ * A Library item's line edits. `title` and the empty `lines` let builds from before the Library,
+ * which list every `clips` record as a recording, show it instead of crashing.
+ */
 interface LibEdits {
   lib: string;
+  title: string;
+  lines: [];
   base: string;
   hunks: Hunk[];
 }
@@ -449,12 +475,15 @@ export function saveLibLines(
   id: string,
   base: Line[],
   lines: Line[],
+  title: string,
 ): void {
   const hunks = diffLines(base, lines);
   if (!hunks.length) store.del("clips", libKey(id));
   else
     store.put("clips", libKey(id), {
       lib: id,
+      title,
+      lines: [],
       base: hashLines(base),
       hunks,
     } satisfies LibEdits);
@@ -512,6 +541,8 @@ export class Library {
   private aborts = new Map<string, AbortController>();
   private refreshing: Promise<void> | null = null;
   private listeners = new Set<(id?: string) => void>();
+  /** Settles once `downloaded` holds what IndexedDB has. */
+  readonly ready: Promise<void>;
 
   constructor(
     private token: () => string | undefined = () => loadLocal().token,
@@ -520,7 +551,7 @@ export class Library {
     const c = loadCache();
     this.items = c.items;
     this.gist = c.gist;
-    void mediaIds("library").then((ids) => {
+    this.ready = mediaIds("library").then((ids) => {
       for (const id of ids) this.downloaded.add(id);
       this.emit();
     });
@@ -553,13 +584,15 @@ export class Library {
       const got = await loadIndex(token, this.fetchFn);
       this.error = null;
       this.missing = !got;
-      if (got) {
-        this.gist = got.gist;
-        this.items = got.items;
-        saveCache(got);
-        // Downloads the gist no longer lists would take space with no way to reach them.
+      this.gist = got?.gist ?? null;
+      this.items = got?.items ?? [];
+      saveCache({ gist: this.gist, items: this.items });
+      // Downloads the index no longer names would take space with no way to reach them.
+      const listed = got?.listed;
+      if (listed) {
+        await this.ready;
         for (const id of this.downloaded)
-          if (!this.item(id)) void this.remove(id);
+          if (!listed.has(id)) void this.remove(id);
       }
     } catch (e) {
       this.error =
@@ -640,11 +673,16 @@ export class Library {
       try {
         t = this.cached(
           item,
-          await fetchTranscript(this.gist, item, this.fetchFn),
+          await fetchTranscript(
+            this.gist,
+            item,
+            this.fetchFn,
+            AbortSignal.timeout(8000),
+          ),
         );
         await putMedia(item.id, t, "transcripts");
       } catch {
-        /* offline: keep the device's copy */
+        /* offline or slow: keep the device's copy */
       }
     }
     return { blob, lines: t?.lines ?? [], kind: t?.kind ?? null };

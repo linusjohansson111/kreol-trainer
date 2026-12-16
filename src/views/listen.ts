@@ -318,6 +318,7 @@ export class ListenView {
   private async tapLib(id: string): Promise<void> {
     const it = this.lib.item(id);
     if (!it || this.lib.progress.has(id)) return;
+    await this.lib.ready;
     if (!this.lib.downloaded.has(id)) {
       try {
         if (!(await this.lib.download(it))) return;
@@ -337,6 +338,8 @@ export class ListenView {
 
   private async openLib(it: LibItem): Promise<void> {
     const got = await this.lib.open(it);
+    // The user may have opened something else, or left Listen, meanwhile.
+    if (!this.visible() || this.clip) return;
     if (!got) {
       toast(
         "The download isn't on this device any more. Tap it to download again.",
@@ -550,6 +553,7 @@ export class ListenView {
         this.libOpen.item.id,
         this.libOpen.base,
         this.clip.lines,
+        this.libOpen.item.title,
       );
     else this.app.store.put("clips", this.clipId, this.clip);
   }
@@ -1006,7 +1010,12 @@ export class ListenView {
 
   private editLines(): void {
     if (!this.clip) return;
-    const rows = this.lines.map((l) => ({ t: fmtP(l.t0), x: l.text }));
+    // Each row keeps its line, so a row whose time wasn't touched keeps its exact start and end.
+    const rows: { t: string; x: string; l?: Line }[] = this.lines.map((l) => ({
+      t: fmtP(l.t0),
+      x: l.text,
+      l,
+    }));
     const body = openSheet(
       `<h2>Edit lines</h2>
       <p class="muted">Times are start times (minutes:seconds). “Now” sets the current playback position.</p>
@@ -1064,7 +1073,11 @@ export class ListenView {
       read();
       this.clip.lines = rows
         .filter((r) => r.x.trim())
-        .map((r) => ({ t0: parseT(r.t), t1: null, text: r.x.trim() }))
+        .map((r) =>
+          r.l && r.t === fmtP(r.l.t0)
+            ? { t0: r.l.t0, t1: r.l.t1, text: r.x.trim() }
+            : { t0: parseT(r.t), t1: null, text: r.x.trim() },
+        )
         .sort((a, b) => (a.t0 ?? 1e9) - (b.t0 ?? 1e9));
       this.shown.clear();
       this.saveClip();
