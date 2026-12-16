@@ -1,0 +1,23 @@
+[project]
+name = "kreol-media"
+version = "0.1.0"
+description = "Fills the private media gist: Enquête en Direct from SoundCloud and daily Allô Maurice recordings."
+requires-python = ">=3.12"
+dependencies = ["yt-dlp==2026.12.12"]
+
+[project.scripts]
+kreol-media = "kreol_media.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+default-groups = ["dev"]
+environments = ["sys_platform == 'linux'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"

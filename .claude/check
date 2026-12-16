@@ -8,3 +8,4 @@ npm run --silent lint
 npm run --silent test
 uv run --project tools/audio --no-sync pytest -q tools/audio/tests
 uv run --project tools/transcribe --no-sync pytest -q tools/transcribe/tests
+uv run --project tools/media --no-sync pytest -q tools/media/tests

@@ -1,0 +1,89 @@
+"""The media gist's index.json: {"version": 1, "items": [Item]}, items keyed by id.
+
+Other writers (transcribe-ci, paradisec-import) share the file, so unknown fields and items are
+kept as they are, and an item's transcript is never changed here.
+"""
+
+import json
+import re
+from pathlib import Path
+
+INDEX = "index.json"
+SAFE_NAME = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+
+
+def empty() -> dict:
+    return {"version": 1, "items": []}
+
+
+def load(path: Path) -> dict:
+    if not path.exists():
+        return empty()
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(doc, dict) or not isinstance(doc.get("items"), list):
+        raise ValueError(f"{path} is not an index: needs an items list")
+    return doc
+
+
+def dumps(doc: dict) -> str:
+    return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+
+
+def save(doc: dict, path: Path) -> None:
+    path.write_text(dumps(doc), encoding="utf-8")
+
+
+def item_ids(doc: dict) -> set[str]:
+    return {it["id"] for it in doc["items"] if isinstance(it, dict) and isinstance(it.get("id"), str)}
+
+
+def make_item(item_id: str, title: str, source: str, date: str, duration: float, size: int,
+              credit: str) -> dict:  # fmt: skip
+    return {
+        "id": item_id,
+        "title": title,
+        "source": source,
+        "date": date,
+        "durationSec": round(duration, 1),
+        "audio": f"{item_id}.m4a",
+        "bytes": size,
+        "transcript": None,
+        "transcriptKind": None,
+        "credit": credit,
+    }
+
+
+def upsert(doc: dict, item: dict) -> None:
+    """Replaces the item with the same id in place (keeping its transcript and any fields this
+    tool doesn't write), or appends it."""
+    items = doc["items"]
+    for i, old in enumerate(items):
+        if isinstance(old, dict) and old.get("id") == item["id"]:
+            new = {**old, **item}
+            if old.get("transcript"):
+                new["transcript"] = old["transcript"]
+                new["transcriptKind"] = old.get("transcriptKind")
+            items[i] = new
+            return
+    items.append(item)
+
+
+def remove(doc: dict, ids: set[str]) -> list[dict]:
+    """Drops the items with these ids and returns them."""
+    gone = [it for it in doc["items"] if isinstance(it, dict) and it.get("id") in ids]
+    doc["items"] = [it for it in doc["items"] if not (isinstance(it, dict) and it.get("id") in ids)]
+    return gone
+
+
+def files_of(item: dict) -> list[str]:
+    """The gist files an item owns: its audio and transcript, when they're plain file names."""
+    names = [item.get("audio"), item.get("transcript")]
+    return [n for n in names if isinstance(n, str) and SAFE_NAME.match(n) and n != INDEX]
+
+
+def prune_selection(items: list, source: str = "allo-maurice", keep: int = 30) -> list[str]:
+    """Ids of the items from `source` beyond the `keep` newest (by date, then id)."""
+    mine = [it for it in items if isinstance(it, dict) and it.get("source") == source
+            and isinstance(it.get("id"), str)]  # fmt: skip
+    mine.sort(key=lambda it: (str(it.get("date", "")), it["id"]), reverse=True)
+    return [it["id"] for it in mine[keep:]]

@@ -4,11 +4,12 @@ A personal iPhone home-screen web app for learning Mauritian Creole: spaced-repe
 
 ## Commands
 
-- `npm run dev`: dev server. `.claude/check`: typecheck + Biome lint + Vitest + the pytest suites of `tools/audio` and `tools/transcribe`. `npm run build`: static build into `dist/`.
+- `npm run dev`: dev server. `.claude/check`: typecheck + Biome lint + Vitest + the pytest suites of `tools/audio`, `tools/transcribe` and `tools/media`. `npm run build`: static build into `dist/`.
 - `npm run e2e`: Playwright check of Listen's Library against a mocked GitHub (builds into a temp folder; not part of `.claude/check`).
 - `npx biome check --write .` fixes formatting and lint.
 - Card audio: `uv run --project tools/audio kreol-audio` (see `tools/audio/README.md`).
 - Media transcripts: the Transcribe workflow, nightly on `main` (see `tools/transcribe/README.md`). Its log is public: print only ids, counts and durations.
+- Media gist (SoundCloud episodes, the daily Allô Maurice recording): `uv run --project tools/media kreol-media` (see `tools/media/README.md`). Cron runs an installed copy: after changing `tools/media`, rerun `uv tool install --force --reinstall ./tools/media`.
 
 ## handoff/
 

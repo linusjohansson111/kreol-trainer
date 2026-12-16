@@ -6,3 +6,4 @@ if ! command -v npm >/dev/null; then export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nv
 npm ci --no-audit --no-fund
 uv sync --project tools/audio --locked
 uv sync --project tools/transcribe --locked
+uv sync --project tools/media --locked
