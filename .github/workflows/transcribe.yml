@@ -14,9 +14,6 @@ on:
       minutes:
         description: "Time limit in minutes (at most 330: a job stops before 5 h 30 min)"
         default: "330"
-  # TEMPORARY, removed before landing: runs the self-test (no secret, no gist) on this branch.
-  push:
-    branches: [feat/transcribe-ci]
 
 permissions:
   contents: read
@@ -32,7 +29,8 @@ jobs:
     timeout-minutes: 355
     env:
       UV_PROJECT: tools/transcribe
-      # Only a scheduled or dispatched run on main gets the secret and touches the gist.
+      # Only a scheduled or dispatched run on main gets the secret and touches the gist. A dispatch
+      # on another branch runs just the self-test.
       MEDIA: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
       HF_HUB_DISABLE_TELEMETRY: "1"
