@@ -2,39 +2,53 @@
 
 ## Goal
 
-Switching tabs (Cards, Listen, Deck, Settings), searching the Deck and opening the app all feel instant. Today the Deck tab rebuilds its whole list every time it's shown (124 ms with the CPU slowed 4×), every search keystroke re-renders it, and startup waits up to 1.2 s for the audio manifest before showing the first card.
+Switching tabs (Cards, Listen, Deck, Settings), searching the Deck and opening the app are instant: about 10× faster than today. Today the Deck tab rebuilds its whole list every time it's shown, every search keystroke re-renders it, and startup waits up to 1.2 s for the audio manifest before showing the first card.
 
 ## Out of scope
 
 - Speaker playback (`instant-audio`), which owns `ClipPlayer` and the speaker handlers.
-- Any change to the look (the redesign stays as it is) or to behavior.
+- Card flip and grade, and removing animations and transitions (`instant-cards`). This feature makes the JS work fast; `instant-cards` makes the content appear without motion delays.
+- Any change to the look or to behavior.
 
 ## Touches
 
 - `src/main.ts` (`route`, startup), `index.html` (tab bar) and `src/audio.ts` (`loadManifest` only).
-- The `show`/`render` paths of `src/views/deck.ts`, `cards.ts`, `listen.ts` and `settings.ts`, and `src/styles.css`.
-- Benchmark: `npm run build && npm run perf` (`scripts/perf.mjs`). Baseline at CPU ×4: startup 85 ms; tab switch deck 124, listen 19.7, settings 22.2, cards 30.8 ms; Deck search keystroke 28.7 ms.
+- The `show`/`render` paths of `src/views/deck.ts`, `cards.ts`, `listen.ts` and `settings.ts`, and `src/styles.css` (layout containment only).
+- Benchmark: `npm run build && npm run perf` (`scripts/perf.mjs`). `readyMs` runs from a real tap's pointerdown until the result is in the DOM and laid out.
+
+## Budgets
+
+10× the baseline, at the default CPU ×4:
+
+| Metric                  | Baseline | Budget              |
+| ----------------------- | -------- | ------------------- |
+| `tab:deck` readyMs      | 91.5     | ≤ 9.2               |
+| `tab:listen` readyMs    | 33.0     | ≤ 3.3               |
+| `tab:settings` readyMs  | 31.6     | ≤ 3.2               |
+| `tab:cards` readyMs     | 25.3     | ≤ 2.5               |
+| `deckSearchKeystrokeMs` | 23.0     | ≤ 2.3               |
+| `startupMs`             | 53.7     | ≤ 5.4, or the floor |
+
+If a budget is physically out of reach, measure its floor in the same benchmark setup: for example a blank page served by the same service worker for startup, or toggling `hidden` on an empty view for tabs. Then land within 1.5× of that floor, and explain the floor with numbers in the ship summary.
 
 ## Decisions
 
-- **Showing a tab only toggles visibility.** A view re-renders only what changed while it was hidden (a dirty flag set from store changes), never a full rebuild on show. Reason: tab switches should do no work.
-- **Build the Deck list once.** Searching and the group filter hide and show the existing rows against a precomputed lowercase index, instead of rebuilding HTML. A row's status ("due", "3 d") updates only when its card changed. Offscreen rows use `content-visibility: auto`. If the first build is too slow, render the first screenful synchronously and the rest in idle chunks.
-- **The tab bar switches on `pointerdown`,** like native iOS tab bars, with `click` kept for keyboard and accessibility, and never navigating twice.
-- **Startup never waits on a fetch.** Import the audio manifest at build time (clips are committed and need a redeploy anyway), so the first card renders straight away with its audio state known. Drop the 1.2 s race in `main.ts`.
-- Keep the redesign's look. Replace a costly CSS effect (for example the tab bar's `backdrop-filter`) only when the benchmark or a profile shows it costs.
+- **Showing a tab only toggles visibility.** A view re-renders only what changed while it was hidden (a dirty flag set from store changes), never a full rebuild on show. Use CSS containment (`contain`, `content-visibility`) so showing a view doesn't lay out the others.
+- **Build the Deck list once.** Searching and the group filter hide and show the existing rows against a precomputed lowercase index; HTML is never rebuilt. A row's status updates only when its card changed. Offscreen rows use `content-visibility: auto` with an intrinsic size. If the first build is too slow, render the first screenful synchronously and the rest in idle chunks, before the Deck is first opened.
+- **The tab bar and the Settings gear act on `pointerdown`,** like native iOS tab bars, with `click` kept for keyboard and accessibility, and never navigating twice. Add `touch-action: manipulation` on interactive elements.
+- **Startup never waits on a fetch.** Import the audio manifest at build time (clips are committed and need a redeploy anyway) and drop the 1.2 s race in `main.ts`. Render the Cards view first. Load the code for Listen, Deck, Settings and the editor after the first card is on screen (dynamic import or idle-time init), if that's what it takes to reach the startup budget.
 
 ## Acceptance criteria
 
-- `npm run perf` shall report every `tabSwitchMs` value ≤ 12 ms at CPU ×4 (Deck: 124 → ≤ 12).
-- `npm run perf` shall report `deckSearchKeystrokeMs` ≤ 10 ms and `startupMs` ≤ 60 ms.
-- When the app starts, the system shall render the first card without awaiting any network or cache fetch (unit test or a Playwright check with `/audio/manifest.json` blocked).
+- `npm run perf` shall meet every budget above, or the floor rule.
+- When the app starts, the system shall render the first card without awaiting any network or cache fetch (Playwright check with `/audio/manifest.json` blocked).
 - When a tab bar item receives `pointerdown`, the system shall switch to that view in the same event, and the following `click` shall not navigate again (Playwright test).
 - When a card is graded, edited or synced while the Deck is hidden, the Deck shall show the change the next time it's opened (test).
 - `.claude/check` shall pass, with no existing test's expectations changed.
 
 ## Done when
 
-`npm run build && npm run perf` meets every budget above. Put the before/after table in the ship summary.
+`npm run build && npm run perf` meets the budgets (or the floor rule). Put the before/after table in the ship summary.
 
 ## Shipping
 
