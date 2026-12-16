@@ -2,7 +2,7 @@
 
 ## Goal
 
-Every recording in my private `kreol-media` library that has no transcript gets a machine-draft transcript from Meta's Mauritian Creole speech model, timed line by line so Listen can follow along. It runs in GitHub Actions within the free private-repo minutes, newest recordings first, and picks up where it stopped when minutes run out.
+Every recording in my private media gist that has no transcript gets a machine-draft transcript from Meta's Mauritian Creole speech model, timed line by line so Listen can follow along. It runs automatically in GitHub Actions at no cost, newest recordings first.
 
 ## Out of scope
 
@@ -12,32 +12,35 @@ Every recording in my private `kreol-media` library that has no transcript gets 
 ## Touches
 
 - New `tools/transcribe/`: a Python uv project. Its pure tests go in `.claude/check`; the model stack is installed only in CI (like `tools/audio`).
-- `kreol-media` (private, branch `library`): a new `.github/workflows/transcribe.yml` and `transcribe-state.json`.
+- New `.github/workflows/transcribe.yml` in this repo, and the media gist (below).
 
-## Shared interface: `kreol-media`, branch `library`
+## Shared interface: the media gist
 
-- `index.json` is `{"version": 1, "items": [Item]}`. An Item is `{id, title, source: "paradisec" | "soundcloud" | "allo-maurice", date: "YYYY-MM-DD", durationSec, audio: "audio/<id>.m4a", bytes, transcript: "transcripts/<id>.json" | null, transcriptKind: "human" | "machine-draft" | null, credit}`.
-- `audio/<id>.m4a`: AAC-LC, mono, 16 kHz, 24 kbps. `transcripts/<id>.json`: `{"lines": [{t0, t1, text}]}`, in seconds.
-- Writers upsert by `id`, and pull with rebase and retry on a rejected push (`radio-capture` writes to the same repo).
+A second private gist, separate from the sync gist (`kreol-trainer-sync.json`), owned by the user's account, with the description **"Kreol trainer media"**. `radio-capture` creates it, and if it doesn't exist yet, this feature's run just does nothing. Flat files:
+
+- `index.json` is `{"version": 1, "items": [Item]}`. An Item is `{id, title, source: "paradisec" | "soundcloud" | "allo-maurice", date: "YYYY-MM-DD", durationSec, audio: "<id>.m4a", bytes, transcript: "<id>.lines.json" | null, transcriptKind: "human" | "machine-draft" | null, credit}`.
+- `<id>.m4a`: AAC-LC, mono, 16 kHz, 24 kbps. `<id>.lines.json`: `{"lines": [{t0, t1, text}]}`, in seconds.
+- Writers clone the gist over git, commit, and push to its default branch. They pull with rebase and retry on a rejected push (`radio-capture` writes too). Upsert by `id`.
 
 ## Decisions
 
-- **Model:** `facebook/mms-1b-all` with the `mfe` (Mauritian Creole) adapter, CC-BY-NC 4.0, used privately. Split the audio into speech segments of at most ~20 s with a voice-activity detector. Each decoded segment becomes one line with its `t0`/`t1`; drop empty segments. Reason: it's the only public Mauritian Creole speech recognizer.
-- **Where it runs:** a workflow in `kreol-media`, so the audio never touches a public repo or its logs and artifacts. It installs `tools/transcribe` from this public repo at a pinned commit SHA that exists on GitHub. Until `main` is pushed, that may be the pushed feature branch's SHA; leave a note saying when to bump it. Free private runners are 2 vCPU / 7 GB: load the model once per run.
-- **Budget (the user chose free minutes, partial):** a nightly schedule plus a manual trigger. Each run stops cleanly before 50 minutes. `transcribe-state.json` tracks minutes used this month and stops new work at 1,800 of the 2,000 free minutes. Newest recordings first.
-- **Resumable:** partial progress per recording (segments done up to `doneUntilSec`) is saved in `transcribe-state.json`, so a long episode finishes over several runs. The transcript file and `transcriptKind: "machine-draft"` are written only when the episode is complete.
+- **Model:** `facebook/mms-1b-all` with the `mfe` (Mauritian Creole) adapter, CC-BY-NC 4.0, used privately. Split the audio into speech segments of at most ~20 s with a voice-activity detector. Each decoded segment becomes one line with its `t0`/`t1`; drop empty segments.
+- **Where it runs:** this public repo's Actions, which are unlimited and free with 4 vCPU / 16 GB runners. Gists can't run workflows, and private-repo minutes would cover only part of the audio. Triggers: nightly schedule plus manual dispatch, on `main` only. Never on pull requests or forks, so the secret is never exposed.
+- **Secret:** `GIST_TOKEN`, a token with gist access only, added by the user as a repository secret. Until it exists, the workflow exits cleanly with a message saying how to add it (`gh secret set GIST_TOKEN`).
+- **The public repo must not leak private media.** Never print transcript text, titles or audio details in logs; log only ids, counts and durations. Upload no artifacts. Keep the downloaded audio in the runner's temporary space only. Mask the gist id. Review the workflow output of a real run for leaks before landing.
+- **Long episodes:** each job stops cleanly before 5 h 30 min. Partial progress per recording (`doneUntilSec` plus the lines so far) is saved in a `transcribe-state.json` file in the media gist, so a long backlog finishes over several nightly runs. The `.lines.json` file and `transcriptKind: "machine-draft"` are written only when an episode is complete. Newest recordings first.
 - Never overwrite an item whose `transcriptKind` is `human`.
 
 ## Acceptance criteria
 
-- Unit tests: segment-to-line conversion, the budget arithmetic (month rollover included), resume from `doneUntilSec`, newest-first selection, and that `human` items are skipped.
-- When the workflow runs on a synthetic test episode, built from this repo's own MMS TTS deck clips with known text, the transcript's character error rate against that text shall be ≤ 25%, and its line times shall fall inside the audio's duration. Remove the test item afterwards.
-- When a run hits its time limit mid-episode, the next run shall continue from `doneUntilSec`, not start over (shown in CI with a short time limit).
-- No audio or transcript shall appear in this public repo or in any public workflow log or artifact.
+- Unit tests: segment-to-line conversion, resume from `doneUntilSec`, newest-first selection, skipping `human` items, and the no-gist and no-secret paths.
+- When run on a synthetic test episode, built from this repo's own MMS TTS deck clips with known text (safe to log, since it's public), the transcript's character error rate against that text shall be ≤ 25%, and its line times shall fall inside the audio's duration.
+- When a run hits its time limit mid-episode, the next run shall continue from `doneUntilSec` (shown with a short time limit).
+- The workflow log of a real run shall contain no transcript text, titles or media URLs (checked).
 
 ## Done when
 
-A real run in `kreol-media` transcribes the synthetic test episode within the CER bound, and the budget state shows the minutes used. Report the per-hour cost in runner minutes, so the user knows how many hours of audio a month the free minutes cover.
+The synthetic test passes the CER bound in CI. Then either a real nightly run has transcribed at least one gist recording with a clean log, or the user has been told the exact `gh secret set GIST_TOKEN` command still needed. Report how many audio hours per runner hour it does.
 
 ## Shipping
 
