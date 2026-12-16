@@ -181,6 +181,38 @@ describe.skipIf(!hasBrowser)("in the browser", () => {
     await page.context().close();
   }, 30_000);
 
+  it("commits a field being edited before the next tab renders, and goes back to the start URL", async () => {
+    const page = await open();
+    await page.locator('.tabbar a[data-tab="deck"]').tap();
+    await page.waitForFunction(() => location.hash === "#deck");
+    await page.goBack();
+    await page.waitForFunction(
+      () => !document.querySelector<HTMLElement>("#v-cards")?.hidden,
+    );
+    expect(await shown(page, "deck")).toBe(false);
+
+    await page.goto(`${url}#settings`);
+    await page.waitForFunction(
+      () => !document.querySelector<HTMLElement>("#v-settings")?.hidden,
+    );
+    await page.locator("#s-new").fill("3");
+    await page.evaluate(() => {
+      const w = window as unknown as { seen: string[] };
+      // Runs after the app's pointerdown listener has shown Cards.
+      addEventListener("pointerdown", () => {
+        w.seen = [
+          document.querySelector("#c-new")?.textContent ?? "",
+          document.activeElement?.closest(".view")?.id ?? "",
+        ];
+      });
+    });
+    await page.locator('.tabbar a[data-tab="cards"]').tap();
+    expect(
+      await page.evaluate(() => (window as unknown as { seen: string[] }).seen),
+    ).toEqual(["3", ""]);
+    await page.context().close();
+  }, 30_000);
+
   it("shows changes made while the Deck was hidden the next time it opens", async () => {
     const page = await open();
     const row = (id: string, part: string) =>

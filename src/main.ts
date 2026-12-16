@@ -56,6 +56,10 @@ function route(to?: string): void {
   if (v === view) return;
   const rest = v === "cards" ? later : setUpLater();
   const prev = view;
+  // Leave nothing focused in the view being hidden: a field being edited commits (its change
+  // event lands before the next view renders), and keys don't go to a view that's not shown.
+  const f = document.activeElement;
+  if (prev && f instanceof HTMLElement && f.closest(".view")) f.blur();
   view = v;
   // A caret left in a hidden view makes Chrome walk the whole (hidden) Deck list on later taps.
   // (Not at launch: reading the selection forces a layout.)
@@ -134,7 +138,7 @@ app.store.onChange((origin) => {
 
 addEventListener("hashchange", (e) => {
   // Our own update after a tap: that view (or a later one) is already shown.
-  if (new URL(e.newURL).hash === ownHash) {
+  if (ownHash && new URL(e.newURL).hash === ownHash) {
     ownHash = "";
     return;
   }
