@@ -1,0 +1,72 @@
+# Machine-draft transcripts for the private media gist ("Kreol trainer media"), made with
+# facebook/mms-1b-all's Mauritian Creole adapter. See tools/transcribe/README.md.
+#
+# This repo is public, and so is this log. It must carry only ids, counts and durations: no
+# transcript text, titles or media URLs (the synthetic self-test is public, so its text may show).
+# No artifacts. The gist's audio stays in the runner's temporary space.
+name: Transcribe
+
+on:
+  schedule:
+    - cron: "41 21 * * *" # nightly: 01:41 in Mauritius, 22:41 in Sweden (winter)
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Time limit in minutes (at most 330: a job stops before 5 h 30 min)"
+        default: "330"
+  # TEMPORARY, removed before landing: runs the self-test (no secret, no gist) on this branch.
+  push:
+    branches: [feat/transcribe-ci]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: transcribe
+  cancel-in-progress: false
+
+jobs:
+  transcribe:
+    if: github.repository == 'linusjohansson111/kreol-trainer' # never on forks
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      UV_PROJECT: tools/transcribe
+      # Only a scheduled or dispatched run on main gets the secret and touches the gist.
+      MEDIA: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Start the clock
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Find the media gist
+        id: gist
+        if: env.MEDIA == 'true'
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+        run: uv run --locked --python 3.12 kreol-transcribe preflight --clone "$RUNNER_TEMP/media"
+      # A nightly run with nothing to do ends here. Otherwise the self-test gates the gist.
+      - name: Install ffmpeg
+        if: steps.gist.outputs.work == 'true' || github.event_name != 'schedule'
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+      - name: Install the model stack
+        if: steps.gist.outputs.work == 'true' || github.event_name != 'schedule'
+        run: uv sync --locked --group model --python 3.12
+      - name: Unit tests
+        if: steps.gist.outputs.work == 'true' || github.event_name != 'schedule'
+        run: uv run --no-sync pytest -q tools/transcribe/tests
+      - name: Self-test on the synthetic episode
+        if: steps.gist.outputs.work == 'true' || github.event_name != 'schedule'
+        run: uv run --no-sync kreol-transcribe selftest --clips public/audio --work "$RUNNER_TEMP/selftest"
+      - name: Transcribe the media gist
+        if: steps.gist.outputs.work == 'true'
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          MINUTES: ${{ inputs.minutes }}
+        run: >-
+          uv run --no-sync kreol-transcribe run --clone "$RUNNER_TEMP/media"
+          --started "$STARTED" --minutes "${MINUTES:-330}"
