@@ -52,3 +52,21 @@ def test_parse_deck_skips_groups_and_keeps_order():
 def test_parse_deck_rejects_duplicates():
     with pytest.raises(ValueError):
         parse_deck("b-mo|mo|mo|I\nb-mo|mo|mo|I\n")
+
+
+def test_merge_run_adds_new_clips_and_keeps_other_entries(tmp_path):
+    from kreol_audio.cli import merge_run
+
+    repo, run = tmp_path / "audio", tmp_path / "run"
+    repo.mkdir()
+    run.mkdir()
+    mf.save(manifest(**{"b-mo": "mo", "b-pa": "pa", "c-old-1": "old"}), repo / "manifest.json")
+    # The run's checkout was older: it lacks c-old-1 and has a stale b-pa, whose clip it didn't make.
+    mf.save(manifest(**{"b-mo": "mo", "b-pa": "pa?", "c-new-2": "nouvo"}), run / "manifest.json")
+    (run / "c-new-2.m4a").write_bytes(b"clip")
+
+    assert merge_run(run, repo) == (1, 4)
+    assert mf.load(repo / "manifest.json") == manifest(
+        **{"b-mo": "mo", "b-pa": "pa", "c-new-2": "nouvo", "c-old-1": "old"}
+    )
+    assert (repo / "c-new-2.m4a").read_bytes() == b"clip"

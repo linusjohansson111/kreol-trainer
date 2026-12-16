@@ -156,9 +156,23 @@ def batch(dry_run: bool) -> None:
     )
 
 
+def merge_run(src: Path, dest: Path = mf.AUDIO) -> tuple[int, int]:
+    """Copies the clips in a downloaded artifact folder into dest and records them in dest's
+    manifest, keeping every other entry. Returns (clips added, entries in the manifest)."""
+    got = mf.load(src / "manifest.json")
+    m = mf.load(dest / "manifest.json")
+    dest.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for card_id, entry in got["clips"].items():
+        clip = src / entry["file"]
+        if clip.exists():  # generated in this run; the rest were already in the repo
+            shutil.copyfile(clip, dest / mf.add(m, card_id, entry["text"]))
+            n += 1
+    mf.save(m, dest / "manifest.json")
+    return n, len(m["clips"])
+
+
 def apply(source: str) -> None:
-    """Copies the clips a run generated into public/audio and records them in its manifest,
-    keeping every other entry."""
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(source)
         if not folder.is_dir():
@@ -166,17 +180,8 @@ def apply(source: str) -> None:
                 ["gh", "run", "download", source, "-n", ARTIFACT, "-D", tmp], check=True
             )
             folder = Path(tmp)
-        got = mf.load(folder / "manifest.json")
-        m = mf.load()
-        mf.AUDIO.mkdir(parents=True, exist_ok=True)
-        n = 0
-        for card_id, entry in got["clips"].items():
-            clip = folder / entry["file"]
-            if clip.exists():
-                shutil.copyfile(clip, mf.AUDIO / mf.add(m, card_id, entry["text"]))
-                n += 1
-        mf.save(m)
-    print(f"{n} clips added to {mf.AUDIO}; the manifest lists {len(m['clips'])}")
+        n, total = merge_run(folder)
+    print(f"{n} clips added to {mf.AUDIO}; the manifest lists {total}")
 
 
 def main(argv: list[str] | None = None) -> None:

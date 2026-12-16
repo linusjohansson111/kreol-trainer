@@ -14,10 +14,6 @@ on:
         description: 'cards mode: {"<card id>": "<kr>"}, as `kreol-audio batch` sends it'
         required: false
         default: ""
-  # Until the workflow is on the default branch, workflow_dispatch can't start it.
-  push:
-    branches: [feat/card-audio]
-    paths: [".github/workflows/audio.yml", "tools/audio/**"]
 
 permissions:
   contents: read
@@ -27,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      MODE: ${{ inputs.mode || 'full' }}
+      MODE: ${{ inputs.mode }}
       CARDS: ${{ inputs.cards }}
       UV_PROJECT: tools/audio
     steps:
