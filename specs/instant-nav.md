@@ -20,21 +20,21 @@ Switching tabs (Cards, Listen, Deck, Settings), searching the Deck and opening t
 
 10× the baseline, at the default CPU ×4:
 
-| Metric                  | Baseline | Budget                         | Measured (2026-12-16) |
-| ----------------------- | -------- | ------------------------------ | --------------------- |
-| `tab:deck` readyMs      | 91.5     | ≤ 9.2                          | 4.4–5.8               |
-| `tab:listen` readyMs    | 33.0     | ≤ 3.3                          | 1.1–1.6               |
-| `tab:settings` readyMs  | 31.6     | ≤ 3.2                          | 2.0–2.5               |
-| `tab:cards` readyMs     | 25.3     | ≤ 2.5                          | 1.3–1.7               |
-| `deckSearchKeystrokeMs` | 23.0     | ≤ 5.0 (1.5 × floor 3.3)        | 3.6–4.3               |
-| `startupMs`             | 53.7     | ≤ 35 (1.5 × floor 23.5)        | 41 (not met)          |
+| Metric                  | Baseline | Budget                  | Measured (2026-12-16) |
+| ----------------------- | -------- | ----------------------- | --------------------- |
+| `tab:deck` readyMs      | 91.5     | ≤ 9.2                   | 3.6–4.0               |
+| `tab:listen` readyMs    | 33.0     | ≤ 3.3                   | 2.0–2.2               |
+| `tab:settings` readyMs  | 31.6     | ≤ 3.2                   | 2.0                   |
+| `tab:cards` readyMs     | 25.3     | ≤ 2.5                   | 1.4–1.6               |
+| `deckSearchKeystrokeMs` | 23.0     | ≤ 5.0 (1.5 × floor 3.3) | 4.6–4.7               |
+| `startupMs`             | 53.7     | ≤ 35 (1.5 × floor 23.5) | 42–44 (not met)       |
 
 If a budget is physically out of reach, measure its floor in the same benchmark setup: for example a blank page served by the same service worker for startup, or toggling `hidden` on an empty view for tabs. Then land within 1.5× of that floor, and explain the floor with numbers in the ship summary.
 
-Floors, measured the same way at CPU ×4 (medians of 15 or more runs):
+Measured after rebasing onto instant-audio and instant-cards. Floors, measured the same way at CPU ×4 (medians of 15 or more runs):
 
 - Search: a keystroke whose only work is toggling `hidden` on one row of the built list takes 3.3–3.6 ms (laying out a 1,200-row list and restyling the row). Splitting the list into chunks of 100 only brought that to 2.5 ms.
-- Startup: a blank page served by the same service worker that inserts the card inline takes 16.7 ms. The same page with this app's CSS inlined and a one-line module script, the minimum for this app's shape, takes 23.5 ms. The app takes 41 ms (45.9 ms for the baseline build measured in the same session). What's left is the app's own work before the first card: about 12 ms of JS (evaluating the bundle, parsing the deck and the manifest, building the queue and the card) and 6.5 ms for the first style and layout.
+- Startup: a blank page served by the same service worker that inserts the card inline takes 16.7 ms. The same page with this app's CSS inlined and a one-line module script, the minimum for this app's shape, takes 22–23.5 ms. The app takes 42–44 ms (45–48 ms for the baseline build, measured alternately with it). What's left is the app's own work before the first card: about 12 ms of JS (evaluating the bundle, parsing the deck and the manifest, building the queue and the card) and 6.5 ms for the first style and layout.
 - Tried and dropped for startup: inlining the script into index.html (+14 ms: Chrome keeps compiled code for scripts the service worker serves, not for inline ones), parsing the deck at build time (JSON.parse of the parsed deck takes 1.1 ms, parsing deck.txt 1.2 ms), and code-splitting the other tabs (no measurable change once they're set up in idle time).
 
 ## Decisions
