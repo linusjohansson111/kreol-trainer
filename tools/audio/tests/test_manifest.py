@@ -49,6 +49,10 @@ def test_parse_deck_skips_groups_and_keeps_order():
     assert [(c.id, c.kr) for c in deck] == [("b-mo", "mo"), ("b-pa", "pa")]
 
 
+def test_parse_deck_keeps_fields_as_the_app_reads_them():
+    assert parse_deck("b-mo| mo |mo|I")[0].kr == " mo "
+
+
 def test_parse_deck_rejects_duplicates():
     with pytest.raises(ValueError):
         parse_deck("b-mo|mo|mo|I\nb-mo|mo|mo|I\n")

@@ -39,13 +39,14 @@ jobs:
         run: uv run --no-sync kreol-audio determinism
       - name: Generate (${{ env.MODE }})
         run: uv run --no-sync kreol-audio generate "$MODE" --out out --cards "$CARDS"
-      - name: Verify the clips as they'll be in public/audio
-        if: env.MODE != 'sample'
-        run: |
-          mkdir -p public/audio && cp -r out/. public/audio/
-          uv run --no-sync kreol-audio verify $([ "$MODE" = full ] && echo --deck)
+      # Upload before verifying, so a skipped card doesn't throw away the clips that were made.
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.MODE == 'sample' && 'card-audio-samples' || 'card-audio' }}
           path: out/
           if-no-files-found: error
+      - name: Verify the clips as they'll be in public/audio
+        if: env.MODE != 'sample'
+        run: |
+          mkdir -p public/audio && cp -r out/. public/audio/
+          uv run --no-sync kreol-audio verify $([ "$MODE" = full ] && echo --deck)

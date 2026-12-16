@@ -16,13 +16,14 @@ class Card:
 def parse_deck(text: str) -> list[Card]:
     cards: list[Card] = []
     seen: set[str] = set()
-    for n, line in enumerate(text.splitlines(), 1):
+    # Fields are taken as they are, like the app's parseDeck, so a clip's text matches its kr.
+    for n, line in enumerate(text.split("\n"), 1):
         if not line.strip() or line.startswith("#"):
             continue
         fields = line.split("|")
         if len(fields) < 2 or not fields[0].strip() or not fields[1].strip():
             raise ValueError(f"deck line {n}: expected id|kr|ipa|en|note, got {line!r}")
-        card = Card(fields[0].strip(), fields[1].strip())
+        card = Card(fields[0], fields[1])
         if card.id in seen:
             raise ValueError(f"deck line {n}: duplicate id {card.id}")
         seen.add(card.id)
