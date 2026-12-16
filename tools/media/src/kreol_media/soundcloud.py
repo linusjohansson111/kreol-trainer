@@ -73,13 +73,18 @@ def _ydl(**opts: Any) -> Any:
 
 def list_matching(user_url: str = USER_URL) -> list[dict]:
     """Full info of every track on the account (its own and in its playlists) whose title
-    matches the show, without downloading."""
+    matches the show, without downloading. Tracks that can't be read are logged and skipped."""
+    from yt_dlp.utils import DownloadError
+
     with _ydl(extract_flat="in_playlist") as ydl:
         entries = list(ydl.extract_info(user_url, download=False).get("entries") or [])
         tracks = []
         for e in entries:
             if "/sets/" in (e.get("url") or ""):
-                tracks += ydl.extract_info(e["url"], download=False).get("entries") or []
+                try:
+                    tracks += ydl.extract_info(e["url"], download=False).get("entries") or []
+                except DownloadError as err:
+                    log.warning("skipped playlist %s: %s", e["url"], err)
             else:
                 tracks.append(e)
     seen, wanted = set(), []
@@ -88,8 +93,19 @@ def list_matching(user_url: str = USER_URL) -> list[dict]:
             seen.add(t.get("id"))
             wanted.append(t["url"])
     log.info("%d tracks listed, %d match %r", len(tracks), len(wanted), SHOW)
+    found = []
     with _ydl() as ydl:
-        return [ydl.extract_info(url, download=False) for url in wanted]
+        for url in wanted:
+            try:
+                info = ydl.extract_info(url, download=False)
+            except DownloadError as e:
+                log.warning("skipped %s: %s", url, e)
+                continue
+            if not info.get("timestamp") or not info.get("upload_date"):
+                log.warning("skipped %s: SoundCloud gives no upload date", url)
+                continue
+            found.append(info)
+    return found
 
 
 def download(track: dict, dest: Path) -> Path:

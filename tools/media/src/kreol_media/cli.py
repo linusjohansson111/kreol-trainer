@@ -66,10 +66,13 @@ def fetch_soundcloud(limit: int, dry_run: bool) -> None:
             continue
         shutil.rmtree(work, ignore_errors=True)
         work.mkdir(parents=True)
-        source = soundcloud.download(track, work)
         out = work / f"{item_id}.m4a"
-        transcode([source], out)
-        duration = check_library_file(out)
+        try:
+            transcode([soundcloud.download(track, work)], out)
+            duration = check_library_file(out)
+        except Exception as e:  # noqa: BLE001 - one bad episode shouldn't stop the rest
+            log.error("skipped %s: %s", item_id, e)
+            continue
         item = ix.make_item(item_id, track["title"], "soundcloud",
                             soundcloud.iso_date(track["upload_date"]), duration,
                             out.stat().st_size, soundcloud.CREDIT)  # fmt: skip
@@ -88,6 +91,15 @@ def record_allo_maurice(duration: float) -> None:
     date = start.date().isoformat()
     item_id = f"allo-test-{date}" if test else f"allo-{date}"
     logfile = setup_logging(item_id)
+    gist = Gist(data_dir())
+    try:  # before recording, so a problem shows at 06:00, not after three hours
+        have = ix.item_ids(gist.index())
+    except Exception as e:  # noqa: BLE001 - offline now may be online by the end: record anyway
+        log.warning("can't read the gist before recording (%s); recording anyway", e)
+        have = set()
+    if item_id in have and not test:
+        raise SystemExit(f"{item_id} is already in the gist: not recording it again, as its "
+                         "transcript would no longer match")  # fmt: skip
     log.info("recording %s for %.0f s from %s", item_id, duration, record.STREAM_URL)
     work = data_dir() / "work" / item_id
     shutil.rmtree(work, ignore_errors=True)
@@ -100,7 +112,6 @@ def record_allo_maurice(duration: float) -> None:
     title = f"Allô Maurice, {start:%-d %B %Y}" + (" (test recording)" if test else "")
     item = ix.make_item(item_id, title, "allo-maurice", date, got, out.stat().st_size,
                         record.CREDIT)  # fmt: skip
-    gist = Gist(data_dir())
     gist.publish(add_item(item, out), f"Add {item_id}")
     log.info("uploaded %s (%.0f s, %d bytes)", item_id, got, item["bytes"])
     if test:

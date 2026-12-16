@@ -31,11 +31,11 @@ log = logging.getLogger(__name__)
 
 
 def ffmpeg_cmd(url: str, seconds: float, out: Path) -> list[str]:
-    """Copies the stream's audio as is (no re-encoding while live) into a Matroska part, which
-    stays readable even if ffmpeg is stopped."""
+    """Copies the stream's audio as is (no re-encoding while live) into an MPEG-TS part, which
+    keeps its audio and duration even if ffmpeg is killed (Matroska lost its last clusters)."""
     return ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "warning", *RECONNECT,
             "-i", url, "-t", f"{seconds:.1f}", "-map", "0:a:0", "-c", "copy",
-            "-f", "matroska", "-y", str(out)]  # fmt: skip
+            "-f", "mpegts", "-y", str(out)]  # fmt: skip
 
 
 def _pump(stream, prefix: str) -> None:
@@ -60,14 +60,15 @@ def _clock() -> str:
 
 def capture(seconds: float, workdir: Path, url: str = STREAM_URL) -> list[Path]:
     """Records `seconds` of wall-clock time into parts in workdir and returns the parts that
-    hold audio."""
+    hold audio. The deadline is wall-clock time, not monotonic, which stops while the computer
+    sleeps: after a mid-show sleep the recording still ends when the show does."""
     workdir.mkdir(parents=True, exist_ok=True)
-    deadline = time.monotonic() + seconds
+    deadline = time.time() + seconds
     parts: list[Path] = []
     lost_at: str | None = None
     n = 0
-    while (left := deadline - time.monotonic()) > 1:
-        part = workdir / f"part-{n:03d}.mka"
+    while (left := deadline - time.time()) > 1:
+        part = workdir / f"part-{n:03d}.ts"
         n += 1
         if lost_at:
             log.warning("gap: stream lost at %s, retrying at %s", lost_at, _clock())
@@ -75,9 +76,9 @@ def capture(seconds: float, workdir: Path, url: str = STREAM_URL) -> list[Path]:
                                 stderr=subprocess.PIPE, text=True)  # fmt: skip
         pump = threading.Thread(target=_pump, args=(proc.stderr, "ffmpeg: "), daemon=True)
         pump.start()
-        try:
-            rc = proc.wait(timeout=left + 5)
-        except subprocess.TimeoutExpired:
+        while proc.poll() is None and time.time() < deadline + 5:
+            time.sleep(1)
+        if (rc := proc.poll()) is None:
             proc.send_signal(signal.SIGINT)  # ffmpeg closes the file cleanly on SIGINT
             try:
                 rc = proc.wait(timeout=20)
@@ -92,8 +93,8 @@ def capture(seconds: float, workdir: Path, url: str = STREAM_URL) -> list[Path]:
             break  # the full time is recorded (live streams may start with a buffered burst)
         lost_at = _clock()
         log.warning("ffmpeg stopped (exit %s) after %.0f s of audio, %.0f s before the end",
-                    rc, got, max(0.0, deadline - time.monotonic()))  # fmt: skip
-        time.sleep(max(0.0, min(RETRY_PAUSE, deadline - time.monotonic() - 1)))
+                    rc, got, max(0.0, deadline - time.time()))  # fmt: skip
+        time.sleep(max(0.0, min(RETRY_PAUSE, deadline - time.time() - 1)))
     total = sum(_duration(p) for p in parts)
     log.info("recorded %.0f s of %.0f s in %d part(s); %.0f s missing",
              total, seconds, len(parts), max(0.0, seconds - total))  # fmt: skip
