@@ -113,6 +113,17 @@ button {
   cursor: pointer;
 }
 
+/* No double-tap zoom on controls, so a tap acts at once. */
+a,
+button,
+input,
+select,
+textarea,
+label,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
@@ -155,8 +166,32 @@ code {
     calc(var(--gutter) + var(--safe-l));
 }
 
-.views:has(> #v-cards:not([hidden])) {
+/* data-view and data-wordbar are set by the app: a :has() on [hidden] would restyle the whole
+   page on every tab switch. */
+.views[data-view="cards"] {
   padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 12px);
+}
+
+/* Style containment: showing or hiding a view doesn't make the browser restyle the rest of
+   the page (each view's lists count on their own). */
+.view {
+  contain: style;
+}
+
+/* A hidden view keeps its rendering state, so showing it again doesn't redo its style and
+   layout, and changes inside it wait until it's shown. */
+@supports (content-visibility: hidden) {
+  .view[hidden] {
+    /* biome-ignore lint/complexity/noImportantStyles: beats the [hidden] rule above */
+    display: block !important;
+    content-visibility: hidden;
+  }
+
+  /* The same display shown or hidden, so showing it reuses its layout. */
+  .view-cards[hidden] {
+    /* biome-ignore lint/complexity/noImportantStyles: beats the [hidden] rule above */
+    display: flex !important;
+  }
 }
 
 .tabbar {
@@ -1949,7 +1984,7 @@ select:focus-visible {
   flex: 1;
 }
 
-body:has(> #wordbar:not([hidden])) .views {
+.views[data-wordbar] {
   padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 150px);
 }
 
@@ -2012,7 +2047,7 @@ body:has(> #wordbar:not([hidden])) .views {
     padding-left: calc(88px + var(--gutter));
   }
 
-  .views:has(> #v-cards:not([hidden])) {
+  .views[data-view="cards"] {
     padding-bottom: 24px;
   }
 

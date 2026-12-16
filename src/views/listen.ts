@@ -74,6 +74,8 @@ export class ListenView {
   private lib = new Library();
   private libOpen: LibOpen | null = null;
   private src: Source | "all" = "all";
+  /** The recordings list is out of date (changed while it wasn't on screen). */
+  private libDirty = true;
 
   constructor(
     private app: App,
@@ -149,7 +151,10 @@ export class ListenView {
     this.vid = $<HTMLVideoElement>("#l-vid");
     this.bind();
     this.lib.onChange((id) => {
-      if (!this.visible() || this.clip) return;
+      if (!this.visible() || this.clip) {
+        this.libDirty = true;
+        return;
+      }
       if (id) this.updateRow(id);
       else this.renderLibrary();
     });
@@ -157,13 +162,15 @@ export class ListenView {
 
   // ---------- recordings list ----------
 
+  /** Called when the tab is shown: the library re-renders only when it changed. */
   show(): void {
-    if (!this.clip) void this.renderLib();
+    if (!this.clip && this.libDirty) void this.renderLib();
     void this.lib.refresh();
   }
 
   /** Synced data changed (another device): refresh the library or the open transcript. */
   refresh(): void {
+    this.libDirty = true;
     if (!this.clip) {
       if (this.visible()) this.renderLib();
       return;
@@ -211,6 +218,7 @@ export class ListenView {
   }
 
   private async renderLib(): Promise<void> {
+    this.libDirty = false;
     const cs = this.clips();
     const stored = new Set(await mediaIds());
     // Drop media whose transcript was deleted, here or on another device.
@@ -878,12 +886,15 @@ export class ListenView {
         <button type="button" class="icon-btn" data-bx aria-label="Close">${ICON.close}</button>
       </div>`;
     el.hidden = false;
+    $(".views").toggleAttribute("data-wordbar", true);
   }
 
   private hideBar(): void {
     this.bar = null;
     const el = document.querySelector<HTMLElement>("#wordbar");
-    if (el) el.hidden = true;
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    document.querySelector(".views")?.removeAttribute("data-wordbar");
   }
 
   private editMeaning(): void {

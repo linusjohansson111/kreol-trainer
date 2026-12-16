@@ -1,6 +1,6 @@
 import deckRaw from "../data/deck.txt?raw";
 import glossRaw from "../data/glossary.txt?raw";
-import { ClipPlayer, clipUrl, loadManifest, type Manifest } from "./audio";
+import { ClipPlayer, clipUrl, MANIFEST, type Manifest } from "./audio";
 import {
   buildGlossary,
   type Card,
@@ -44,7 +44,7 @@ export class App {
   readonly store = new Store();
   readonly syncer = new Syncer(this.store);
   readonly base = import.meta.env.BASE_URL;
-  manifest: Manifest | null = null;
+  manifest: Manifest | null = MANIFEST;
   private built = parseDeck(deckRaw);
   private extra = parseGlossary(glossRaw);
   private cardsCache: Card[] | null = null;
@@ -64,11 +64,6 @@ export class App {
       this.glossCache = null;
       this.wordClips = null;
     });
-  }
-
-  async loadAudio(): Promise<void> {
-    this.manifest = await loadManifest(this.base);
-    this.wordClips = null;
   }
 
   /** Every visible card in study order. */

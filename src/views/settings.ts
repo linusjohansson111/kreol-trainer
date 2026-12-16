@@ -6,6 +6,7 @@ import { $, ago, closeSheet, openSheet, toast } from "../ui";
 /** Settings: study options, gist sync, progress reset and About. */
 export class SettingsView {
   private root = $("#v-settings");
+  private syncHTML = "";
 
   constructor(
     private app: App,
@@ -69,24 +70,30 @@ export class SettingsView {
     this.app.syncer.onStatus(() => {
       if (!this.root.hidden) this.renderSync();
     });
+    // Records merged in from another device while Settings is open.
+    this.app.store.onChange((origin) => {
+      if (origin === "remote" && !this.root.hidden) this.show();
+    });
   }
 
-  render(): void {
+  /** Called when the tab is shown: writes only what changed. */
+  show(): void {
     const s = this.app.settings();
-    $<HTMLInputElement>("#s-new").value = String(s.newPerDay);
-    $<HTMLInputElement>("#s-auto").checked = s.autoplay;
+    const n = $<HTMLInputElement>("#s-new");
+    if (n.value !== String(s.newPerDay)) n.value = String(s.newPerDay);
+    const a = $<HTMLInputElement>("#s-auto");
+    if (a.checked !== s.autoplay) a.checked = s.autoplay;
     this.renderSync();
   }
 
   private renderSync(): void {
     const st = this.app.syncer.state;
-    const box = $("#s-sync");
     if (!st.token) {
-      box.innerHTML = `
+      this.setSync(`
         <label class="row stack"><span>GitHub token</span>
           <input id="s-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_… or github_pat_…">
         </label>
-        <div class="row"><span class="muted">Not set up. Everything stays on this device.</span><button type="button" class="btn primary small" id="s-token-save">Save token</button></div>`;
+        <div class="row"><span class="muted">Not set up. Everything stays on this device.</span><button type="button" class="btn primary small" id="s-token-save">Save token</button></div>`);
       return;
     }
     const last = st.lastSync;
@@ -97,9 +104,15 @@ export class SettingsView {
         : last.ok
           ? `<span class="sync-state ok">Synced ${esc(ago(last.at))}</span>`
           : `<span class="sync-state error">${esc(last.error ?? "Sync failed.")}<small>Tried ${esc(ago(last.at))}. Study keeps working on this device.</small></span>`;
-    box.innerHTML = `
+    this.setSync(`
       <div class="row">${status}<button type="button" class="btn small" id="s-now"${this.app.syncer.syncing ? " disabled" : ""}>Sync now</button></div>
-      <div class="row"><span class="muted">Token saved on this device</span><button type="button" class="btn small danger" id="s-token-remove">Remove</button></div>`;
+      <div class="row"><span class="muted">Token saved on this device</span><button type="button" class="btn small danger" id="s-token-remove">Remove</button></div>`);
+  }
+
+  private setSync(html: string): void {
+    if (html === this.syncHTML) return;
+    this.syncHTML = html;
+    $("#s-sync").innerHTML = html;
   }
 
   private confirmReset(): void {

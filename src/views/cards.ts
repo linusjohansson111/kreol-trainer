@@ -23,6 +23,7 @@ export class CardsView {
   private due = 0;
   private unseen = 0;
   private stale = true;
+  private meterP = "";
   private root = $("#v-cards");
   /**
    * The next card, built at idle time into a hidden slot laid out at the current card's size,
@@ -128,10 +129,11 @@ export class CardsView {
     const pick = $<HTMLSelectElement>("#c-dir");
     if (pick.value !== dir) pick.value = dir;
     const total = this.graded + this.queue.length;
-    $("#c-meter").style.setProperty(
-      "--p",
-      String(total ? this.graded / total : 0),
-    );
+    const p = String(total ? this.graded / total : 0);
+    if (p !== this.meterP) {
+      this.meterP = p;
+      $("#c-meter").style.setProperty("--p", p);
+    }
   }
 
   private render(autoplay = false, deferAudio = false): void {

@@ -1,3 +1,5 @@
+import manifestJson from "virtual:audio-manifest";
+
 /** `audio/manifest.json`, produced by card-audio. */
 export interface Manifest {
   voice: string;
@@ -14,16 +16,12 @@ export function clipUrl(
   return e && e.text === card.kr ? `${base}audio/${e.file}` : null;
 }
 
-export async function loadManifest(base: string): Promise<Manifest | null> {
-  try {
-    const r = await fetch(`${base}audio/manifest.json`, { cache: "no-cache" });
-    if (!r.ok) return null;
-    const m = (await r.json()) as Manifest;
-    return m && typeof m.clips === "object" ? m : null;
-  } catch {
-    return null;
-  }
-}
+/**
+ * The manifest, imported at build time so startup never waits on a fetch. Clips are committed
+ * with it, so a new clip needs a redeploy anyway.
+ */
+export const MANIFEST: Manifest | null =
+  manifestJson && typeof manifestJson.clips === "object" ? manifestJson : null;
 
 /** What ClipPlayer needs from the browser; tests pass fakes. */
 export interface AudioEnv {

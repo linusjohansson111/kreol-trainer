@@ -24,6 +24,8 @@ The original single-file app and its notes (`handoff/README.md`). It's reference
 
 - Card ids are stored explicitly in `data/deck.txt`. Never change an existing id: progress, sync records and audio files (`<id>.m4a`) are keyed by it. Editing a card's Kreol text keeps its id.
 - Hosting is GitHub Pages from a public repo, so builds use a relative base (`base: "./"`). Never put user data (progress, transcripts, tokens) in the repo: it lives on the device and in the user's private GitHub Gist.
+- `public/audio/manifest.json` is bundled into the JS at build time (`virtual:audio-manifest` in `vite.config.ts`), so startup never fetches it; new clips need a rebuild.
+- The build inlines the CSS into `index.html` (`inline-css` in `vite.config.ts`); the script stays a separate file on purpose (see `specs/instant-nav.md`).
 - Card audio is pre-generated with Meta's MMS-TTS Mauritian model (`facebook/mms-tts-mfe`, CC-BY-NC 4.0, credited in the app). It doesn't run on the phone. Its alphabet is Lortograf spelling (no c, j or q).
 - Listen's Library reads the user's second private gist, "Kreol trainer media" (`src/library.ts`): found by listing gists, files read from `gist.githubusercontent.com`. Never call `GET /gists/<media gist id>`: it returns every file's content. Downloads live in IndexedDB; only the user's line edits sync, as `lib:<id>` patches in the `clips` collection.
 - The French Web Speech voice and the "say-as" respellings from the handoff are intentionally dropped.
