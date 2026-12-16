@@ -78,6 +78,10 @@ export class ClipPlayer {
   private elUrl = "";
   /** Bumped by every play or stop, so a clip that finishes loading late doesn't start. */
   private turn = 0;
+  /** Inside a speaker's pointerdown, where the <audio> element can't play on iOS. */
+  private early = false;
+  /** A play inside pointerdown that needs the element: left to the click. */
+  private deferred = false;
 
   constructor(
     private env: AudioEnv = browser,
@@ -121,8 +125,16 @@ export class ClipPlayer {
     root.addEventListener("pointerdown", (e) => {
       const p = e as PointerEvent;
       const b = p.isPrimary && p.button === 0 && this.instant() ? hit(e) : null;
-      played = b;
-      if (b) play(b);
+      played = null;
+      if (!b) return;
+      this.early = true;
+      this.deferred = false;
+      try {
+        play(b);
+      } finally {
+        this.early = false;
+      }
+      if (!this.deferred) played = b;
     });
     // The touch became a scroll: silence the clip it started.
     root.addEventListener("pointercancel", () => {
@@ -157,7 +169,8 @@ export class ClipPlayer {
       return;
     }
     if (!ctx || ctx.state !== "running" || this.broken.has(url)) {
-      this.playElement(url);
+      if (this.early) this.deferred = true;
+      else this.playElement(url);
       return;
     }
     // Not decoded yet: wait for it, unless another clip is asked for meanwhile.

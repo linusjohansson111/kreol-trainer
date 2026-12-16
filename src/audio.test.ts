@@ -149,6 +149,29 @@ describe("ClipPlayer", () => {
     expect(ctx.started).toEqual([]);
   });
 
+  it("leaves a clip the <audio> element must play to the speaker's click, where iOS allows it", async () => {
+    const { player, el } = setup();
+    player.prefetch(["bad.m4a"]);
+    await settle();
+    const { root, fire } = speaker();
+    player.speakers(root, "[data-say]", () => player.play("bad.m4a"));
+    fire("pointerdown");
+    expect(el.play).not.toHaveBeenCalled();
+    fire("click");
+    expect(el.play).toHaveBeenCalledOnce();
+  });
+
+  it("silences a clip whose touch turns into a scroll", async () => {
+    const { player, ctx } = setup();
+    player.prefetch(["a.m4a"]);
+    await settle();
+    const { root, fire } = speaker();
+    player.speakers(root, "[data-say]", () => player.play("a.m4a"));
+    fire("pointerdown");
+    fire("pointercancel");
+    expect(ctx.nodes[0].stop).toHaveBeenCalled();
+  });
+
   it("waits for a clip that isn't decoded yet, and drops it if another is asked for meanwhile", async () => {
     const { player, ctx } = setup();
     player.play("a.m4a");

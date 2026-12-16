@@ -19,6 +19,8 @@ export class DeckView {
     },
     { rootMargin: "50% 0px" },
   );
+  /** Watching every row costs a few ms, so it waits until the list has rendered. */
+  private watch = 0;
 
   constructor(
     private app: App,
@@ -106,6 +108,9 @@ export class DeckView {
           .join("")
       : '<li class="empty-row">No cards match. Try fewer letters, or add it as a new card.</li>';
     this.near.disconnect();
-    for (const b of $$("#d-list [data-say]")) this.near.observe(b);
+    clearTimeout(this.watch);
+    this.watch = window.setTimeout(() => {
+      for (const b of $$("#d-list [data-say]")) this.near.observe(b);
+    }, 50);
   }
 }
