@@ -124,8 +124,14 @@ export class ClipPlayer {
       played = b;
       if (b) play(b);
     });
+    // The touch became a scroll: silence the clip it started.
     root.addEventListener("pointercancel", () => {
+      if (played) this.stop();
       played = null;
+    });
+    // A press that ends off the button gets no click: forget it.
+    root.addEventListener("pointerup", (e) => {
+      if (hit(e) !== played) played = null;
     });
     root.addEventListener("click", (e) => {
       const b = hit(e);
