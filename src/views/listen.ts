@@ -1,5 +1,21 @@
 import type { App } from "../app";
 import { ICON } from "../icons";
+import {
+  fmtBytes,
+  fmtDate,
+  fmtDur,
+  isLibKey,
+  kindLabel,
+  type LibItem,
+  Library,
+  LibraryError,
+  libKey,
+  libLines,
+  SOURCES,
+  type Source,
+  saveLibLines,
+  type TranscriptKind,
+} from "../library";
 import { deleteMedia, getMedia, mediaIds, putMedia } from "../media";
 import {
   findLine,
@@ -26,9 +42,20 @@ interface Clip {
   fname?: string;
 }
 
+/** The Library item open in the player: its gist transcript, before the user's edits. */
+interface LibOpen {
+  item: LibItem;
+  base: Line[];
+  kind: TranscriptKind | null;
+}
+
 const SPEEDS = [0.5, 0.65, 0.8, 0.9, 1];
 
-/** The Listen tab: a recordings library and the subtitle player. */
+function kindTag(kind: TranscriptKind | null): string {
+  return `<span class="lib-kind ${kind ?? "none"}">${kindLabel(kind)}</span>`;
+}
+
+/** The Listen tab: own recordings, the media gist's Library, and the subtitle player. */
 export class ListenView {
   private root = $("#v-listen");
   private vid!: HTMLVideoElement;
@@ -44,6 +71,9 @@ export class ListenView {
   private toks = new Map<number, Token[]>();
   private stageW: { el: HTMLElement; f: number }[] = [];
   private bar: { w: string; k: string } | null = null;
+  private lib = new Library();
+  private libOpen: LibOpen | null = null;
+  private src: Source | "all" = "all";
 
   constructor(
     private app: App,
@@ -56,7 +86,12 @@ export class ListenView {
           <h1>Listen</h1>
           <button type="button" class="btn primary small" id="l-add">${ICON.plus}<span>Add recording</span></button>
         </header>
+        <h2 class="group-title" id="l-mine" hidden>My recordings</h2>
         <ul class="clip-list" id="l-list"></ul>
+        <h2 class="group-title">Library</h2>
+        <div class="chips lib-filter" id="l-filter" role="group" aria-label="Source" hidden></div>
+        <div id="l-lstatus" hidden></div>
+        <ul class="clip-list" id="l-items"></ul>
         <div class="guide" id="l-empty">
           <h2>Bring in native speakers</h2>
           <p>The player works with any audio or video file of Mauritian speech, plus its Kreol transcript.</p>
@@ -72,6 +107,7 @@ export class ListenView {
         <header class="page-head player-head">
           <button type="button" class="back" id="l-back">${ICON.chevronLeft}<span>Recordings</span></button>
           <h1 id="l-title"></h1>
+          <p class="lib-tags" id="l-info" hidden></p>
         </header>
         <div class="media" id="l-media">
           <video id="l-vid" playsinline preload="metadata"></video>
@@ -112,12 +148,18 @@ export class ListenView {
       </div>`;
     this.vid = $<HTMLVideoElement>("#l-vid");
     this.bind();
+    this.lib.onChange((id) => {
+      if (!this.visible() || this.clip) return;
+      if (id) this.updateRow(id);
+      else this.renderLibrary();
+    });
   }
 
-  // ---------- library ----------
+  // ---------- recordings list ----------
 
   show(): void {
-    if (!this.clip) this.renderLib();
+    if (!this.clip) void this.renderLib();
+    void this.lib.refresh();
   }
 
   /** Synced data changed (another device): refresh the library or the open transcript. */
@@ -127,27 +169,45 @@ export class ListenView {
       return;
     }
     if (!this.clipId) return;
+    if (this.libOpen) {
+      if (this.syncI < 0) {
+        this.clip.lines = this.libEdited();
+        this.relined();
+      }
+      return;
+    }
     const fresh = this.app.store.get<Clip>("clips", this.clipId);
     if (!fresh) {
       this.closePlayer();
       if (this.visible()) this.renderLib();
     } else if (this.syncI < 0) {
-      // The lines may have changed under us: drop line and word state, then re-find the line.
       this.clip = structuredClone(fresh);
-      this.toks.clear();
-      this.shown.clear();
-      this.hideBar();
-      this.stopAt = null;
-      this.lineIdx = -2;
-      this.renderTrans();
-      this.tick();
+      this.relined();
     }
   }
 
+  /** The lines may have changed under us: drop line and word state, then re-find the line. */
+  private relined(): void {
+    this.toks.clear();
+    this.shown.clear();
+    this.hideBar();
+    this.stopAt = null;
+    this.lineIdx = -2;
+    this.renderTrans();
+    this.tick();
+  }
+
+  /** The open Library item's lines with the user's synced edits. */
+  private libEdited(): Line[] {
+    const o = this.libOpen;
+    return o ? libLines(this.app.store, o.item.id, o.base).lines : [];
+  }
+
+  /** Own recordings, newest first. Library edits share the collection under `lib:` keys. */
   private clips(): [string, Clip][] {
-    return Object.entries(this.app.store.all<Clip>("clips")).sort(
-      (a, b) => (b[1].created || 0) - (a[1].created || 0),
-    );
+    return Object.entries(this.app.store.all<Clip>("clips"))
+      .filter(([id]) => !isLibKey(id))
+      .sort((a, b) => (b[1].created || 0) - (a[1].created || 0));
   }
 
   private async renderLib(): Promise<void> {
@@ -156,7 +216,7 @@ export class ListenView {
     // Drop media whose transcript was deleted, here or on another device.
     for (const id of stored)
       if (!this.app.store.get("clips", id)) void deleteMedia(id);
-    $("#l-empty").hidden = cs.length > 0;
+    $("#l-mine").hidden = !cs.length;
     $("#l-list").innerHTML = cs
       .map(
         ([id, c]) => `<li class="clip-row" data-id="${esc(id)}">
@@ -168,6 +228,159 @@ export class ListenView {
         </li>`,
       )
       .join("");
+    this.renderLibrary();
+  }
+
+  // ---------- library (the media gist) ----------
+
+  private renderLibrary(): void {
+    const L = this.lib;
+    const items = L.items;
+    $("#l-empty").hidden = this.clips().length > 0 || items.length > 0;
+    const present = (Object.keys(SOURCES) as Source[]).filter((s) =>
+      items.some((i) => i.source === s),
+    );
+    if (this.src !== "all" && !present.includes(this.src)) this.src = "all";
+    const filter = $("#l-filter");
+    filter.hidden = present.length < 2;
+    filter.innerHTML = [
+      ["all", "All"] as const,
+      ...present.map((s) => [s, SOURCES[s]] as const),
+    ]
+      .map(
+        ([k, name]) =>
+          `<button type="button" class="chip" data-src="${k}" aria-pressed="${this.src === k}">${esc(name)}</button>`,
+      )
+      .join("");
+    const st = $("#l-lstatus");
+    const e = L.error;
+    const settings = '<a class="btn small" href="#settings">Open Settings</a>';
+    let html = "";
+    if (e?.kind === "network" && items.length)
+      html = `<p class="lib-note">Offline. Showing the list saved on this device.</p>`;
+    else if (e)
+      html = `<div class="notice lib-notice"><p>${esc(e.message)}</p>${e.kind === "setup" ? settings : ""}</div>`;
+    else if (L.missing)
+      html = `<p class="lib-note">No gist named “Kreol trainer media” on your GitHub account yet. Recordings appear here once it exists.</p>`;
+    else if (!items.length)
+      html = `<p class="lib-note">The media gist has no recordings yet.</p>`;
+    st.innerHTML = html;
+    st.hidden = !html;
+    $("#l-items").innerHTML = items
+      .filter((i) => this.src === "all" || i.source === this.src)
+      .map((i) => this.libRow(i))
+      .join("");
+  }
+
+  private libState(it: LibItem): string {
+    const p = this.lib.progress.get(it.id);
+    if (p)
+      return `Downloading ${Math.floor((p.got / Math.max(1, p.total)) * 100)}% of ${fmtBytes(p.total)}`;
+    return this.lib.downloaded.has(it.id)
+      ? `On this device, ${fmtBytes(it.bytes)}`
+      : `${fmtBytes(it.bytes)} to download`;
+  }
+
+  private libRow(it: LibItem): string {
+    const p = this.lib.progress.get(it.id);
+    const t = esc(it.title);
+    const side = p
+      ? `<button type="button" class="icon-btn" data-lcancel aria-label="Stop downloading ${t}">${ICON.close}</button>`
+      : this.lib.downloaded.has(it.id)
+        ? `<button type="button" class="icon-btn" data-lrm aria-label="Remove the download of ${t}">${ICON.trash}</button>`
+        : "";
+    return `<li class="clip-row" data-lib="${esc(it.id)}">
+      <button type="button" class="row-main" data-lopen>
+        <span class="clip-title">${t}</span>
+        <span class="clip-meta">${esc(fmtDate(it.date))} · ${esc(fmtDur(it.durationSec))} · <span class="lib-state">${this.libState(it)}</span></span>
+        <span class="lib-tags">${kindTag(it.transcriptKind)}<span class="lib-credit">${esc(it.credit)}</span></span>
+        ${p ? `<span class="lib-bar"><span class="lib-fill" style="width:${(p.got / Math.max(1, p.total)) * 100}%"></span></span>` : ""}
+      </button>
+      ${side}
+    </li>`;
+  }
+
+  /** A download progressed: update its row's text and bar in place. */
+  private updateRow(id: string): void {
+    const it = this.lib.item(id);
+    const row = document.querySelector<HTMLElement>(
+      `#l-items [data-lib="${CSS.escape(id)}"]`,
+    );
+    const p = this.lib.progress.get(id);
+    if (!it || !row || !p) return;
+    const state = row.querySelector(".lib-state");
+    if (state) state.textContent = this.libState(it);
+    const bar = row.querySelector<HTMLElement>(".lib-fill");
+    if (bar) bar.style.width = `${(p.got / Math.max(1, p.total)) * 100}%`;
+  }
+
+  /** Downloads the item if it isn't on the device yet, then opens it in the player. */
+  private async tapLib(id: string): Promise<void> {
+    const it = this.lib.item(id);
+    if (!it || this.lib.progress.has(id)) return;
+    if (!this.lib.downloaded.has(id)) {
+      try {
+        if (!(await this.lib.download(it))) return;
+      } catch (e) {
+        toast(
+          e instanceof LibraryError
+            ? e.message
+            : "This device couldn't keep the download. Free some space and try again.",
+        );
+        return;
+      }
+      // The user may have moved on while it downloaded.
+      if (!this.visible() || this.clip) return;
+    }
+    await this.openLib(it);
+  }
+
+  private async openLib(it: LibItem): Promise<void> {
+    const got = await this.lib.open(it);
+    if (!got) {
+      toast(
+        "The download isn't on this device any more. Tap it to download again.",
+      );
+      return;
+    }
+    const key = libKey(it.id);
+    this.libOpen = { item: it, base: got.lines, kind: got.kind };
+    const { lines, stale } = libLines(this.app.store, it.id, got.lines);
+    this.showPlayer(key, {
+      title: it.title,
+      lines,
+      created: 0,
+      fname: `${fmtDate(it.date)} · ${fmtDur(it.durationSec)}`,
+    });
+    if (stale)
+      toast(
+        "The transcript was updated, so your earlier line edits no longer apply.",
+      );
+    let url = this.urls.get(key);
+    if (!url) {
+      url = URL.createObjectURL(got.blob);
+      this.urls.set(key, url);
+    }
+    this.setMedia(url);
+  }
+
+  private confirmRemove(id: string): void {
+    const it = this.lib.item(id);
+    if (!it) return;
+    const body = openSheet(
+      `<h2>Remove the download?</h2>
+      <p>This frees ${esc(fmtBytes(it.bytes))} on this device. “${esc(it.title)}” stays in the Library, so you can download it again.</p>
+      <div class="sheet-actions"><span class="spacer"></span><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn primary danger-fill" id="x-ok">Remove</button></div>`,
+      "Remove download",
+    );
+    $("#x-ok", body).addEventListener("click", async () => {
+      const key = libKey(id);
+      const u = this.urls.get(key);
+      if (u) URL.revokeObjectURL(u);
+      this.urls.delete(key);
+      await this.lib.remove(id);
+      closeSheet();
+    });
   }
 
   private addDialog(): void {
@@ -254,7 +467,23 @@ export class ListenView {
   private async openClip(id: string): Promise<void> {
     const c = this.app.store.get<Clip>("clips", id);
     if (!c) return;
-    this.clip = structuredClone(c);
+    this.libOpen = null;
+    this.showPlayer(id, structuredClone(c));
+    let url = this.urls.get(id);
+    if (!url) {
+      const blob = await getMedia(id);
+      if (blob && this.clipId === id) {
+        url = URL.createObjectURL(blob);
+        this.urls.set(id, url);
+      }
+    }
+    if (this.clipId !== id) return;
+    this.setMedia(url);
+  }
+
+  /** Shows the player for a clip; its media follows with setMedia. */
+  private showPlayer(id: string, c: Clip): void {
+    this.clip = c;
     this.clipId = id;
     this.toks.clear();
     this.shown.clear();
@@ -265,6 +494,12 @@ export class ListenView {
     $("#l-lib").hidden = true;
     $("#l-player").hidden = false;
     $("#l-title").textContent = c.title;
+    const info = $("#l-info");
+    const lo = this.libOpen;
+    info.hidden = !lo;
+    info.innerHTML = lo
+      ? `${kindTag(lo.kind)}<span class="lib-credit">${esc(lo.item.credit)}</span>`
+      : "";
     $("#l-fname").textContent = c.fname || "Audio";
     $("#l-sync").hidden = true;
     const s = this.app.settings();
@@ -274,31 +509,26 @@ export class ListenView {
     this.renderStage();
     this.playIcon();
     window.scrollTo({ top: 0 });
-    if (!isSynced(c.lines))
+    if (c.lines.length && !isSynced(c.lines))
       toast(
         "This transcript has no timings yet. Tap “Sync timing” to set them.",
       );
-    let url = this.urls.get(id);
-    if (!url) {
-      const blob = await getMedia(id);
-      if (blob && this.clipId === id) {
-        url = URL.createObjectURL(blob);
-        this.urls.set(id, url);
-      }
-    }
-    if (this.clipId !== id) return;
+  }
+
+  private setMedia(url: string | undefined): void {
     $("#l-reattach").hidden = !!url;
     $("#l-media").hidden = !url;
     $("#l-media").classList.add("is-audio");
     if (url) this.vid.src = url;
     else this.vid.removeAttribute("src");
-    this.vid.playbackRate = s.speed;
+    this.vid.playbackRate = this.app.settings().speed;
   }
 
   private closePlayer(): void {
     this.vid.pause();
     this.clip = null;
     this.clipId = null;
+    this.libOpen = null;
     this.hideBar();
     $("#l-player").hidden = true;
     $("#l-lib").hidden = false;
@@ -313,7 +543,15 @@ export class ListenView {
   private saveClip(): void {
     if (!this.clip || !this.clipId) return;
     this.toks.clear();
-    this.app.store.put("clips", this.clipId, this.clip);
+    // A Library item keeps only the user's changes to the gist's transcript.
+    if (this.libOpen)
+      saveLibLines(
+        this.app.store,
+        this.libOpen.item.id,
+        this.libOpen.base,
+        this.clip.lines,
+      );
+    else this.app.store.put("clips", this.clipId, this.clip);
   }
 
   private get lines(): Line[] {
@@ -388,7 +626,7 @@ export class ListenView {
       return;
     }
     if (this.lineIdx < 0) {
-      st.innerHTML = `<span class="off">${this.lines.some((l) => l.t0 != null) ? "…" : "Not synced yet. Tap “Sync timing” and mark each line as you hear it."}</span>`;
+      st.innerHTML = `<span class="off">${!this.lines.length ? "No transcript yet." : this.lines.some((l) => l.t0 != null) ? "…" : "Not synced yet. Tap “Sync timing” and mark each line as you hear it."}</span>`;
       this.stageW = [];
       return;
     }
@@ -698,6 +936,10 @@ export class ListenView {
 
   private startSync(): void {
     if (!this.clip || !this.hasMedia()) return;
+    if (!this.lines.length) {
+      toast("Add lines first with “Edit lines”.");
+      return;
+    }
     this.vid.pause();
     for (const l of this.lines) {
       l.t0 = null;
@@ -736,9 +978,12 @@ export class ListenView {
   }
 
   private cancelSync(): void {
-    if (!this.clipId) return;
-    const c = this.app.store.get<Clip>("clips", this.clipId);
-    if (c) this.clip = structuredClone(c);
+    if (!this.clipId || !this.clip) return;
+    if (this.libOpen) this.clip.lines = this.libEdited();
+    else {
+      const c = this.app.store.get<Clip>("clips", this.clipId);
+      if (c) this.clip = structuredClone(c);
+    }
     this.syncI = -1;
     this.vid.pause();
     this.toks.clear();
@@ -858,6 +1103,20 @@ export class ListenView {
       if (t.closest("[data-del]")) this.confirmDelete(id);
       else if (t.closest("[data-open]")) void this.openClip(id);
     });
+    $("#l-items").addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      const id = t.closest<HTMLElement>("[data-lib]")?.dataset.lib;
+      if (!id) return;
+      if (t.closest("[data-lrm]")) this.confirmRemove(id);
+      else if (t.closest("[data-lcancel]")) this.lib.cancel(id);
+      else if (t.closest("[data-lopen]")) void this.tapLib(id);
+    });
+    $("#l-filter").addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>("[data-src]");
+      if (!b) return;
+      this.src = b.dataset.src as Source | "all";
+      this.renderLibrary();
+    });
     $("#l-back").addEventListener("click", () => {
       this.closePlayer();
       void this.renderLib();
@@ -891,7 +1150,10 @@ export class ListenView {
       this.tick();
     });
     v.addEventListener("error", () => {
-      if (this.clipId && v.getAttribute("src")) $("#l-reattach").hidden = false;
+      if (!this.clipId || !v.getAttribute("src")) return;
+      if (this.libOpen)
+        toast("This download can't play. Remove it and download it again.");
+      else $("#l-reattach").hidden = false;
     });
     $("#l-play").addEventListener("click", () => this.togglePlay());
     $("#l-b5").addEventListener("click", () => this.seekTo(v.currentTime - 5));

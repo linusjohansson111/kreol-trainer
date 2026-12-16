@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 // The service worker: the app shell, data and every card clip come from the precache, so the
-// app works offline. Only same-origin requests are handled: gist sync (api.github.com) goes
-// straight to the network, and IndexedDB (recordings) is never touched.
+// app works offline. Only same-origin requests are handled: gist sync and the Library
+// (api.github.com, gist.githubusercontent.com) go straight to the network, and IndexedDB
+// (recordings and Library downloads) is never touched.
 import { clientsClaim } from "workbox-core";
 import {
   cleanupOutdatedCaches,

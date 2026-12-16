@@ -5,6 +5,7 @@ A personal iPhone home-screen web app for learning Mauritian Creole: spaced-repe
 ## Commands
 
 - `npm run dev`: dev server. `.claude/check`: typecheck + Biome lint + Vitest + the audio generator's pytest. `npm run build`: static build into `dist/`.
+- `npm run e2e`: Playwright check of Listen's Library against a mocked GitHub (builds into a temp folder; not part of `.claude/check`).
 - `npx biome check --write .` fixes formatting and lint.
 - Card audio: `uv run --project tools/audio kreol-audio` (see `tools/audio/README.md`).
 
@@ -22,6 +23,7 @@ The original single-file app and its notes (`handoff/README.md`). It's reference
 - Card ids are stored explicitly in `data/deck.txt`. Never change an existing id: progress, sync records and audio files (`<id>.m4a`) are keyed by it. Editing a card's Kreol text keeps its id.
 - Hosting is GitHub Pages from a public repo, so builds use a relative base (`base: "./"`). Never put user data (progress, transcripts, tokens) in the repo: it lives on the device and in the user's private GitHub Gist.
 - Card audio is pre-generated with Meta's MMS-TTS Mauritian model (`facebook/mms-tts-mfe`, CC-BY-NC 4.0, credited in the app). It doesn't run on the phone. Its alphabet is Lortograf spelling (no c, j or q).
+- Listen's Library reads the user's second private gist, "Kreol trainer media" (`src/library.ts`): found by listing gists, files read from `gist.githubusercontent.com`. Never call `GET /gists/<media gist id>`: it returns every file's content. Downloads live in IndexedDB; only the user's line edits sync, as `lib:<id>` patches in the `clips` collection.
 - The French Web Speech voice and the "say-as" respellings from the handoff are intentionally dropped.
 - The Claude features in the handoff (`window.claude.use`: sample, tts, db, assets) are intentionally dropped.
 - iOS Safari is the target: test audio playback, safe areas and standalone (home-screen) mode with iPhone in mind.

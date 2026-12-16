@@ -9,8 +9,10 @@ interface SyncDoc {
   collections: RecordSet;
 }
 
-interface Gist {
+export interface Gist {
   id: string;
+  description?: string | null;
+  owner?: { login: string } | null;
   files: Record<
     string,
     { content?: string; truncated?: boolean; raw_url?: string } | null
@@ -92,11 +94,15 @@ function docText(set: RecordSet): string {
   return JSON.stringify(doc);
 }
 
-/** Finds the user's gist that holds the sync file. */
-async function findGist(
+/**
+ * Finds one of the user's gists by listing them. The list has file names but no contents, so it
+ * stays small even when a gist holds large files.
+ */
+export async function findGist(
   token: string,
-  fetchFn: typeof fetch,
-): Promise<string | null> {
+  match: (g: Gist) => boolean,
+  fetchFn: typeof fetch = fetch,
+): Promise<Gist | null> {
   for (let page = 1; page <= 30; page++) {
     const list = await gh<Gist[]>(
       token,
@@ -104,8 +110,8 @@ async function findGist(
       {},
       fetchFn,
     );
-    const hit = list.find((g) => g.files && SYNC_FILE in g.files);
-    if (hit) return hit.id;
+    const hit = list.find(match);
+    if (hit) return hit;
     if (list.length < 100) return null;
   }
   return null;
@@ -132,8 +138,12 @@ export async function syncOnce(
     }
   }
   if (!gist) {
-    const id = await findGist(token, fetchFn);
-    if (id) gist = await gh<Gist>(token, `/gists/${id}`, {}, fetchFn);
+    const hit = await findGist(
+      token,
+      (g) => !!g.files && SYNC_FILE in g.files,
+      fetchFn,
+    );
+    if (hit) gist = await gh<Gist>(token, `/gists/${hit.id}`, {}, fetchFn);
   }
   const remote = gist ? await readDoc(gist, fetchFn) : null;
   // Merge against the store as it is now, with no await in between, so edits made while the
