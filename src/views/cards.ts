@@ -34,6 +34,8 @@ export class CardsView {
   private tapped = false;
   /** Autoplay owed by a pointerdown, played when the pointer lifts (a gesture iOS accepts). */
   private audioDue = false;
+  /** The pointer whose pointerdown acted, until it lifts; `flip` if that press flipped the card. */
+  private press: { id: number; flip: boolean } | null = null;
   /** The last grade's review, written just after the next paint (saving serializes them all). */
   private unsaved: { id: string; s: Srs; fresh: boolean } | null = null;
 
@@ -59,7 +61,7 @@ export class CardsView {
     this.root.addEventListener("click", (e) => this.onClick(e));
     this.app.player.speakers(this.root, "[data-say]", () => this.say());
     for (const t of ["pointerup", "pointercancel"])
-      document.addEventListener(t, () => this.payAudio());
+      document.addEventListener(t, (e) => this.onUp(e as PointerEvent));
     this.root.addEventListener("change", (e) => {
       const t = e.target as HTMLSelectElement;
       if (t.id === "c-dir") {
@@ -318,23 +320,36 @@ export class CardsView {
     else this.app.play(this.cur);
   }
 
-  private payAudio(): void {
-    if (this.audioDue) this.autoplay();
-  }
-
   /** The card and the grade buttons act on pointerdown, so the result shows in that frame. */
   private onDown(e: PointerEvent): void {
-    this.tapped = false;
     if (!e.isPrimary || e.button !== 0) return;
+    this.tapped = false;
+    this.audioDue = false;
+    this.press = null;
     const t = (e.target as HTMLElement).closest<HTMLElement>("button,#fc");
     if (!t || t.matches("[data-say]")) return;
-    if (t.id === "fc") {
-      this.tapped = true;
-      this.flip(true);
-    } else if (t.dataset.g) {
-      this.tapped = true;
-      this.grade(Number(t.dataset.g) as Grade, true);
-    }
+    if (t.id === "fc") this.flip(true);
+    else if (t.dataset.g) this.grade(Number(t.dataset.g) as Grade, true);
+    else return;
+    this.tapped = true;
+    this.press = { id: e.pointerId, flip: t.id === "fc" };
+    // A grade removed the pressed button, and WebKit sends the lift to it, not the document.
+    for (const type of ["pointerup", "pointercancel"])
+      t.addEventListener(type, (u) => this.onUp(u as PointerEvent), {
+        once: true,
+      });
+  }
+
+  /** The acting pointer lifted: play the autoplay it owes. If the touch became a scroll, undo a flip and play nothing. */
+  private onUp(e: PointerEvent): void {
+    const p = this.press;
+    if (!p || e.pointerId !== p.id) return;
+    this.press = null;
+    if (e.type === "pointercancel") {
+      this.tapped = false;
+      if (p.flip) this.flip(true);
+      this.audioDue = false;
+    } else if (this.audioDue) this.autoplay();
   }
 
   private onClick(e: MouseEvent): void {

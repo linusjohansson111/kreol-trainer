@@ -88,4 +88,29 @@ describe.skipIf(!hasChromium)("cards on a real tap", () => {
     expect(s.flipped).toBe(false);
     expect(s.srs).toHaveLength(1);
   }, 30_000);
+
+  it("undoes a flip when the touch turns into a scroll, and a second finger doesn't unguard the click", async () => {
+    const flipped = await page.evaluate(() => {
+      const fc = document.querySelector("#fc") as HTMLElement;
+      const ev = (type: string, id: number, isPrimary = true) =>
+        new PointerEvent(type, {
+          bubbles: true,
+          pointerId: id,
+          pointerType: "touch",
+          isPrimary,
+        });
+      const out: boolean[] = [];
+      fc.dispatchEvent(ev("pointerdown", 7));
+      out.push(fc.classList.contains("flipped"));
+      fc.dispatchEvent(ev("pointercancel", 7));
+      out.push(fc.classList.contains("flipped"));
+      fc.dispatchEvent(ev("pointerdown", 8));
+      fc.dispatchEvent(ev("pointerdown", 9, false));
+      fc.dispatchEvent(ev("pointerup", 8));
+      fc.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+      out.push(fc.classList.contains("flipped"));
+      return out;
+    });
+    expect(flipped).toEqual([true, false, true]);
+  }, 30_000);
 });
