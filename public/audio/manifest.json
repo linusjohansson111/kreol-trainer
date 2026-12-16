@@ -1,0 +1,4829 @@
+{
+  "voice": "facebook/mms-tts-mfe",
+  "clips": {
+    "b-abandone": {
+      "file": "b-abandone.m4a",
+      "text": "abandone"
+    },
+    "b-abiye": {
+      "file": "b-abiye.m4a",
+      "text": "abiye"
+    },
+    "b-agos": {
+      "file": "b-agos.m4a",
+      "text": "agos"
+    },
+    "b-akonpagn": {
+      "file": "b-akonpagn.m4a",
+      "text": "akonpagn"
+    },
+    "b-akote": {
+      "file": "b-akote.m4a",
+      "text": "akote"
+    },
+    "b-akoz": {
+      "file": "b-akoz.m4a",
+      "text": "akoz"
+    },
+    "b-aksepte": {
+      "file": "b-aksepte.m4a",
+      "text": "aksepte"
+    },
+    "b-al": {
+      "file": "b-al.m4a",
+      "text": "al"
+    },
+    "b-ala": {
+      "file": "b-ala.m4a",
+      "text": "ala"
+    },
+    "b-ale": {
+      "file": "b-ale.m4a",
+      "text": "ale"
+    },
+    "b-alere": {
+      "file": "b-alere.m4a",
+      "text": "alere"
+    },
+    "b-alim": {
+      "file": "b-alim.m4a",
+      "text": "alim"
+    },
+    "b-alim-lalimier": {
+      "file": "b-alim-lalimier.m4a",
+      "text": "alim lalimier"
+    },
+    "b-alimet": {
+      "file": "b-alimet.m4a",
+      "text": "alimet"
+    },
+    "b-alor": {
+      "file": "b-alor.m4a",
+      "text": "alor"
+    },
+    "b-amenn": {
+      "file": "b-amenn.m4a",
+      "text": "amenn"
+    },
+    "b-amize-twa": {
+      "file": "b-amize-twa.m4a",
+      "text": "amize twa"
+    },
+    "b-ananas": {
+      "file": "b-ananas.m4a",
+      "text": "ananas"
+    },
+    "b-anba": {
+      "file": "b-anba.m4a",
+      "text": "anba"
+    },
+    "b-anbras": {
+      "file": "b-anbras.m4a",
+      "text": "anbras"
+    },
+    "b-anbrase": {
+      "file": "b-anbrase.m4a",
+      "text": "anbrase"
+    },
+    "b-andan": {
+      "file": "b-andan.m4a",
+      "text": "andan"
+    },
+    "b-anfas": {
+      "file": "b-anfas.m4a",
+      "text": "anfas"
+    },
+    "b-anfin": {
+      "file": "b-anfin.m4a",
+      "text": "anfin"
+    },
+    "b-angle": {
+      "file": "b-angle.m4a",
+      "text": "angle"
+    },
+    "b-ankor": {
+      "file": "b-ankor.m4a",
+      "text": "ankor"
+    },
+    "b-anmerde": {
+      "file": "b-anmerde.m4a",
+      "text": "anmerde"
+    },
+    "b-anniverser": {
+      "file": "b-anniverser.m4a",
+      "text": "anniverser"
+    },
+    "b-anou": {
+      "file": "b-anou.m4a",
+      "text": "anou"
+    },
+    "b-anou-fer-lapes": {
+      "file": "b-anou-fer-lapes.m4a",
+      "text": "anou fer lapes"
+    },
+    "b-anpes": {
+      "file": "b-anpes.m4a",
+      "text": "anpes"
+    },
+    "b-anretar": {
+      "file": "b-anretar.m4a",
+      "text": "anretar"
+    },
+    "b-ansam": {
+      "file": "b-ansam.m4a",
+      "text": "ansam"
+    },
+    "b-ansegne": {
+      "file": "b-ansegne.m4a",
+      "text": "ansegne"
+    },
+    "b-ant": {
+      "file": "b-ant.m4a",
+      "text": "ant"
+    },
+    "b-anvi": {
+      "file": "b-anvi.m4a",
+      "text": "anvi"
+    },
+    "b-anvi-plore": {
+      "file": "b-anvi-plore.m4a",
+      "text": "anvi plore"
+    },
+    "b-anvoy": {
+      "file": "b-anvoy.m4a",
+      "text": "anvoy"
+    },
+    "b-anvoy-mwa-enn-mesaz": {
+      "file": "b-anvoy-mwa-enn-mesaz.m4a",
+      "text": "anvoy mwa enn mesaz"
+    },
+    "b-apel": {
+      "file": "b-apel.m4a",
+      "text": "apel"
+    },
+    "b-apepre": {
+      "file": "b-apepre.m4a",
+      "text": "apepre"
+    },
+    "b-aprann": {
+      "file": "b-aprann.m4a",
+      "text": "aprann"
+    },
+    "b-apre": {
+      "file": "b-apre.m4a",
+      "text": "apre"
+    },
+    "b-apredemin": {
+      "file": "b-apredemin.m4a",
+      "text": "apredemin"
+    },
+    "b-apremidi": {
+      "file": "b-apremidi.m4a",
+      "text": "apremidi"
+    },
+    "b-ar": {
+      "file": "b-ar.m4a",
+      "text": "ar"
+    },
+    "b-aret": {
+      "file": "b-aret.m4a",
+      "text": "aret"
+    },
+    "b-ariv-tar": {
+      "file": "b-ariv-tar.m4a",
+      "text": "ariv tar"
+    },
+    "b-arive": {
+      "file": "b-arive.m4a",
+      "text": "arive"
+    },
+    "b-ase": {
+      "file": "b-ase.m4a",
+      "text": "ase"
+    },
+    "b-asiz": {
+      "file": "b-asiz.m4a",
+      "text": "asiz"
+    },
+    "b-aste": {
+      "file": "b-aste.m4a",
+      "text": "aste"
+    },
+    "b-aster": {
+      "file": "b-aster.m4a",
+      "text": "aster"
+    },
+    "b-aswar": {
+      "file": "b-aswar.m4a",
+      "text": "aswar"
+    },
+    "b-atann": {
+      "file": "b-atann.m4a",
+      "text": "atann"
+    },
+    "b-atann-enn-ti-moman": {
+      "file": "b-atann-enn-ti-moman.m4a",
+      "text": "atann enn ti moman"
+    },
+    "b-atann-mwa": {
+      "file": "b-atann-mwa.m4a",
+      "text": "atann mwa"
+    },
+    "b-atraver": {
+      "file": "b-atraver.m4a",
+      "text": "atraver"
+    },
+    "b-avan": {
+      "file": "b-avan.m4a",
+      "text": "avan"
+    },
+    "b-avanyer": {
+      "file": "b-avanyer.m4a",
+      "text": "avanyer"
+    },
+    "b-avek": {
+      "file": "b-avek.m4a",
+      "text": "avek"
+    },
+    "b-avion": {
+      "file": "b-avion.m4a",
+      "text": "avion"
+    },
+    "b-avril": {
+      "file": "b-avril.m4a",
+      "text": "avril"
+    },
+    "b-ayo": {
+      "file": "b-ayo.m4a",
+      "text": "ayo"
+    },
+    "b-ba": {
+      "file": "b-ba.m4a",
+      "text": "ba"
+    },
+    "b-badine": {
+      "file": "b-badine.m4a",
+      "text": "badine"
+    },
+    "b-balkon": {
+      "file": "b-balkon.m4a",
+      "text": "balkon"
+    },
+    "b-balye": {
+      "file": "b-balye.m4a",
+      "text": "balye"
+    },
+    "b-banann": {
+      "file": "b-banann.m4a",
+      "text": "banann"
+    },
+    "b-bann": {
+      "file": "b-bann.m4a",
+      "text": "bann"
+    },
+    "b-bat": {
+      "file": "b-bat.m4a",
+      "text": "bat"
+    },
+    "b-bato": {
+      "file": "b-bato.m4a",
+      "text": "bato"
+    },
+    "b-batri": {
+      "file": "b-batri.m4a",
+      "text": "batri"
+    },
+    "b-bazar": {
+      "file": "b-bazar.m4a",
+      "text": "bazar"
+    },
+    "b-bebe": {
+      "file": "b-bebe.m4a",
+      "text": "bebe"
+    },
+    "b-bef": {
+      "file": "b-bef.m4a",
+      "text": "bef"
+    },
+    "b-bel": {
+      "file": "b-bel.m4a",
+      "text": "bel"
+    },
+    "b-beleser": {
+      "file": "b-beleser.m4a",
+      "text": "beleser"
+    },
+    "b-belmer": {
+      "file": "b-belmer.m4a",
+      "text": "belmer"
+    },
+    "b-benye": {
+      "file": "b-benye.m4a",
+      "text": "benye"
+    },
+    "b-bien": {
+      "file": "b-bien.m4a",
+      "text": "bien"
+    },
+    "b-biensir": {
+      "file": "b-biensir.m4a",
+      "text": "biensir"
+    },
+    "b-biro": {
+      "file": "b-biro.m4a",
+      "text": "biro"
+    },
+    "b-bis": {
+      "file": "b-bis.m4a",
+      "text": "bis"
+    },
+    "b-bisiklet": {
+      "file": "b-bisiklet.m4a",
+      "text": "bisiklet"
+    },
+    "b-bizar": {
+      "file": "b-bizar.m4a",
+      "text": "bizar"
+    },
+    "b-bizin": {
+      "file": "b-bizin.m4a",
+      "text": "bizin"
+    },
+    "b-bizin-al-aste": {
+      "file": "b-bizin-al-aste.m4a",
+      "text": "bizin al aste"
+    },
+    "b-bizou": {
+      "file": "b-bizou.m4a",
+      "text": "bizou"
+    },
+    "b-blan": {
+      "file": "b-blan.m4a",
+      "text": "blan"
+    },
+    "b-ble": {
+      "file": "b-ble.m4a",
+      "text": "ble"
+    },
+    "b-blese": {
+      "file": "b-blese.m4a",
+      "text": "blese"
+    },
+    "b-bliye": {
+      "file": "b-bliye.m4a",
+      "text": "bliye"
+    },
+    "b-bofrer": {
+      "file": "b-bofrer.m4a",
+      "text": "bofrer"
+    },
+    "b-bol": {
+      "file": "b-bol.m4a",
+      "text": "bol"
+    },
+    "b-bolom": {
+      "file": "b-bolom.m4a",
+      "text": "bolom"
+    },
+    "b-bon": {
+      "file": "b-bon.m4a",
+      "text": "bon"
+    },
+    "b-bon-ale": {
+      "file": "b-bon-ale.m4a",
+      "text": "bon ale"
+    },
+    "b-bon-dimounn": {
+      "file": "b-bon-dimounn.m4a",
+      "text": "bon dimounn"
+    },
+    "b-bon-gou": {
+      "file": "b-bon-gou.m4a",
+      "text": "bon gou"
+    },
+    "b-bon-marse": {
+      "file": "b-bon-marse.m4a",
+      "text": "bon marse"
+    },
+    "b-bonbon": {
+      "file": "b-bonbon.m4a",
+      "text": "bonbon"
+    },
+    "b-bondie": {
+      "file": "b-bondie.m4a",
+      "text": "bondie"
+    },
+    "b-boner": {
+      "file": "b-boner.m4a",
+      "text": "boner"
+    },
+    "b-bonfam": {
+      "file": "b-bonfam.m4a",
+      "text": "bonfam"
+    },
+    "b-bonn": {
+      "file": "b-bonn.m4a",
+      "text": "bonn"
+    },
+    "b-bonn-apeti": {
+      "file": "b-bonn-apeti.m4a",
+      "text": "bonn apeti"
+    },
+    "b-bonn-fet": {
+      "file": "b-bonn-fet.m4a",
+      "text": "bonn fet"
+    },
+    "b-bonn-lane": {
+      "file": "b-bonn-lane.m4a",
+      "text": "bonn lane"
+    },
+    "b-bonn-nwit": {
+      "file": "b-bonn-nwit.m4a",
+      "text": "bonn nwit"
+    },
+    "b-bonn-zourne": {
+      "file": "b-bonn-zourne.m4a",
+      "text": "bonn zourne"
+    },
+    "b-bonswar": {
+      "file": "b-bonswar.m4a",
+      "text": "Bonswar"
+    },
+    "b-bonzour": {
+      "file": "b-bonzour.m4a",
+      "text": "Bonzour"
+    },
+    "b-boper": {
+      "file": "b-boper.m4a",
+      "text": "boper"
+    },
+    "b-boude": {
+      "file": "b-boude.m4a",
+      "text": "boude"
+    },
+    "b-boukou": {
+      "file": "b-boukou.m4a",
+      "text": "boukou"
+    },
+    "b-boukou-dimounn": {
+      "file": "b-boukou-dimounn.m4a",
+      "text": "boukou dimounn"
+    },
+    "b-bout": {
+      "file": "b-bout.m4a",
+      "text": "bout"
+    },
+    "b-boutey": {
+      "file": "b-boutey.m4a",
+      "text": "boutey"
+    },
+    "b-bouyi": {
+      "file": "b-bouyi.m4a",
+      "text": "bouyi"
+    },
+    "b-bouze": {
+      "file": "b-bouze.m4a",
+      "text": "bouze"
+    },
+    "b-bravo": {
+      "file": "b-bravo.m4a",
+      "text": "bravo"
+    },
+    "b-bri": {
+      "file": "b-bri.m4a",
+      "text": "bri"
+    },
+    "b-briani": {
+      "file": "b-briani.m4a",
+      "text": "briani"
+    },
+    "b-brile": {
+      "file": "b-brile.m4a",
+      "text": "brile"
+    },
+    "b-bringel": {
+      "file": "b-bringel.m4a",
+      "text": "bringel"
+    },
+    "b-bros": {
+      "file": "b-bros.m4a",
+      "text": "bros"
+    },
+    "b-bros-dan": {
+      "file": "b-bros-dan.m4a",
+      "text": "bros dan"
+    },
+    "b-bwar": {
+      "file": "b-bwar.m4a",
+      "text": "bwar"
+    },
+    "b-bwat": {
+      "file": "b-bwat.m4a",
+      "text": "bwat"
+    },
+    "b-cheri": {
+      "file": "b-cheri.m4a",
+      "text": "cheri"
+    },
+    "b-dabor": {
+      "file": "b-dabor.m4a",
+      "text": "dabor"
+    },
+    "b-dakor": {
+      "file": "b-dakor.m4a",
+      "text": "dakor"
+    },
+    "b-dal": {
+      "file": "b-dal.m4a",
+      "text": "dal"
+    },
+    "b-dan": {
+      "file": "b-dan.m4a",
+      "text": "dan"
+    },
+    "b-danse": {
+      "file": "b-danse.m4a",
+      "text": "danse"
+    },
+    "b-dantifris": {
+      "file": "b-dantifris.m4a",
+      "text": "dantifris"
+    },
+    "b-de": {
+      "file": "b-de.m4a",
+      "text": "de"
+    },
+    "b-defann": {
+      "file": "b-defann.m4a",
+      "text": "defann"
+    },
+    "b-dekouraze": {
+      "file": "b-dekouraze.m4a",
+      "text": "dekouraze"
+    },
+    "b-dekouver": {
+      "file": "b-dekouver.m4a",
+      "text": "dekouver"
+    },
+    "b-demann": {
+      "file": "b-demann.m4a",
+      "text": "demann"
+    },
+    "b-demenaze": {
+      "file": "b-demenaze.m4a",
+      "text": "demenaze"
+    },
+    "b-demin": {
+      "file": "b-demin.m4a",
+      "text": "demin"
+    },
+    "b-demin-gramatin": {
+      "file": "b-demin-gramatin.m4a",
+      "text": "demin gramatin"
+    },
+    "b-deor": {
+      "file": "b-deor.m4a",
+      "text": "deor"
+    },
+    "b-depans": {
+      "file": "b-depans.m4a",
+      "text": "depans"
+    },
+    "b-depi": {
+      "file": "b-depi.m4a",
+      "text": "depi"
+    },
+    "b-deprime": {
+      "file": "b-deprime.m4a",
+      "text": "deprime"
+    },
+    "b-dernie": {
+      "file": "b-dernie.m4a",
+      "text": "dernie"
+    },
+    "b-deryer": {
+      "file": "b-deryer.m4a",
+      "text": "deryer"
+    },
+    "b-desam": {
+      "file": "b-desam.m4a",
+      "text": "desam"
+    },
+    "b-desann": {
+      "file": "b-desann.m4a",
+      "text": "desann"
+    },
+    "b-deside": {
+      "file": "b-deside.m4a",
+      "text": "deside"
+    },
+    "b-detanzantan": {
+      "file": "b-detanzantan.m4a",
+      "text": "detanzantan"
+    },
+    "b-deteste": {
+      "file": "b-deteste.m4a",
+      "text": "deteste"
+    },
+    "b-detrwa": {
+      "file": "b-detrwa.m4a",
+      "text": "detrwa"
+    },
+    "b-devan": {
+      "file": "b-devan.m4a",
+      "text": "devan"
+    },
+    "b-devwar": {
+      "file": "b-devwar.m4a",
+      "text": "devwar"
+    },
+    "b-deza": {
+      "file": "b-deza.m4a",
+      "text": "deza"
+    },
+    "b-dezennen": {
+      "file": "b-dezennen.m4a",
+      "text": "dezennen"
+    },
+    "b-dezer": {
+      "file": "b-dezer.m4a",
+      "text": "dezer"
+    },
+    "b-dezord": {
+      "file": "b-dezord.m4a",
+      "text": "dezord"
+    },
+    "b-dezyem": {
+      "file": "b-dezyem.m4a",
+      "text": "dezyem"
+    },
+    "b-diber": {
+      "file": "b-diber.m4a",
+      "text": "diber"
+    },
+    "b-dibout": {
+      "file": "b-dibout.m4a",
+      "text": "dibout"
+    },
+    "b-dife": {
+      "file": "b-dife.m4a",
+      "text": "dife"
+    },
+    "b-diferan": {
+      "file": "b-diferan.m4a",
+      "text": "diferan"
+    },
+    "b-difisil": {
+      "file": "b-difisil.m4a",
+      "text": "difisil"
+    },
+    "b-dile": {
+      "file": "b-dile.m4a",
+      "text": "dile"
+    },
+    "b-dilo": {
+      "file": "b-dilo.m4a",
+      "text": "dilo"
+    },
+    "b-dilo-fre": {
+      "file": "b-dilo-fre.m4a",
+      "text": "dilo fre"
+    },
+    "b-dilo-so": {
+      "file": "b-dilo-so.m4a",
+      "text": "dilo so"
+    },
+    "b-dimal": {
+      "file": "b-dimal.m4a",
+      "text": "dimal"
+    },
+    "b-dimans": {
+      "file": "b-dimans.m4a",
+      "text": "dimans"
+    },
+    "b-dimounn": {
+      "file": "b-dimounn.m4a",
+      "text": "dimounn"
+    },
+    "b-dine": {
+      "file": "b-dine.m4a",
+      "text": "dine"
+    },
+    "b-dipin": {
+      "file": "b-dipin.m4a",
+      "text": "dipin"
+    },
+    "b-dipin-mezon": {
+      "file": "b-dipin-mezon.m4a",
+      "text": "dipin mezon"
+    },
+    "b-diplom": {
+      "file": "b-diplom.m4a",
+      "text": "diplom"
+    },
+    "b-dir": {
+      "file": "b-dir.m4a",
+      "text": "dir"
+    },
+    "b-dir-mwa": {
+      "file": "b-dir-mwa.m4a",
+      "text": "dir mwa"
+    },
+    "b-direk": {
+      "file": "b-direk.m4a",
+      "text": "direk"
+    },
+    "b-diri": {
+      "file": "b-diri.m4a",
+      "text": "diri"
+    },
+    "b-diri-fri": {
+      "file": "b-diri-fri.m4a",
+      "text": "diri fri"
+    },
+    "b-dis": {
+      "file": "b-dis.m4a",
+      "text": "dis"
+    },
+    "b-disan": {
+      "file": "b-disan.m4a",
+      "text": "disan"
+    },
+    "b-disel": {
+      "file": "b-disel.m4a",
+      "text": "disel"
+    },
+    "b-disik": {
+      "file": "b-disik.m4a",
+      "text": "disik"
+    },
+    "b-diskite": {
+      "file": "b-diskite.m4a",
+      "text": "diskite"
+    },
+    "b-dispite": {
+      "file": "b-dispite.m4a",
+      "text": "dispite"
+    },
+    "b-disset": {
+      "file": "b-disset.m4a",
+      "text": "disset"
+    },
+    "b-dite": {
+      "file": "b-dite.m4a",
+      "text": "dite"
+    },
+    "b-dite-dile": {
+      "file": "b-dite-dile.m4a",
+      "text": "dite dile"
+    },
+    "b-ditou": {
+      "file": "b-ditou.m4a",
+      "text": "ditou"
+    },
+    "b-divan": {
+      "file": "b-divan.m4a",
+      "text": "divan"
+    },
+    "b-divin": {
+      "file": "b-divin.m4a",
+      "text": "divin"
+    },
+    "b-divorse": {
+      "file": "b-divorse.m4a",
+      "text": "divorse"
+    },
+    "b-dizef": {
+      "file": "b-dizef.m4a",
+      "text": "dizef"
+    },
+    "b-diznef": {
+      "file": "b-diznef.m4a",
+      "text": "diznef"
+    },
+    "b-dizwit": {
+      "file": "b-dizwit.m4a",
+      "text": "dizwit"
+    },
+    "b-dodo": {
+      "file": "b-dodo.m4a",
+      "text": "dodo"
+    },
+    "b-dokter": {
+      "file": "b-dokter.m4a",
+      "text": "dokter"
+    },
+    "b-dolpouri": {
+      "file": "b-dolpouri.m4a",
+      "text": "dolpouri"
+    },
+    "b-donk": {
+      "file": "b-donk.m4a",
+      "text": "donk"
+    },
+    "b-donn": {
+      "file": "b-donn.m4a",
+      "text": "donn"
+    },
+    "b-dormi": {
+      "file": "b-dormi.m4a",
+      "text": "dormi"
+    },
+    "b-dormi-bien": {
+      "file": "b-dormi-bien.m4a",
+      "text": "dormi bien"
+    },
+    "b-dou": {
+      "file": "b-dou.m4a",
+      "text": "dou"
+    },
+    "b-dousman": {
+      "file": "b-dousman.m4a",
+      "text": "dousman"
+    },
+    "b-douss": {
+      "file": "b-douss.m4a",
+      "text": "douss"
+    },
+    "b-doute": {
+      "file": "b-doute.m4a",
+      "text": "doute"
+    },
+    "b-douz": {
+      "file": "b-douz.m4a",
+      "text": "douz"
+    },
+    "b-douzenn": {
+      "file": "b-douzenn.m4a",
+      "text": "douzenn"
+    },
+    "b-dra": {
+      "file": "b-dra.m4a",
+      "text": "dra"
+    },
+    "b-drol": {
+      "file": "b-drol.m4a",
+      "text": "drol"
+    },
+    "b-drwat": {
+      "file": "b-drwat.m4a",
+      "text": "drwat"
+    },
+    "b-ed": {
+      "file": "b-ed.m4a",
+      "text": "ed"
+    },
+    "b-egzakteman": {
+      "file": "b-egzakteman.m4a",
+      "text": "egzakteman"
+    },
+    "b-ek": {
+      "file": "b-ek.m4a",
+      "text": "ek"
+    },
+    "b-ekout": {
+      "file": "b-ekout.m4a",
+      "text": "ekout"
+    },
+    "b-ekout-mwa": {
+      "file": "b-ekout-mwa.m4a",
+      "text": "ekout mwa"
+    },
+    "b-ekrir": {
+      "file": "b-ekrir.m4a",
+      "text": "ekrir"
+    },
+    "b-ekzanp": {
+      "file": "b-ekzanp.m4a",
+      "text": "ekzanp"
+    },
+    "b-ena": {
+      "file": "b-ena.m4a",
+      "text": "ena"
+    },
+    "b-ena-kiken": {
+      "file": "b-ena-kiken.m4a",
+      "text": "ena kiken?"
+    },
+    "b-enn": {
+      "file": "b-enn.m4a",
+      "text": "enn"
+    },
+    "b-enn-lot": {
+      "file": "b-enn-lot.m4a",
+      "text": "enn lot"
+    },
+    "b-enn-pe": {
+      "file": "b-enn-pe.m4a",
+      "text": "enn pe"
+    },
+    "b-enn-tigit": {
+      "file": "b-enn-tigit.m4a",
+      "text": "enn tigit"
+    },
+    "b-ennwiye": {
+      "file": "b-ennwiye.m4a",
+      "text": "ennwiye"
+    },
+    "b-ere": {
+      "file": "b-ere.m4a",
+      "text": "ere"
+    },
+    "b-eski": {
+      "file": "b-eski.m4a",
+      "text": "eski"
+    },
+    "b-eskiz": {
+      "file": "b-eskiz.m4a",
+      "text": "eskiz"
+    },
+    "b-eskiz-mwa": {
+      "file": "b-eskiz-mwa.m4a",
+      "text": "Eskiz mwa"
+    },
+    "b-espere": {
+      "file": "b-espere.m4a",
+      "text": "espere"
+    },
+    "b-esplik": {
+      "file": "b-esplik.m4a",
+      "text": "esplik"
+    },
+    "b-etazer": {
+      "file": "b-etazer.m4a",
+      "text": "etazer"
+    },
+    "b-etone": {
+      "file": "b-etone.m4a",
+      "text": "etone"
+    },
+    "b-fache": {
+      "file": "b-fache.m4a",
+      "text": "fache"
+    },
+    "b-faktir": {
+      "file": "b-faktir.m4a",
+      "text": "faktir"
+    },
+    "b-fam": {
+      "file": "b-fam.m4a",
+      "text": "fam"
+    },
+    "b-fami": {
+      "file": "b-fami.m4a",
+      "text": "fami"
+    },
+    "b-fane": {
+      "file": "b-fane.m4a",
+      "text": "fane"
+    },
+    "b-farata": {
+      "file": "b-farata.m4a",
+      "text": "farata"
+    },
+    "b-farmasi": {
+      "file": "b-farmasi.m4a",
+      "text": "farmasi"
+    },
+    "b-fasil": {
+      "file": "b-fasil.m4a",
+      "text": "fasil"
+    },
+    "b-fason": {
+      "file": "b-fason.m4a",
+      "text": "fason"
+    },
+    "b-fatigan": {
+      "file": "b-fatigan.m4a",
+      "text": "fatigan"
+    },
+    "b-fatige": {
+      "file": "b-fatige.m4a",
+      "text": "fatige"
+    },
+    "b-feb": {
+      "file": "b-feb.m4a",
+      "text": "feb"
+    },
+    "b-felisite": {
+      "file": "b-felisite.m4a",
+      "text": "felisite"
+    },
+    "b-fer": {
+      "file": "b-fer.m4a",
+      "text": "fer"
+    },
+    "b-fer-atansion": {
+      "file": "b-fer-atansion.m4a",
+      "text": "fer atansion"
+    },
+    "b-fer-dodo": {
+      "file": "b-fer-dodo.m4a",
+      "text": "fer dodo"
+    },
+    "b-fer-enn-dite": {
+      "file": "b-fer-enn-dite.m4a",
+      "text": "fer enn dite"
+    },
+    "b-fer-enn-tour": {
+      "file": "b-fer-enn-tour.m4a",
+      "text": "fer enn tour"
+    },
+    "b-fer-kado": {
+      "file": "b-fer-kado.m4a",
+      "text": "fer kado"
+    },
+    "b-fer-komision": {
+      "file": "b-fer-komision.m4a",
+      "text": "fer komision"
+    },
+    "b-fer-konesans": {
+      "file": "b-fer-konesans.m4a",
+      "text": "fer konesans"
+    },
+    "b-fer-lapes": {
+      "file": "b-fer-lapes.m4a",
+      "text": "fer lapes"
+    },
+    "b-fer-lavesel": {
+      "file": "b-fer-lavesel.m4a",
+      "text": "fer lavesel"
+    },
+    "b-fer-mal": {
+      "file": "b-fer-mal.m4a",
+      "text": "fer mal"
+    },
+    "b-fer-manze": {
+      "file": "b-fer-manze.m4a",
+      "text": "fer manze"
+    },
+    "b-fer-menaz": {
+      "file": "b-fer-menaz.m4a",
+      "text": "fer menaz"
+    },
+    "b-fer-mwa-konfians": {
+      "file": "b-fer-mwa-konfians.m4a",
+      "text": "fer mwa konfians"
+    },
+    "b-fer-sport": {
+      "file": "b-fer-sport.m4a",
+      "text": "fer sport"
+    },
+    "b-fer-vit": {
+      "file": "b-fer-vit.m4a",
+      "text": "fer vit"
+    },
+    "b-ferm": {
+      "file": "b-ferm.m4a",
+      "text": "ferm"
+    },
+    "b-ferm-laport": {
+      "file": "b-ferm-laport.m4a",
+      "text": "ferm laport"
+    },
+    "b-fet": {
+      "file": "b-fet.m4a",
+      "text": "fet"
+    },
+    "b-fevriye": {
+      "file": "b-fevriye.m4a",
+      "text": "fevriye"
+    },
+    "b-fianse": {
+      "file": "b-fianse.m4a",
+      "text": "fianse"
+    },
+    "b-fidel": {
+      "file": "b-fidel.m4a",
+      "text": "fidel"
+    },
+    "b-fier": {
+      "file": "b-fier.m4a",
+      "text": "fier"
+    },
+    "b-figir": {
+      "file": "b-figir.m4a",
+      "text": "figir"
+    },
+    "b-film": {
+      "file": "b-film.m4a",
+      "text": "film"
+    },
+    "b-fin": {
+      "file": "b-fin.m4a",
+      "text": "fin"
+    },
+    "b-fin-semenn": {
+      "file": "b-fin-semenn.m4a",
+      "text": "fin semenn"
+    },
+    "b-fini": {
+      "file": "b-fini.m4a",
+      "text": "fini"
+    },
+    "b-finn": {
+      "file": "b-finn.m4a",
+      "text": "finn"
+    },
+    "b-fler": {
+      "file": "b-fler.m4a",
+      "text": "fler"
+    },
+    "b-fode": {
+      "file": "b-fode.m4a",
+      "text": "fode"
+    },
+    "b-fon": {
+      "file": "b-fon.m4a",
+      "text": "fon"
+    },
+    "b-for": {
+      "file": "b-for.m4a",
+      "text": "for"
+    },
+    "b-fos": {
+      "file": "b-fos.m4a",
+      "text": "fos"
+    },
+    "b-fot": {
+      "file": "b-fot.m4a",
+      "text": "fot"
+    },
+    "b-fotey": {
+      "file": "b-fotey.m4a",
+      "text": "fotey"
+    },
+    "b-foto": {
+      "file": "b-foto.m4a",
+      "text": "foto"
+    },
+    "b-fou": {
+      "file": "b-fou.m4a",
+      "text": "fou"
+    },
+    "b-fourmi": {
+      "file": "b-fourmi.m4a",
+      "text": "fourmi"
+    },
+    "b-fourno": {
+      "file": "b-fourno.m4a",
+      "text": "fourno"
+    },
+    "b-fourset": {
+      "file": "b-fourset.m4a",
+      "text": "fourset"
+    },
+    "b-fragil": {
+      "file": "b-fragil.m4a",
+      "text": "fragil"
+    },
+    "b-franse": {
+      "file": "b-franse.m4a",
+      "text": "franse"
+    },
+    "b-frape": {
+      "file": "b-frape.m4a",
+      "text": "frape"
+    },
+    "b-fre": {
+      "file": "b-fre.m4a",
+      "text": "fre"
+    },
+    "b-frer": {
+      "file": "b-frer.m4a",
+      "text": "frer"
+    },
+    "b-fri": {
+      "file": "b-fri.m4a",
+      "text": "fri"
+    },
+    "b-frizider": {
+      "file": "b-frizider.m4a",
+      "text": "frizider"
+    },
+    "b-fromaz": {
+      "file": "b-fromaz.m4a",
+      "text": "fromaz"
+    },
+    "b-fwa": {
+      "file": "b-fwa.m4a",
+      "text": "fwa"
+    },
+    "b-gagn": {
+      "file": "b-gagn.m4a",
+      "text": "gagn"
+    },
+    "b-gard": {
+      "file": "b-gard.m4a",
+      "text": "gard"
+    },
+    "b-garson": {
+      "file": "b-garson.m4a",
+      "text": "garson"
+    },
+    "b-gaspiye": {
+      "file": "b-gaspiye.m4a",
+      "text": "gaspiye"
+    },
+    "b-gate": {
+      "file": "b-gate.m4a",
+      "text": "gate"
+    },
+    "b-gato": {
+      "file": "b-gato.m4a",
+      "text": "gato"
+    },
+    "b-gato-piman": {
+      "file": "b-gato-piman.m4a",
+      "text": "gato piman"
+    },
+    "b-gayar": {
+      "file": "b-gayar.m4a",
+      "text": "gayar"
+    },
+    "b-get": {
+      "file": "b-get.m4a",
+      "text": "get"
+    },
+    "b-get-mwa": {
+      "file": "b-get-mwa.m4a",
+      "text": "get mwa"
+    },
+    "b-glas": {
+      "file": "b-glas.m4a",
+      "text": "glas"
+    },
+    "b-gou": {
+      "file": "b-gou.m4a",
+      "text": "gou"
+    },
+    "b-goute": {
+      "file": "b-goute.m4a",
+      "text": "goute"
+    },
+    "b-gouter": {
+      "file": "b-gouter.m4a",
+      "text": "gouter"
+    },
+    "b-gramatin": {
+      "file": "b-gramatin.m4a",
+      "text": "gramatin"
+    },
+    "b-gran": {
+      "file": "b-gran.m4a",
+      "text": "gran"
+    },
+    "b-gran-ser": {
+      "file": "b-gran-ser.m4a",
+      "text": "gran ser"
+    },
+    "b-grandi": {
+      "file": "b-grandi.m4a",
+      "text": "grandi"
+    },
+    "b-granmama": {
+      "file": "b-granmama.m4a",
+      "text": "granmama"
+    },
+    "b-granpapa": {
+      "file": "b-granpapa.m4a",
+      "text": "granpapa"
+    },
+    "b-gras": {
+      "file": "b-gras.m4a",
+      "text": "gras"
+    },
+    "b-gri": {
+      "file": "b-gri.m4a",
+      "text": "gri"
+    },
+    "b-gro": {
+      "file": "b-gro.m4a",
+      "text": "gro"
+    },
+    "b-imazine": {
+      "file": "b-imazine.m4a",
+      "text": "imazine"
+    },
+    "b-inkiet": {
+      "file": "b-inkiet.m4a",
+      "text": "inkiet"
+    },
+    "b-inportan": {
+      "file": "b-inportan.m4a",
+      "text": "inportan"
+    },
+    "b-interesan": {
+      "file": "b-interesan.m4a",
+      "text": "interesan"
+    },
+    "b-internet": {
+      "file": "b-internet.m4a",
+      "text": "internet"
+    },
+    "b-invite": {
+      "file": "b-invite.m4a",
+      "text": "invite"
+    },
+    "b-isi": {
+      "file": "b-isi.m4a",
+      "text": "isi"
+    },
+    "b-kabri": {
+      "file": "b-kabri.m4a",
+      "text": "kabri"
+    },
+    "b-kadna": {
+      "file": "b-kadna.m4a",
+      "text": "kadna"
+    },
+    "b-kado": {
+      "file": "b-kado.m4a",
+      "text": "kado"
+    },
+    "b-kafe": {
+      "file": "b-kafe.m4a",
+      "text": "kafe"
+    },
+    "b-kalite": {
+      "file": "b-kalite.m4a",
+      "text": "kalite"
+    },
+    "b-kalkile": {
+      "file": "b-kalkile.m4a",
+      "text": "kalkile"
+    },
+    "b-kalm": {
+      "file": "b-kalm.m4a",
+      "text": "kalm"
+    },
+    "b-kalme": {
+      "file": "b-kalme.m4a",
+      "text": "kalme"
+    },
+    "b-kamarad": {
+      "file": "b-kamarad.m4a",
+      "text": "kamarad"
+    },
+    "b-kamaron": {
+      "file": "b-kamaron.m4a",
+      "text": "kamaron"
+    },
+    "b-kan": {
+      "file": "b-kan.m4a",
+      "text": "kan"
+    },
+    "b-kan-to-pe-vini": {
+      "file": "b-kan-to-pe-vini.m4a",
+      "text": "kan to pe vini?"
+    },
+    "b-kanmem": {
+      "file": "b-kanmem.m4a",
+      "text": "kanmem"
+    },
+    "b-kapav": {
+      "file": "b-kapav.m4a",
+      "text": "kapav"
+    },
+    "b-kar": {
+      "file": "b-kar.m4a",
+      "text": "kar"
+    },
+    "b-karant": {
+      "file": "b-karant.m4a",
+      "text": "karant"
+    },
+    "b-kares": {
+      "file": "b-kares.m4a",
+      "text": "kares"
+    },
+    "b-kari": {
+      "file": "b-kari.m4a",
+      "text": "kari"
+    },
+    "b-karot": {
+      "file": "b-karot.m4a",
+      "text": "karot"
+    },
+    "b-kart": {
+      "file": "b-kart.m4a",
+      "text": "kart"
+    },
+    "b-kartie": {
+      "file": "b-kartie.m4a",
+      "text": "kartie"
+    },
+    "b-kas": {
+      "file": "b-kas.m4a",
+      "text": "kas"
+    },
+    "b-kaserol": {
+      "file": "b-kaserol.m4a",
+      "text": "kaserol"
+    },
+    "b-kasiet": {
+      "file": "b-kasiet.m4a",
+      "text": "kasiet"
+    },
+    "b-kat": {
+      "file": "b-kat.m4a",
+      "text": "kat"
+    },
+    "b-katorz": {
+      "file": "b-katorz.m4a",
+      "text": "katorz"
+    },
+    "b-katrevin": {
+      "file": "b-katrevin.m4a",
+      "text": "katrevin"
+    },
+    "b-katrevin-dis": {
+      "file": "b-katrevin-dis.m4a",
+      "text": "katrevin-dis"
+    },
+    "b-kaye": {
+      "file": "b-kaye.m4a",
+      "text": "kaye"
+    },
+    "b-kenz": {
+      "file": "b-kenz.m4a",
+      "text": "kenz"
+    },
+    "b-kestion": {
+      "file": "b-kestion.m4a",
+      "text": "kestion"
+    },
+    "b-ki": {
+      "file": "b-ki.m4a",
+      "text": "ki"
+    },
+    "b-ki-ena": {
+      "file": "b-ki-ena.m4a",
+      "text": "ki ena?"
+    },
+    "b-ki-fer": {
+      "file": "b-ki-fer.m4a",
+      "text": "ki fer"
+    },
+    "b-ki-kalite": {
+      "file": "b-ki-kalite.m4a",
+      "text": "ki kalite"
+    },
+    "b-ki-ler": {
+      "file": "b-ki-ler.m4a",
+      "text": "Ki ler?"
+    },
+    "b-ki-ler-li-ete": {
+      "file": "b-ki-ler-li-ete.m4a",
+      "text": "ki ler li ete?"
+    },
+    "b-ki-ler-to-pou-retourne": {
+      "file": "b-ki-ler-to-pou-retourne.m4a",
+      "text": "ki ler to pou retourne?"
+    },
+    "b-ki-manyer": {
+      "file": "b-ki-manyer.m4a",
+      "text": "Ki manyer?"
+    },
+    "b-ki-nou-pou-manze-aswar": {
+      "file": "b-ki-nou-pou-manze-aswar.m4a",
+      "text": "ki nou pou manze aswar?"
+    },
+    "b-ki-nouvel": {
+      "file": "b-ki-nouvel.m4a",
+      "text": "Ki nouvel?"
+    },
+    "b-ki-pase": {
+      "file": "b-ki-pase.m4a",
+      "text": "ki pase?"
+    },
+    "b-ki-problem": {
+      "file": "b-ki-problem.m4a",
+      "text": "ki problem?"
+    },
+    "b-ki-sa": {
+      "file": "b-ki-sa.m4a",
+      "text": "Ki sa?"
+    },
+    "b-ki-to-anvi-fer": {
+      "file": "b-ki-to-anvi-fer.m4a",
+      "text": "ki to anvi fer?"
+    },
+    "b-ki-to-anvi-manze": {
+      "file": "b-ki-to-anvi-manze.m4a",
+      "text": "ki to anvi manze?"
+    },
+    "b-ki-to-apel": {
+      "file": "b-ki-to-apel.m4a",
+      "text": "Ki to apel?"
+    },
+    "b-ki-to-finn-fer-zordi": {
+      "file": "b-ki-to-finn-fer-zordi.m4a",
+      "text": "ki to finn fer zordi?"
+    },
+    "b-ki-to-pe-dir": {
+      "file": "b-ki-to-pe-dir.m4a",
+      "text": "ki to pe dir?"
+    },
+    "b-ki-to-pe-fer": {
+      "file": "b-ki-to-pe-fer.m4a",
+      "text": "Ki to pe fer?"
+    },
+    "b-ki-to-pe-fer-aswar": {
+      "file": "b-ki-to-pe-fer-aswar.m4a",
+      "text": "ki to pe fer aswar?"
+    },
+    "b-ki-to-pe-get": {
+      "file": "b-ki-to-pe-get.m4a",
+      "text": "ki to pe get?"
+    },
+    "b-ki-zafer": {
+      "file": "b-ki-zafer.m4a",
+      "text": "ki zafer"
+    },
+    "b-kifer": {
+      "file": "b-kifer.m4a",
+      "text": "kifer"
+    },
+    "b-kifer-pa": {
+      "file": "b-kifer-pa.m4a",
+      "text": "kifer pa?"
+    },
+    "b-kiken": {
+      "file": "b-kiken.m4a",
+      "text": "kiken"
+    },
+    "b-kilo": {
+      "file": "b-kilo.m4a",
+      "text": "kilo"
+    },
+    "b-kisannla": {
+      "file": "b-kisannla.m4a",
+      "text": "kisannla"
+    },
+    "b-kit": {
+      "file": "b-kit.m4a",
+      "text": "kit"
+    },
+    "b-kitsoz": {
+      "file": "b-kitsoz.m4a",
+      "text": "kitsoz"
+    },
+    "b-klou": {
+      "file": "b-klou.m4a",
+      "text": "klou"
+    },
+    "b-kok": {
+      "file": "b-kok.m4a",
+      "text": "kok"
+    },
+    "b-koko": {
+      "file": "b-koko.m4a",
+      "text": "koko"
+    },
+    "b-kokom": {
+      "file": "b-kokom.m4a",
+      "text": "kokom"
+    },
+    "b-kolez": {
+      "file": "b-kolez.m4a",
+      "text": "kolez"
+    },
+    "b-komie": {
+      "file": "b-komie.m4a",
+      "text": "komie"
+    },
+    "b-komie-sa": {
+      "file": "b-komie-sa.m4a",
+      "text": "Komie sa?"
+    },
+    "b-kone": {
+      "file": "b-kone.m4a",
+      "text": "kone"
+    },
+    "b-konesans": {
+      "file": "b-konesans.m4a",
+      "text": "konesans"
+    },
+    "b-konfese": {
+      "file": "b-konfese.m4a",
+      "text": "konfese"
+    },
+    "b-konfian": {
+      "file": "b-konfian.m4a",
+      "text": "konfian"
+    },
+    "b-konfians": {
+      "file": "b-konfians.m4a",
+      "text": "konfians"
+    },
+    "b-konn": {
+      "file": "b-konn.m4a",
+      "text": "konn"
+    },
+    "b-konpliman": {
+      "file": "b-konpliman.m4a",
+      "text": "konpliman"
+    },
+    "b-konpran": {
+      "file": "b-konpran.m4a",
+      "text": "konpran"
+    },
+    "b-konsey": {
+      "file": "b-konsey.m4a",
+      "text": "konsey"
+    },
+    "b-konstrir": {
+      "file": "b-konstrir.m4a",
+      "text": "konstrir"
+    },
+    "b-kont": {
+      "file": "b-kont.m4a",
+      "text": "kont"
+    },
+    "b-kontakte": {
+      "file": "b-kontakte.m4a",
+      "text": "kontakte"
+    },
+    "b-kontan": {
+      "file": "b-kontan.m4a",
+      "text": "kontan"
+    },
+    "b-kontante": {
+      "file": "b-kontante.m4a",
+      "text": "kontante"
+    },
+    "b-konte": {
+      "file": "b-konte.m4a",
+      "text": "konte"
+    },
+    "b-kontinie": {
+      "file": "b-kontinie.m4a",
+      "text": "kontinie"
+    },
+    "b-kontrarie": {
+      "file": "b-kontrarie.m4a",
+      "text": "kontrarie"
+    },
+    "b-kontrol": {
+      "file": "b-kontrol.m4a",
+      "text": "kontrol"
+    },
+    "b-konvink": {
+      "file": "b-konvink.m4a",
+      "text": "konvink"
+    },
+    "b-konze": {
+      "file": "b-konze.m4a",
+      "text": "konze"
+    },
+    "b-kopin": {
+      "file": "b-kopin.m4a",
+      "text": "kopin"
+    },
+    "b-korek": {
+      "file": "b-korek.m4a",
+      "text": "Korek"
+    },
+    "b-koson": {
+      "file": "b-koson.m4a",
+      "text": "koson"
+    },
+    "b-kot": {
+      "file": "b-kot.m4a",
+      "text": "kot"
+    },
+    "b-kot-lakle": {
+      "file": "b-kot-lakle.m4a",
+      "text": "kot lakle?"
+    },
+    "b-kot-mo-kamarad": {
+      "file": "b-kot-mo-kamarad.m4a",
+      "text": "kot mo kamarad"
+    },
+    "b-kot-to-ete": {
+      "file": "b-kot-to-ete.m4a",
+      "text": "kot to ete?"
+    },
+    "b-kot-to-res": {
+      "file": "b-kot-to-res.m4a",
+      "text": "Kot to res?"
+    },
+    "b-kote": {
+      "file": "b-kote.m4a",
+      "text": "kote"
+    },
+    "b-kotomili": {
+      "file": "b-kotomili.m4a",
+      "text": "kotomili"
+    },
+    "b-kouler": {
+      "file": "b-kouler.m4a",
+      "text": "kouler"
+    },
+    "b-kouma": {
+      "file": "b-kouma.m4a",
+      "text": "kouma"
+    },
+    "b-kouma-dir": {
+      "file": "b-kouma-dir.m4a",
+      "text": "kouma dir"
+    },
+    "b-koumans": {
+      "file": "b-koumans.m4a",
+      "text": "koumans"
+    },
+    "b-koumansman": {
+      "file": "b-koumansman.m4a",
+      "text": "koumansman"
+    },
+    "b-koumsa": {
+      "file": "b-koumsa.m4a",
+      "text": "koumsa"
+    },
+    "b-koupe": {
+      "file": "b-koupe.m4a",
+      "text": "koupe"
+    },
+    "b-kouran": {
+      "file": "b-kouran.m4a",
+      "text": "kouran"
+    },
+    "b-kouraz": {
+      "file": "b-kouraz.m4a",
+      "text": "kouraz"
+    },
+    "b-kouri": {
+      "file": "b-kouri.m4a",
+      "text": "kouri"
+    },
+    "b-kourt": {
+      "file": "b-kourt.m4a",
+      "text": "kourt"
+    },
+    "b-kouse": {
+      "file": "b-kouse.m4a",
+      "text": "kouse"
+    },
+    "b-kousin": {
+      "file": "b-kousin.m4a",
+      "text": "kousin"
+    },
+    "b-kout": {
+      "file": "b-kout.m4a",
+      "text": "kout"
+    },
+    "b-kouto": {
+      "file": "b-kouto.m4a",
+      "text": "kouto"
+    },
+    "b-kouver": {
+      "file": "b-kouver.m4a",
+      "text": "kouver"
+    },
+    "b-kouvertir": {
+      "file": "b-kouvertir.m4a",
+      "text": "kouvertir"
+    },
+    "b-kouyon": {
+      "file": "b-kouyon.m4a",
+      "text": "kouyon"
+    },
+    "b-kouzin": {
+      "file": "b-kouzin.m4a",
+      "text": "kouzin"
+    },
+    "b-koz": {
+      "file": "b-koz.m4a",
+      "text": "koz"
+    },
+    "b-koz-plis-dousman": {
+      "file": "b-koz-plis-dousman.m4a",
+      "text": "Koz plis dousman"
+    },
+    "b-koze": {
+      "file": "b-koze.m4a",
+      "text": "koze"
+    },
+    "b-krab": {
+      "file": "b-krab.m4a",
+      "text": "krab"
+    },
+    "b-kreol": {
+      "file": "b-kreol.m4a",
+      "text": "kreol"
+    },
+    "b-kreve": {
+      "file": "b-kreve.m4a",
+      "text": "kreve"
+    },
+    "b-kri": {
+      "file": "b-kri.m4a",
+      "text": "kri"
+    },
+    "b-kriye": {
+      "file": "b-kriye.m4a",
+      "text": "kriye"
+    },
+    "b-krwar": {
+      "file": "b-krwar.m4a",
+      "text": "krwar"
+    },
+    "b-kwafe": {
+      "file": "b-kwafe.m4a",
+      "text": "kwafe"
+    },
+    "b-kwi": {
+      "file": "b-kwi.m4a",
+      "text": "kwi"
+    },
+    "b-kwiyer": {
+      "file": "b-kwiyer.m4a",
+      "text": "kwiyer"
+    },
+    "b-la": {
+      "file": "b-la.m4a",
+      "text": "la"
+    },
+    "b-la-825": {
+      "file": "b-la-825.m4a",
+      "text": "-la"
+    },
+    "b-laba": {
+      "file": "b-laba.m4a",
+      "text": "laba"
+    },
+    "b-labank": {
+      "file": "b-labank.m4a",
+      "text": "labank"
+    },
+    "b-labarb": {
+      "file": "b-labarb.m4a",
+      "text": "labarb"
+    },
+    "b-labier": {
+      "file": "b-labier.m4a",
+      "text": "labier"
+    },
+    "b-labitid": {
+      "file": "b-labitid.m4a",
+      "text": "labitid"
+    },
+    "b-labous": {
+      "file": "b-labous.m4a",
+      "text": "labous"
+    },
+    "b-laboutik": {
+      "file": "b-laboutik.m4a",
+      "text": "laboutik"
+    },
+    "b-labwason": {
+      "file": "b-labwason.m4a",
+      "text": "labwason"
+    },
+    "b-ladres": {
+      "file": "b-ladres.m4a",
+      "text": "ladres"
+    },
+    "b-lafarinn": {
+      "file": "b-lafarinn.m4a",
+      "text": "lafarinn"
+    },
+    "b-lafet": {
+      "file": "b-lafet.m4a",
+      "text": "lafet"
+    },
+    "b-lafiev": {
+      "file": "b-lafiev.m4a",
+      "text": "lafiev"
+    },
+    "b-lafimen": {
+      "file": "b-lafimen.m4a",
+      "text": "lafimen"
+    },
+    "b-lafin": {
+      "file": "b-lafin.m4a",
+      "text": "lafin"
+    },
+    "b-lafnet": {
+      "file": "b-lafnet.m4a",
+      "text": "lafnet"
+    },
+    "b-lafors": {
+      "file": "b-lafors.m4a",
+      "text": "lafors"
+    },
+    "b-lafreyer": {
+      "file": "b-lafreyer.m4a",
+      "text": "lafreyer"
+    },
+    "b-lafwa": {
+      "file": "b-lafwa.m4a",
+      "text": "lafwa"
+    },
+    "b-lagar": {
+      "file": "b-lagar.m4a",
+      "text": "lagar"
+    },
+    "b-lagaraz": {
+      "file": "b-lagaraz.m4a",
+      "text": "lagaraz"
+    },
+    "b-lager": {
+      "file": "b-lager.m4a",
+      "text": "lager"
+    },
+    "b-lagorz": {
+      "file": "b-lagorz.m4a",
+      "text": "lagorz"
+    },
+    "b-lagrip": {
+      "file": "b-lagrip.m4a",
+      "text": "lagrip"
+    },
+    "b-lakann": {
+      "file": "b-lakann.m4a",
+      "text": "lakann"
+    },
+    "b-lakanpagn": {
+      "file": "b-lakanpagn.m4a",
+      "text": "lakanpagn"
+    },
+    "b-lakaz": {
+      "file": "b-lakaz.m4a",
+      "text": "lakaz"
+    },
+    "b-lakaz-mama": {
+      "file": "b-lakaz-mama.m4a",
+      "text": "lakaz mama"
+    },
+    "b-lakle": {
+      "file": "b-lakle.m4a",
+      "text": "lakle"
+    },
+    "b-lakol": {
+      "file": "b-lakol.m4a",
+      "text": "lakol"
+    },
+    "b-lakoler": {
+      "file": "b-lakoler.m4a",
+      "text": "lakoler"
+    },
+    "b-lakord": {
+      "file": "b-lakord.m4a",
+      "text": "lakord"
+    },
+    "b-lakour": {
+      "file": "b-lakour.m4a",
+      "text": "lakour"
+    },
+    "b-lakoz": {
+      "file": "b-lakoz.m4a",
+      "text": "lakoz"
+    },
+    "b-lakwizinn": {
+      "file": "b-lakwizinn.m4a",
+      "text": "lakwizinn"
+    },
+    "b-lalang": {
+      "file": "b-lalang.m4a",
+      "text": "lalang"
+    },
+    "b-lalanp": {
+      "file": "b-lalanp.m4a",
+      "text": "lalanp"
+    },
+    "b-lalimier": {
+      "file": "b-lalimier.m4a",
+      "text": "lalimier"
+    },
+    "b-lalinn": {
+      "file": "b-lalinn.m4a",
+      "text": "lalinn"
+    },
+    "b-lalo": {
+      "file": "b-lalo.m4a",
+      "text": "lalo"
+    },
+    "b-lamenaz": {
+      "file": "b-lamenaz.m4a",
+      "text": "lamenaz"
+    },
+    "b-lamer": {
+      "file": "b-lamer.m4a",
+      "text": "lamer"
+    },
+    "b-lamer-kalm": {
+      "file": "b-lamer-kalm.m4a",
+      "text": "lamer kalm"
+    },
+    "b-lami": {
+      "file": "b-lami.m4a",
+      "text": "lami"
+    },
+    "b-lamin": {
+      "file": "b-lamin.m4a",
+      "text": "lamin"
+    },
+    "b-lamizik": {
+      "file": "b-lamizik.m4a",
+      "text": "lamizik"
+    },
+    "b-lamontagn": {
+      "file": "b-lamontagn.m4a",
+      "text": "lamontagn"
+    },
+    "b-lamour": {
+      "file": "b-lamour.m4a",
+      "text": "lamour"
+    },
+    "b-lamwatie": {
+      "file": "b-lamwatie.m4a",
+      "text": "lamwatie"
+    },
+    "b-landrwa": {
+      "file": "b-landrwa.m4a",
+      "text": "landrwa"
+    },
+    "b-lane": {
+      "file": "b-lane.m4a",
+      "text": "lane"
+    },
+    "b-lans": {
+      "file": "b-lans.m4a",
+      "text": "lans"
+    },
+    "b-lanvi": {
+      "file": "b-lanvi.m4a",
+      "text": "lanvi"
+    },
+    "b-lanwit": {
+      "file": "b-lanwit.m4a",
+      "text": "lanwit"
+    },
+    "b-lao": {
+      "file": "b-lao.m4a",
+      "text": "lao"
+    },
+    "b-lapat": {
+      "file": "b-lapat.m4a",
+      "text": "lapat"
+    },
+    "b-lapel": {
+      "file": "b-lapel.m4a",
+      "text": "lapel"
+    },
+    "b-lapenn": {
+      "file": "b-lapenn.m4a",
+      "text": "lapenn"
+    },
+    "b-lapey": {
+      "file": "b-lapey.m4a",
+      "text": "lapey"
+    },
+    "b-lapin": {
+      "file": "b-lapin.m4a",
+      "text": "lapin"
+    },
+    "b-laplas": {
+      "file": "b-laplas.m4a",
+      "text": "laplas"
+    },
+    "b-laplaz": {
+      "file": "b-laplaz.m4a",
+      "text": "laplaz"
+    },
+    "b-lapli": {
+      "file": "b-lapli.m4a",
+      "text": "lapli"
+    },
+    "b-lapo": {
+      "file": "b-lapo.m4a",
+      "text": "lapo"
+    },
+    "b-lapolis": {
+      "file": "b-lapolis.m4a",
+      "text": "lapolis"
+    },
+    "b-lapolitik": {
+      "file": "b-lapolitik.m4a",
+      "text": "lapolitik"
+    },
+    "b-laport": {
+      "file": "b-laport.m4a",
+      "text": "laport"
+    },
+    "b-lapos": {
+      "file": "b-lapos.m4a",
+      "text": "lapos"
+    },
+    "b-lapousier": {
+      "file": "b-lapousier.m4a",
+      "text": "lapousier"
+    },
+    "b-lapriyer": {
+      "file": "b-lapriyer.m4a",
+      "text": "lapriyer"
+    },
+    "b-lari": {
+      "file": "b-lari.m4a",
+      "text": "lari"
+    },
+    "b-larivier": {
+      "file": "b-larivier.m4a",
+      "text": "larivier"
+    },
+    "b-larmwar": {
+      "file": "b-larmwar.m4a",
+      "text": "larmwar"
+    },
+    "b-larout": {
+      "file": "b-larout.m4a",
+      "text": "larout"
+    },
+    "b-larz": {
+      "file": "b-larz.m4a",
+      "text": "larz"
+    },
+    "b-larzan": {
+      "file": "b-larzan.m4a",
+      "text": "larzan"
+    },
+    "b-lasaler": {
+      "file": "b-lasaler.m4a",
+      "text": "lasaler"
+    },
+    "b-lasam": {
+      "file": "b-lasam.m4a",
+      "text": "lasam"
+    },
+    "b-lasandel": {
+      "file": "b-lasandel.m4a",
+      "text": "lasandel"
+    },
+    "b-lasante": {
+      "file": "b-lasante.m4a",
+      "text": "lasante"
+    },
+    "b-lasiet": {
+      "file": "b-lasiet.m4a",
+      "text": "lasiet"
+    },
+    "b-lasirans": {
+      "file": "b-lasirans.m4a",
+      "text": "lasirans"
+    },
+    "b-lasos": {
+      "file": "b-lasos.m4a",
+      "text": "lasos"
+    },
+    "b-lasoup": {
+      "file": "b-lasoup.m4a",
+      "text": "lasoup"
+    },
+    "b-latab": {
+      "file": "b-latab.m4a",
+      "text": "latab"
+    },
+    "b-later": {
+      "file": "b-later.m4a",
+      "text": "later"
+    },
+    "b-latet": {
+      "file": "b-latet.m4a",
+      "text": "latet"
+    },
+    "b-lav": {
+      "file": "b-lav.m4a",
+      "text": "lav"
+    },
+    "b-lav-to-lamin": {
+      "file": "b-lav-to-lamin.m4a",
+      "text": "lav to lamin"
+    },
+    "b-lavabo": {
+      "file": "b-lavabo.m4a",
+      "text": "lavabo"
+    },
+    "b-laverite": {
+      "file": "b-laverite.m4a",
+      "text": "laverite"
+    },
+    "b-lavesel": {
+      "file": "b-lavesel.m4a",
+      "text": "lavesel"
+    },
+    "b-lavi": {
+      "file": "b-lavi.m4a",
+      "text": "lavi"
+    },
+    "b-lavian": {
+      "file": "b-lavian.m4a",
+      "text": "lavian"
+    },
+    "b-lavil": {
+      "file": "b-lavil.m4a",
+      "text": "lavil"
+    },
+    "b-lavites": {
+      "file": "b-lavites.m4a",
+      "text": "lavites"
+    },
+    "b-lavwa": {
+      "file": "b-lavwa.m4a",
+      "text": "lavwa"
+    },
+    "b-lay": {
+      "file": "b-lay.m4a",
+      "text": "lay"
+    },
+    "b-laz": {
+      "file": "b-laz.m4a",
+      "text": "laz"
+    },
+    "b-lazourne": {
+      "file": "b-lazourne.m4a",
+      "text": "lazourne"
+    },
+    "b-lazwa": {
+      "file": "b-lazwa.m4a",
+      "text": "lazwa"
+    },
+    "b-le": {
+      "file": "b-le.m4a",
+      "text": "le"
+    },
+    "b-lebra": {
+      "file": "b-lebra.m4a",
+      "text": "lebra"
+    },
+    "b-ledan": {
+      "file": "b-ledan.m4a",
+      "text": "ledan"
+    },
+    "b-lede": {
+      "file": "b-lede.m4a",
+      "text": "lede"
+    },
+    "b-ledo": {
+      "file": "b-ledo.m4a",
+      "text": "ledo"
+    },
+    "b-ledwa": {
+      "file": "b-ledwa.m4a",
+      "text": "ledwa"
+    },
+    "b-legim": {
+      "file": "b-legim.m4a",
+      "text": "legim"
+    },
+    "b-legliz": {
+      "file": "b-legliz.m4a",
+      "text": "legliz"
+    },
+    "b-leker": {
+      "file": "b-leker.m4a",
+      "text": "leker"
+    },
+    "b-lekler": {
+      "file": "b-lekler.m4a",
+      "text": "lekler"
+    },
+    "b-lekol": {
+      "file": "b-lekol.m4a",
+      "text": "lekol"
+    },
+    "b-lekol-primer": {
+      "file": "b-lekol-primer.m4a",
+      "text": "lekol primer"
+    },
+    "b-lekor": {
+      "file": "b-lekor.m4a",
+      "text": "lekor"
+    },
+    "b-lemond": {
+      "file": "b-lemond.m4a",
+      "text": "lemond"
+    },
+    "b-ler": {
+      "file": "b-ler.m4a",
+      "text": "ler"
+    },
+    "b-lerb": {
+      "file": "b-lerb.m4a",
+      "text": "lerb"
+    },
+    "b-lerer": {
+      "file": "b-lerer.m4a",
+      "text": "lerer"
+    },
+    "b-lerla": {
+      "file": "b-lerla.m4a",
+      "text": "lerla"
+    },
+    "b-lerla-mem": {
+      "file": "b-lerla-mem.m4a",
+      "text": "lerla mem"
+    },
+    "b-lesans": {
+      "file": "b-lesans.m4a",
+      "text": "lesans"
+    },
+    "b-lese": {
+      "file": "b-lese.m4a",
+      "text": "lese"
+    },
+    "b-lese-mwa": {
+      "file": "b-lese-mwa.m4a",
+      "text": "lese mwa"
+    },
+    "b-lesel": {
+      "file": "b-lesel.m4a",
+      "text": "lesel"
+    },
+    "b-leskalie": {
+      "file": "b-leskalie.m4a",
+      "text": "leskalie"
+    },
+    "b-leson": {
+      "file": "b-leson.m4a",
+      "text": "leson"
+    },
+    "b-lespwar": {
+      "file": "b-lespwar.m4a",
+      "text": "lespwar"
+    },
+    "b-lestasion": {
+      "file": "b-lestasion.m4a",
+      "text": "lestasion"
+    },
+    "b-lestoma": {
+      "file": "b-lestoma.m4a",
+      "text": "lestoma"
+    },
+    "b-let": {
+      "file": "b-let.m4a",
+      "text": "let"
+    },
+    "b-letan": {
+      "file": "b-letan.m4a",
+      "text": "letan"
+    },
+    "b-letchi": {
+      "file": "b-letchi.m4a",
+      "text": "letchi"
+    },
+    "b-lete": {
+      "file": "b-lete.m4a",
+      "text": "lete"
+    },
+    "b-leve": {
+      "file": "b-leve.m4a",
+      "text": "leve"
+    },
+    "b-lezame": {
+      "file": "b-lezame.m4a",
+      "text": "lezame"
+    },
+    "b-lezar": {
+      "file": "b-lezar.m4a",
+      "text": "lezar"
+    },
+    "b-leze": {
+      "file": "b-leze.m4a",
+      "text": "leze"
+    },
+    "b-lezot": {
+      "file": "b-lezot.m4a",
+      "text": "lezot"
+    },
+    "b-li": {
+      "file": "b-li.m4a",
+      "text": "li"
+    },
+    "b-li-boner": {
+      "file": "b-li-boner.m4a",
+      "text": "li boner"
+    },
+    "b-li-tar": {
+      "file": "b-li-tar.m4a",
+      "text": "li tar"
+    },
+    "b-lib": {
+      "file": "b-lib.m4a",
+      "text": "lib"
+    },
+    "b-lide": {
+      "file": "b-lide.m4a",
+      "text": "lide"
+    },
+    "b-likou": {
+      "file": "b-likou.m4a",
+      "text": "likou"
+    },
+    "b-lili": {
+      "file": "b-lili.m4a",
+      "text": "lili"
+    },
+    "b-lindi": {
+      "file": "b-lindi.m4a",
+      "text": "lindi"
+    },
+    "b-linet": {
+      "file": "b-linet.m4a",
+      "text": "linet"
+    },
+    "b-liniversite": {
+      "file": "b-liniversite.m4a",
+      "text": "liniversite"
+    },
+    "b-linz": {
+      "file": "b-linz.m4a",
+      "text": "linz"
+    },
+    "b-lipie": {
+      "file": "b-lipie.m4a",
+      "text": "lipie"
+    },
+    "b-lir": {
+      "file": "b-lir.m4a",
+      "text": "lir"
+    },
+    "b-lisien": {
+      "file": "b-lisien.m4a",
+      "text": "lisien"
+    },
+    "b-listwar": {
+      "file": "b-listwar.m4a",
+      "text": "listwar"
+    },
+    "b-lit": {
+      "file": "b-lit.m4a",
+      "text": "lit"
+    },
+    "b-liv": {
+      "file": "b-liv.m4a",
+      "text": "liv"
+    },
+    "b-liver": {
+      "file": "b-liver.m4a",
+      "text": "liver"
+    },
+    "b-lizinn": {
+      "file": "b-lizinn.m4a",
+      "text": "lizinn"
+    },
+    "b-lizye": {
+      "file": "b-lizye.m4a",
+      "text": "lizye"
+    },
+    "b-lodor": {
+      "file": "b-lodor.m4a",
+      "text": "lodor"
+    },
+    "b-long": {
+      "file": "b-long.m4a",
+      "text": "long"
+    },
+    "b-lontan": {
+      "file": "b-lontan.m4a",
+      "text": "lontan"
+    },
+    "b-lopital": {
+      "file": "b-lopital.m4a",
+      "text": "lopital"
+    },
+    "b-lor": {
+      "file": "b-lor.m4a",
+      "text": "lor"
+    },
+    "b-lorz": {
+      "file": "b-lorz.m4a",
+      "text": "lorz"
+    },
+    "b-lot": {
+      "file": "b-lot.m4a",
+      "text": "lot"
+    },
+    "b-loto": {
+      "file": "b-loto.m4a",
+      "text": "loto"
+    },
+    "b-lour": {
+      "file": "b-lour.m4a",
+      "text": "lour"
+    },
+    "b-loyer": {
+      "file": "b-loyer.m4a",
+      "text": "loyer"
+    },
+    "b-lwil": {
+      "file": "b-lwil.m4a",
+      "text": "lwil"
+    },
+    "b-lwin": {
+      "file": "b-lwin.m4a",
+      "text": "lwin"
+    },
+    "b-madam": {
+      "file": "b-madam.m4a",
+      "text": "madam"
+    },
+    "b-mal": {
+      "file": "b-mal.m4a",
+      "text": "mal"
+    },
+    "b-malad": {
+      "file": "b-malad.m4a",
+      "text": "malad"
+    },
+    "b-malgre": {
+      "file": "b-malgre.m4a",
+      "text": "malgre"
+    },
+    "b-mama": {
+      "file": "b-mama.m4a",
+      "text": "mama"
+    },
+    "b-mang": {
+      "file": "b-mang.m4a",
+      "text": "mang"
+    },
+    "b-mank": {
+      "file": "b-mank.m4a",
+      "text": "mank"
+    },
+    "b-manke": {
+      "file": "b-manke.m4a",
+      "text": "manke"
+    },
+    "b-manti": {
+      "file": "b-manti.m4a",
+      "text": "manti"
+    },
+    "b-manyer": {
+      "file": "b-manyer.m4a",
+      "text": "manyer"
+    },
+    "b-manyok": {
+      "file": "b-manyok.m4a",
+      "text": "manyok"
+    },
+    "b-manz": {
+      "file": "b-manz.m4a",
+      "text": "manz"
+    },
+    "b-manze": {
+      "file": "b-manze.m4a",
+      "text": "manze"
+    },
+    "b-manze-lakaz": {
+      "file": "b-manze-lakaz.m4a",
+      "text": "manze lakaz"
+    },
+    "b-manze-pare": {
+      "file": "b-manze-pare.m4a",
+      "text": "manze pare"
+    },
+    "b-mardi": {
+      "file": "b-mardi.m4a",
+      "text": "mardi"
+    },
+    "b-mari": {
+      "file": "b-mari.m4a",
+      "text": "mari"
+    },
+    "b-mari-bon": {
+      "file": "b-mari-bon.m4a",
+      "text": "mari bon"
+    },
+    "b-marmay": {
+      "file": "b-marmay.m4a",
+      "text": "marmay"
+    },
+    "b-marron": {
+      "file": "b-marron.m4a",
+      "text": "marron"
+    },
+    "b-mars": {
+      "file": "b-mars.m4a",
+      "text": "mars"
+    },
+    "b-marto": {
+      "file": "b-marto.m4a",
+      "text": "marto"
+    },
+    "b-maryaz": {
+      "file": "b-maryaz.m4a",
+      "text": "maryaz"
+    },
+    "b-marye": {
+      "file": "b-marye.m4a",
+      "text": "marye"
+    },
+    "b-masala": {
+      "file": "b-masala.m4a",
+      "text": "masala"
+    },
+    "b-matla": {
+      "file": "b-matla.m4a",
+      "text": "matla"
+    },
+    "b-mayi": {
+      "file": "b-mayi.m4a",
+      "text": "mayi"
+    },
+    "b-me": {
+      "file": "b-me.m4a",
+      "text": "me"
+    },
+    "b-melanz": {
+      "file": "b-melanz.m4a",
+      "text": "melanz"
+    },
+    "b-mem": {
+      "file": "b-mem.m4a",
+      "text": "mem"
+    },
+    "b-mens": {
+      "file": "b-mens.m4a",
+      "text": "mens"
+    },
+    "b-merkredi": {
+      "file": "b-merkredi.m4a",
+      "text": "merkredi"
+    },
+    "b-mersi": {
+      "file": "b-mersi.m4a",
+      "text": "Mersi"
+    },
+    "b-mersi-boukou": {
+      "file": "b-mersi-boukou.m4a",
+      "text": "Mersi boukou"
+    },
+    "b-mersi-pou-tou": {
+      "file": "b-mersi-pou-tou.m4a",
+      "text": "mersi pou tou"
+    },
+    "b-mesan": {
+      "file": "b-mesan.m4a",
+      "text": "mesan"
+    },
+    "b-mesaz": {
+      "file": "b-mesaz.m4a",
+      "text": "mesaz"
+    },
+    "b-met": {
+      "file": "b-met.m4a",
+      "text": "met"
+    },
+    "b-met-televizion": {
+      "file": "b-met-televizion.m4a",
+      "text": "met televizion"
+    },
+    "b-meyer": {
+      "file": "b-meyer.m4a",
+      "text": "meyer"
+    },
+    "b-midi": {
+      "file": "b-midi.m4a",
+      "text": "midi"
+    },
+    "b-mil": {
+      "file": "b-mil.m4a",
+      "text": "mil"
+    },
+    "b-milyon": {
+      "file": "b-milyon.m4a",
+      "text": "milyon"
+    },
+    "b-mine": {
+      "file": "b-mine.m4a",
+      "text": "mine"
+    },
+    "b-mine-bouyi": {
+      "file": "b-mine-bouyi.m4a",
+      "text": "mine bouyi"
+    },
+    "b-minit": {
+      "file": "b-minit.m4a",
+      "text": "minit"
+    },
+    "b-minwi": {
+      "file": "b-minwi.m4a",
+      "text": "minwi"
+    },
+    "b-miray": {
+      "file": "b-miray.m4a",
+      "text": "miray"
+    },
+    "b-misie": {
+      "file": "b-misie.m4a",
+      "text": "misie"
+    },
+    "b-mo": {
+      "file": "b-mo.m4a",
+      "text": "mo"
+    },
+    "b-mo-apel": {
+      "file": "b-mo-apel.m4a",
+      "text": "Mo apel…"
+    },
+    "b-mo-bien": {
+      "file": "b-mo-bien.m4a",
+      "text": "Mo bien"
+    },
+    "b-mo-bien-kontan": {
+      "file": "b-mo-bien-kontan.m4a",
+      "text": "mo bien kontan"
+    },
+    "b-mo-bizin-twa": {
+      "file": "b-mo-bizin-twa.m4a",
+      "text": "mo bizin twa"
+    },
+    "b-mo-dakor": {
+      "file": "b-mo-dakor.m4a",
+      "text": "mo dakor"
+    },
+    "b-mo-dan-lakaz": {
+      "file": "b-mo-dan-lakaz.m4a",
+      "text": "mo dan lakaz"
+    },
+    "b-mo-fatige": {
+      "file": "b-mo-fatige.m4a",
+      "text": "mo fatige"
+    },
+    "b-mo-fier-ar-twa": {
+      "file": "b-mo-fier-ar-twa.m4a",
+      "text": "mo fier ar twa"
+    },
+    "b-mo-finn-arive": {
+      "file": "b-mo-finn-arive.m4a",
+      "text": "mo finn arive"
+    },
+    "b-mo-finn-fini": {
+      "file": "b-mo-finn-fini.m4a",
+      "text": "Mo finn fini"
+    },
+    "b-mo-finn-reve-twa": {
+      "file": "b-mo-finn-reve-twa.m4a",
+      "text": "mo finn reve twa"
+    },
+    "b-mo-gagn-fin": {
+      "file": "b-mo-gagn-fin.m4a",
+      "text": "mo gagn fin"
+    },
+    "b-mo-kone": {
+      "file": "b-mo-kone.m4a",
+      "text": "mo kone"
+    },
+    "b-mo-kontan-kan-to-riye": {
+      "file": "b-mo-kontan-kan-to-riye.m4a",
+      "text": "mo kontan kan to riye"
+    },
+    "b-mo-kontan-sa": {
+      "file": "b-mo-kontan-sa.m4a",
+      "text": "mo kontan sa"
+    },
+    "b-mo-kontan-to-kari": {
+      "file": "b-mo-kontan-to-kari.m4a",
+      "text": "mo kontan to kari"
+    },
+    "b-mo-kontan-to-sourir": {
+      "file": "b-mo-kontan-to-sourir.m4a",
+      "text": "mo kontan to sourir"
+    },
+    "b-mo-kontan-twa": {
+      "file": "b-mo-kontan-twa.m4a",
+      "text": "Mo kontan twa"
+    },
+    "b-mo-kontan-twa-boukou": {
+      "file": "b-mo-kontan-twa-boukou.m4a",
+      "text": "mo kontan twa boukou"
+    },
+    "b-mo-krwar-wi": {
+      "file": "b-mo-krwar-wi.m4a",
+      "text": "mo krwar wi"
+    },
+    "b-mo-la": {
+      "file": "b-mo-la.m4a",
+      "text": "mo la"
+    },
+    "b-mo-lamour": {
+      "file": "b-mo-lamour.m4a",
+      "text": "mo lamour"
+    },
+    "b-mo-lavi": {
+      "file": "b-mo-lavi.m4a",
+      "text": "mo lavi"
+    },
+    "b-mo-leker": {
+      "file": "b-mo-leker.m4a",
+      "text": "mo leker"
+    },
+    "b-mo-lor-semin": {
+      "file": "b-mo-lor-semin.m4a",
+      "text": "mo lor semin"
+    },
+    "b-mo-pa-kone": {
+      "file": "b-mo-pa-kone.m4a",
+      "text": "mo pa kone"
+    },
+    "b-mo-pa-konpran": {
+      "file": "b-mo-pa-konpran.m4a",
+      "text": "Mo pa konpran"
+    },
+    "b-mo-pa-kontan-sa": {
+      "file": "b-mo-pa-kontan-sa.m4a",
+      "text": "mo pa kontan sa"
+    },
+    "b-mo-pa-korek": {
+      "file": "b-mo-pa-korek.m4a",
+      "text": "mo pa korek"
+    },
+    "b-mo-pa-krwar": {
+      "file": "b-mo-pa-krwar.m4a",
+      "text": "mo pa krwar"
+    },
+    "b-mo-pa-pou-kit-twa": {
+      "file": "b-mo-pa-pou-kit-twa.m4a",
+      "text": "mo pa pou kit twa"
+    },
+    "b-mo-pa-pou-tar": {
+      "file": "b-mo-pa-pou-tar.m4a",
+      "text": "mo pa pou tar"
+    },
+    "b-mo-pa-ti-rod-dir-sa": {
+      "file": "b-mo-pa-ti-rod-dir-sa.m4a",
+      "text": "mo pa ti rod dir sa"
+    },
+    "b-mo-pans-twa": {
+      "file": "b-mo-pans-twa.m4a",
+      "text": "mo pans twa"
+    },
+    "b-mo-pe-al-benye": {
+      "file": "b-mo-pe-al-benye.m4a",
+      "text": "mo pe al benye"
+    },
+    "b-mo-pe-al-dormi": {
+      "file": "b-mo-pe-al-dormi.m4a",
+      "text": "mo pe al dormi"
+    },
+    "b-mo-pe-al-lakaz": {
+      "file": "b-mo-pe-al-lakaz.m4a",
+      "text": "mo pe al lakaz"
+    },
+    "b-mo-pe-al-travay": {
+      "file": "b-mo-pe-al-travay.m4a",
+      "text": "mo pe al travay"
+    },
+    "b-mo-pe-aprann-kreol": {
+      "file": "b-mo-pe-aprann-kreol.m4a",
+      "text": "Mo pe aprann kreol"
+    },
+    "b-mo-pe-atann-twa": {
+      "file": "b-mo-pe-atann-twa.m4a",
+      "text": "mo pe atann twa"
+    },
+    "b-mo-pe-badine": {
+      "file": "b-mo-pe-badine.m4a",
+      "text": "mo pe badine"
+    },
+    "b-mo-pe-fer-manze": {
+      "file": "b-mo-pe-fer-manze.m4a",
+      "text": "mo pe fer manze"
+    },
+    "b-mo-pe-sorti": {
+      "file": "b-mo-pe-sorti.m4a",
+      "text": "mo pe sorti"
+    },
+    "b-mo-pe-vini": {
+      "file": "b-mo-pe-vini.m4a",
+      "text": "mo pe vini"
+    },
+    "b-mo-pou-twa": {
+      "file": "b-mo-pou-twa.m4a",
+      "text": "mo pou twa"
+    },
+    "b-mo-regret": {
+      "file": "b-mo-regret.m4a",
+      "text": "mo regret"
+    },
+    "b-mo-swaf": {
+      "file": "b-mo-swaf.m4a",
+      "text": "mo swaf"
+    },
+    "b-moman": {
+      "file": "b-moman.m4a",
+      "text": "moman"
+    },
+    "b-monnen": {
+      "file": "b-monnen.m4a",
+      "text": "monnen"
+    },
+    "b-monte": {
+      "file": "b-monte.m4a",
+      "text": "monte"
+    },
+    "b-montre": {
+      "file": "b-montre.m4a",
+      "text": "montre"
+    },
+    "b-mor": {
+      "file": "b-mor.m4a",
+      "text": "mor"
+    },
+    "b-moris": {
+      "file": "b-moris.m4a",
+      "text": "moris"
+    },
+    "b-morisien": {
+      "file": "b-morisien.m4a",
+      "text": "morisien"
+    },
+    "b-morso": {
+      "file": "b-morso.m4a",
+      "text": "morso"
+    },
+    "b-mou": {
+      "file": "b-mou.m4a",
+      "text": "mou"
+    },
+    "b-mous": {
+      "file": "b-mous.m4a",
+      "text": "mous"
+    },
+    "b-moustik": {
+      "file": "b-moustik.m4a",
+      "text": "moustik"
+    },
+    "b-moustiker": {
+      "file": "b-moustiker.m4a",
+      "text": "moustiker"
+    },
+    "b-mouye": {
+      "file": "b-mouye.m4a",
+      "text": "mouye"
+    },
+    "b-move": {
+      "file": "b-move.m4a",
+      "text": "move"
+    },
+    "b-mwa": {
+      "file": "b-mwa.m4a",
+      "text": "mwa"
+    },
+    "b-mwins": {
+      "file": "b-mwins.m4a",
+      "text": "mwins"
+    },
+    "b-nanye": {
+      "file": "b-nanye.m4a",
+      "text": "nanye"
+    },
+    "b-ne": {
+      "file": "b-ne.m4a",
+      "text": "ne"
+    },
+    "b-nef": {
+      "file": "b-nef.m4a",
+      "text": "nef"
+    },
+    "b-nek": {
+      "file": "b-nek.m4a",
+      "text": "nek"
+    },
+    "b-nene": {
+      "file": "b-nene.m4a",
+      "text": "nene"
+    },
+    "b-nerve": {
+      "file": "b-nerve.m4a",
+      "text": "nerve"
+    },
+    "b-netway": {
+      "file": "b-netway.m4a",
+      "text": "netway"
+    },
+    "b-neve": {
+      "file": "b-neve.m4a",
+      "text": "neve"
+    },
+    "b-nies": {
+      "file": "b-nies.m4a",
+      "text": "nies"
+    },
+    "b-nimero": {
+      "file": "b-nimero.m4a",
+      "text": "nimero"
+    },
+    "b-non": {
+      "file": "b-non.m4a",
+      "text": "Non"
+    },
+    "b-normal": {
+      "file": "b-normal.m4a",
+      "text": "normal"
+    },
+    "b-nou": {
+      "file": "b-nou.m4a",
+      "text": "nou"
+    },
+    "b-nou-bizin-koze": {
+      "file": "b-nou-bizin-koze.m4a",
+      "text": "nou bizin koze"
+    },
+    "b-nou-pou-trouve": {
+      "file": "b-nou-pou-trouve.m4a",
+      "text": "nou pou trouve"
+    },
+    "b-nou-sorti": {
+      "file": "b-nou-sorti.m4a",
+      "text": "nou sorti?"
+    },
+    "b-nouvel": {
+      "file": "b-nouvel.m4a",
+      "text": "nouvel"
+    },
+    "b-nouvo": {
+      "file": "b-nouvo.m4a",
+      "text": "nouvo"
+    },
+    "b-novam": {
+      "file": "b-novam.m4a",
+      "text": "novam"
+    },
+    "b-nwar": {
+      "file": "b-nwar.m4a",
+      "text": "nwar"
+    },
+    "b-oblize": {
+      "file": "b-oblize.m4a",
+      "text": "oblize"
+    },
+    "b-ofer": {
+      "file": "b-ofer.m4a",
+      "text": "ofer"
+    },
+    "b-ok": {
+      "file": "b-ok.m4a",
+      "text": "ok"
+    },
+    "b-okenn": {
+      "file": "b-okenn.m4a",
+      "text": "okenn"
+    },
+    "b-okip": {
+      "file": "b-okip.m4a",
+      "text": "okip"
+    },
+    "b-okipe": {
+      "file": "b-okipe.m4a",
+      "text": "okipe"
+    },
+    "b-okontrer": {
+      "file": "b-okontrer.m4a",
+      "text": "okontrer"
+    },
+    "b-oktob": {
+      "file": "b-oktob.m4a",
+      "text": "oktob"
+    },
+    "b-onte": {
+      "file": "b-onte.m4a",
+      "text": "onte"
+    },
+    "b-onz": {
+      "file": "b-onz.m4a",
+      "text": "onz"
+    },
+    "b-oranz": {
+      "file": "b-oranz.m4a",
+      "text": "oranz"
+    },
+    "b-ordinater": {
+      "file": "b-ordinater.m4a",
+      "text": "ordinater"
+    },
+    "b-orevwar": {
+      "file": "b-orevwar.m4a",
+      "text": "Orevwar"
+    },
+    "b-osi": {
+      "file": "b-osi.m4a",
+      "text": "osi"
+    },
+    "b-ot": {
+      "file": "b-ot.m4a",
+      "text": "ot"
+    },
+    "b-otan": {
+      "file": "b-otan.m4a",
+      "text": "otan"
+    },
+    "b-otour": {
+      "file": "b-otour.m4a",
+      "text": "otour"
+    },
+    "b-ou": {
+      "file": "b-ou.m4a",
+      "text": "ou"
+    },
+    "b-ourit": {
+      "file": "b-ourit.m4a",
+      "text": "ourit"
+    },
+    "b-out": {
+      "file": "b-out.m4a",
+      "text": "out"
+    },
+    "b-ouver": {
+      "file": "b-ouver.m4a",
+      "text": "ouver"
+    },
+    "b-pa": {
+      "file": "b-pa.m4a",
+      "text": "pa"
+    },
+    "b-pa-ankor": {
+      "file": "b-pa-ankor.m4a",
+      "text": "pa ankor"
+    },
+    "b-pa-ankor-fini": {
+      "file": "b-pa-ankor-fini.m4a",
+      "text": "pa ankor fini"
+    },
+    "b-pa-bizin": {
+      "file": "b-pa-bizin.m4a",
+      "text": "pa bizin"
+    },
+    "b-pa-bliye": {
+      "file": "b-pa-bliye.m4a",
+      "text": "pa bliye"
+    },
+    "b-pa-bon": {
+      "file": "b-pa-bon.m4a",
+      "text": "pa bon"
+    },
+    "b-pa-ditou": {
+      "file": "b-pa-ditou.m4a",
+      "text": "pa ditou"
+    },
+    "b-pa-ena-dipin": {
+      "file": "b-pa-ena-dipin.m4a",
+      "text": "pa ena dipin"
+    },
+    "b-pa-fache": {
+      "file": "b-pa-fache.m4a",
+      "text": "pa fache"
+    },
+    "b-pa-fer-sa": {
+      "file": "b-pa-fer-sa.m4a",
+      "text": "pa fer sa"
+    },
+    "b-pa-grav": {
+      "file": "b-pa-grav.m4a",
+      "text": "pa grav"
+    },
+    "b-pa-kit-mwa": {
+      "file": "b-pa-kit-mwa.m4a",
+      "text": "pa kit mwa"
+    },
+    "b-pa-kone": {
+      "file": "b-pa-kone.m4a",
+      "text": "pa kone"
+    },
+    "b-pa-kone-ki-pou-fer": {
+      "file": "b-pa-kone-ki-pou-fer.m4a",
+      "text": "pa kone ki pou fer"
+    },
+    "b-pa-koz-koumsa": {
+      "file": "b-pa-koz-koumsa.m4a",
+      "text": "pa koz koumsa"
+    },
+    "b-pa-mal": {
+      "file": "b-pa-mal.m4a",
+      "text": "pa mal"
+    },
+    "b-pa-mem": {
+      "file": "b-pa-mem.m4a",
+      "text": "pa mem"
+    },
+    "b-pa-mo-problem": {
+      "file": "b-pa-mo-problem.m4a",
+      "text": "pa mo problem"
+    },
+    "b-pa-posib": {
+      "file": "b-pa-posib.m4a",
+      "text": "pa posib!"
+    },
+    "b-pa-trakase": {
+      "file": "b-pa-trakase.m4a",
+      "text": "pa trakase"
+    },
+    "b-pa-vre": {
+      "file": "b-pa-vre.m4a",
+      "text": "pa vre?"
+    },
+    "b-pa-zame": {
+      "file": "b-pa-zame.m4a",
+      "text": "pa zame"
+    },
+    "b-pake": {
+      "file": "b-pake.m4a",
+      "text": "pake"
+    },
+    "b-pandan": {
+      "file": "b-pandan.m4a",
+      "text": "pandan"
+    },
+    "b-pann": {
+      "file": "b-pann.m4a",
+      "text": "pann"
+    },
+    "b-pans": {
+      "file": "b-pans.m4a",
+      "text": "pans"
+    },
+    "b-panse": {
+      "file": "b-panse.m4a",
+      "text": "panse"
+    },
+    "b-pantalon": {
+      "file": "b-pantalon.m4a",
+      "text": "pantalon"
+    },
+    "b-papa": {
+      "file": "b-papa.m4a",
+      "text": "papa"
+    },
+    "b-papay": {
+      "file": "b-papay.m4a",
+      "text": "papay"
+    },
+    "b-papie": {
+      "file": "b-papie.m4a",
+      "text": "papie"
+    },
+    "b-paran": {
+      "file": "b-paran.m4a",
+      "text": "paran"
+    },
+    "b-pardon": {
+      "file": "b-pardon.m4a",
+      "text": "pardon"
+    },
+    "b-pardonn": {
+      "file": "b-pardonn.m4a",
+      "text": "pardonn"
+    },
+    "b-pare": {
+      "file": "b-pare.m4a",
+      "text": "pare"
+    },
+    "b-parey": {
+      "file": "b-parey.m4a",
+      "text": "parey"
+    },
+    "b-parfe": {
+      "file": "b-parfe.m4a",
+      "text": "parfe"
+    },
+    "b-park": {
+      "file": "b-park.m4a",
+      "text": "park"
+    },
+    "b-parski": {
+      "file": "b-parski.m4a",
+      "text": "parski"
+    },
+    "b-partaz": {
+      "file": "b-partaz.m4a",
+      "text": "partaz"
+    },
+    "b-partou": {
+      "file": "b-partou.m4a",
+      "text": "partou"
+    },
+    "b-pas": {
+      "file": "b-pas.m4a",
+      "text": "pas"
+    },
+    "b-pas-mwa-dilo": {
+      "file": "b-pas-mwa-dilo.m4a",
+      "text": "pas mwa dilo"
+    },
+    "b-pase": {
+      "file": "b-pase.m4a",
+      "text": "pase"
+    },
+    "b-pasians": {
+      "file": "b-pasians.m4a",
+      "text": "pasians"
+    },
+    "b-patat": {
+      "file": "b-patat.m4a",
+      "text": "patat"
+    },
+    "b-patron": {
+      "file": "b-patron.m4a",
+      "text": "patron"
+    },
+    "b-pe": {
+      "file": "b-pe.m4a",
+      "text": "pe"
+    },
+    "b-pei": {
+      "file": "b-pei.m4a",
+      "text": "pei"
+    },
+    "b-pena": {
+      "file": "b-pena.m4a",
+      "text": "pena"
+    },
+    "b-pena-nanye": {
+      "file": "b-pena-nanye.m4a",
+      "text": "pena nanye"
+    },
+    "b-pena-problem": {
+      "file": "b-pena-problem.m4a",
+      "text": "Pena problem"
+    },
+    "b-per": {
+      "file": "b-per.m4a",
+      "text": "per"
+    },
+    "b-perdi": {
+      "file": "b-perdi.m4a",
+      "text": "perdi"
+    },
+    "b-permet": {
+      "file": "b-permet.m4a",
+      "text": "permet"
+    },
+    "b-personn": {
+      "file": "b-personn.m4a",
+      "text": "personn"
+    },
+    "b-petet": {
+      "file": "b-petet.m4a",
+      "text": "petet"
+    },
+    "b-pey": {
+      "file": "b-pey.m4a",
+      "text": "pey"
+    },
+    "b-pie": {
+      "file": "b-pie.m4a",
+      "text": "pie"
+    },
+    "b-pik": {
+      "file": "b-pik.m4a",
+      "text": "pik"
+    },
+    "b-pike": {
+      "file": "b-pike.m4a",
+      "text": "pike"
+    },
+    "b-piman": {
+      "file": "b-piman.m4a",
+      "text": "piman"
+    },
+    "b-pinse": {
+      "file": "b-pinse.m4a",
+      "text": "pinse"
+    },
+    "b-pir": {
+      "file": "b-pir.m4a",
+      "text": "pir"
+    },
+    "b-pisinn": {
+      "file": "b-pisinn.m4a",
+      "text": "pisinn"
+    },
+    "b-pistas": {
+      "file": "b-pistas.m4a",
+      "text": "pistas"
+    },
+    "b-pitie": {
+      "file": "b-pitie.m4a",
+      "text": "pitie"
+    },
+    "b-plafon": {
+      "file": "b-plafon.m4a",
+      "text": "plafon"
+    },
+    "b-plante": {
+      "file": "b-plante.m4a",
+      "text": "plante"
+    },
+    "b-plat": {
+      "file": "b-plat.m4a",
+      "text": "plat"
+    },
+    "b-pli": {
+      "file": "b-pli.m4a",
+      "text": "pli"
+    },
+    "b-plim": {
+      "file": "b-plim.m4a",
+      "text": "plim"
+    },
+    "b-plin": {
+      "file": "b-plin.m4a",
+      "text": "plin"
+    },
+    "b-plis": {
+      "file": "b-plis.m4a",
+      "text": "plis"
+    },
+    "b-plitar": {
+      "file": "b-plitar.m4a",
+      "text": "plitar"
+    },
+    "b-plito": {
+      "file": "b-plito.m4a",
+      "text": "plito"
+    },
+    "b-plizir": {
+      "file": "b-plizir.m4a",
+      "text": "plizir"
+    },
+    "b-plore": {
+      "file": "b-plore.m4a",
+      "text": "plore"
+    },
+    "b-pom": {
+      "file": "b-pom.m4a",
+      "text": "pom"
+    },
+    "b-pomdamour": {
+      "file": "b-pomdamour.m4a",
+      "text": "pomdamour"
+    },
+    "b-pomdeter": {
+      "file": "b-pomdeter.m4a",
+      "text": "pomdeter"
+    },
+    "b-port": {
+      "file": "b-port.m4a",
+      "text": "port"
+    },
+    "b-portab": {
+      "file": "b-portab.m4a",
+      "text": "portab"
+    },
+    "b-posib": {
+      "file": "b-posib.m4a",
+      "text": "posib"
+    },
+    "b-pou": {
+      "file": "b-pou.m4a",
+      "text": "pou"
+    },
+    "b-pou-vre": {
+      "file": "b-pou-vre.m4a",
+      "text": "pou vre"
+    },
+    "b-poubel": {
+      "file": "b-poubel.m4a",
+      "text": "poubel"
+    },
+    "b-poul": {
+      "file": "b-poul.m4a",
+      "text": "poul"
+    },
+    "b-poul-kari": {
+      "file": "b-poul-kari.m4a",
+      "text": "poul kari"
+    },
+    "b-pous": {
+      "file": "b-pous.m4a",
+      "text": "pous"
+    },
+    "b-pov": {
+      "file": "b-pov.m4a",
+      "text": "pov"
+    },
+    "b-pran": {
+      "file": "b-pran.m4a",
+      "text": "pran"
+    },
+    "b-pran-prete": {
+      "file": "b-pran-prete.m4a",
+      "text": "pran prete"
+    },
+    "b-pre": {
+      "file": "b-pre.m4a",
+      "text": "pre"
+    },
+    "b-prefere": {
+      "file": "b-prefere.m4a",
+      "text": "prefere"
+    },
+    "b-premie": {
+      "file": "b-premie.m4a",
+      "text": "premie"
+    },
+    "b-prepare": {
+      "file": "b-prepare.m4a",
+      "text": "prepare"
+    },
+    "b-prese": {
+      "file": "b-prese.m4a",
+      "text": "prese"
+    },
+    "b-presk": {
+      "file": "b-presk.m4a",
+      "text": "presk"
+    },
+    "b-prete": {
+      "file": "b-prete.m4a",
+      "text": "prete"
+    },
+    "b-pri": {
+      "file": "b-pri.m4a",
+      "text": "pri"
+    },
+    "b-priz": {
+      "file": "b-priz.m4a",
+      "text": "priz"
+    },
+    "b-problem": {
+      "file": "b-problem.m4a",
+      "text": "problem"
+    },
+    "b-profeser": {
+      "file": "b-profeser.m4a",
+      "text": "profeser"
+    },
+    "b-promes": {
+      "file": "b-promes.m4a",
+      "text": "promes"
+    },
+    "b-promet": {
+      "file": "b-promet.m4a",
+      "text": "promet"
+    },
+    "b-prop": {
+      "file": "b-prop.m4a",
+      "text": "prop"
+    },
+    "b-protez": {
+      "file": "b-protez.m4a",
+      "text": "protez"
+    },
+    "b-pti": {
+      "file": "b-pti.m4a",
+      "text": "pti"
+    },
+    "b-pwason": {
+      "file": "b-pwason.m4a",
+      "text": "pwason"
+    },
+    "b-pwason-fri": {
+      "file": "b-pwason-fri.m4a",
+      "text": "pwason fri"
+    },
+    "b-pwen": {
+      "file": "b-pwen.m4a",
+      "text": "pwen"
+    },
+    "b-radio": {
+      "file": "b-radio.m4a",
+      "text": "radio"
+    },
+    "b-rakomode": {
+      "file": "b-rakomode.m4a",
+      "text": "rakomode"
+    },
+    "b-rakonte": {
+      "file": "b-rakonte.m4a",
+      "text": "rakonte"
+    },
+    "b-rakros": {
+      "file": "b-rakros.m4a",
+      "text": "rakros"
+    },
+    "b-ramase": {
+      "file": "b-ramase.m4a",
+      "text": "ramase"
+    },
+    "b-rande-vou": {
+      "file": "b-rande-vou.m4a",
+      "text": "rande-vou"
+    },
+    "b-rann": {
+      "file": "b-rann.m4a",
+      "text": "rann"
+    },
+    "b-ranpli": {
+      "file": "b-ranpli.m4a",
+      "text": "ranpli"
+    },
+    "b-rant": {
+      "file": "b-rant.m4a",
+      "text": "rant"
+    },
+    "b-rantre": {
+      "file": "b-rantre.m4a",
+      "text": "rantre"
+    },
+    "b-ranze": {
+      "file": "b-ranze.m4a",
+      "text": "ranze"
+    },
+    "b-rapel": {
+      "file": "b-rapel.m4a",
+      "text": "rapel"
+    },
+    "b-rasir": {
+      "file": "b-rasir.m4a",
+      "text": "rasir"
+    },
+    "b-rate": {
+      "file": "b-rate.m4a",
+      "text": "rate"
+    },
+    "b-ravet": {
+      "file": "b-ravet.m4a",
+      "text": "ravet"
+    },
+    "b-reflesi": {
+      "file": "b-reflesi.m4a",
+      "text": "reflesi"
+    },
+    "b-regar": {
+      "file": "b-regar.m4a",
+      "text": "regar"
+    },
+    "b-rekonet": {
+      "file": "b-rekonet.m4a",
+      "text": "rekonet"
+    },
+    "b-remarke": {
+      "file": "b-remarke.m4a",
+      "text": "remarke"
+    },
+    "b-remed": {
+      "file": "b-remed.m4a",
+      "text": "remed"
+    },
+    "b-remersie": {
+      "file": "b-remersie.m4a",
+      "text": "remersie"
+    },
+    "b-repare": {
+      "file": "b-repare.m4a",
+      "text": "repare"
+    },
+    "b-repase": {
+      "file": "b-repase.m4a",
+      "text": "repase"
+    },
+    "b-repete": {
+      "file": "b-repete.m4a",
+      "text": "repete"
+    },
+    "b-repete-silvouple": {
+      "file": "b-repete-silvouple.m4a",
+      "text": "repete silvouple"
+    },
+    "b-reponn": {
+      "file": "b-reponn.m4a",
+      "text": "reponn"
+    },
+    "b-repons": {
+      "file": "b-repons.m4a",
+      "text": "repons"
+    },
+    "b-repoze": {
+      "file": "b-repoze.m4a",
+      "text": "repoze"
+    },
+    "b-res": {
+      "file": "b-res.m4a",
+      "text": "res"
+    },
+    "b-res-ar-mwa": {
+      "file": "b-res-ar-mwa.m4a",
+      "text": "res ar mwa"
+    },
+    "b-resevwar": {
+      "file": "b-resevwar.m4a",
+      "text": "resevwar"
+    },
+    "b-reso": {
+      "file": "b-reso.m4a",
+      "text": "reso"
+    },
+    "b-respekte": {
+      "file": "b-respekte.m4a",
+      "text": "respekte"
+    },
+    "b-respir": {
+      "file": "b-respir.m4a",
+      "text": "respir"
+    },
+    "b-resto": {
+      "file": "b-resto.m4a",
+      "text": "resto"
+    },
+    "b-retourne": {
+      "file": "b-retourne.m4a",
+      "text": "retourne"
+    },
+    "b-rev": {
+      "file": "b-rev.m4a",
+      "text": "rev"
+    },
+    "b-reve": {
+      "file": "b-reve.m4a",
+      "text": "reve"
+    },
+    "b-reveye": {
+      "file": "b-reveye.m4a",
+      "text": "reveye"
+    },
+    "b-reysi": {
+      "file": "b-reysi.m4a",
+      "text": "reysi"
+    },
+    "b-rezin": {
+      "file": "b-rezin.m4a",
+      "text": "rezin"
+    },
+    "b-rezo": {
+      "file": "b-rezo.m4a",
+      "text": "rezo"
+    },
+    "b-rezon": {
+      "file": "b-rezon.m4a",
+      "text": "rezon"
+    },
+    "b-rido": {
+      "file": "b-rido.m4a",
+      "text": "rido"
+    },
+    "b-ris": {
+      "file": "b-ris.m4a",
+      "text": "ris"
+    },
+    "b-riye": {
+      "file": "b-riye.m4a",
+      "text": "riye"
+    },
+    "b-rob": {
+      "file": "b-rob.m4a",
+      "text": "rob"
+    },
+    "b-rod": {
+      "file": "b-rod.m4a",
+      "text": "rod"
+    },
+    "b-romantik": {
+      "file": "b-romantik.m4a",
+      "text": "romantik"
+    },
+    "b-ronfle": {
+      "file": "b-ronfle.m4a",
+      "text": "ronfle"
+    },
+    "b-ros": {
+      "file": "b-ros.m4a",
+      "text": "ros"
+    },
+    "b-rougay": {
+      "file": "b-rougay.m4a",
+      "text": "rougay"
+    },
+    "b-roule": {
+      "file": "b-roule.m4a",
+      "text": "roule"
+    },
+    "b-roupi": {
+      "file": "b-roupi.m4a",
+      "text": "roupi"
+    },
+    "b-rouz": {
+      "file": "b-rouz.m4a",
+      "text": "rouz"
+    },
+    "b-roz": {
+      "file": "b-roz.m4a",
+      "text": "roz"
+    },
+    "b-sa": {
+      "file": "b-sa.m4a",
+      "text": "sa"
+    },
+    "b-sa-bon-sa": {
+      "file": "b-sa-bon-sa.m4a",
+      "text": "sa bon sa!"
+    },
+    "b-sa-la": {
+      "file": "b-sa-la.m4a",
+      "text": "sa-la"
+    },
+    "b-sa-mem": {
+      "file": "b-sa-mem.m4a",
+      "text": "sa mem!"
+    },
+    "b-safran": {
+      "file": "b-safran.m4a",
+      "text": "safran"
+    },
+    "b-sagrin": {
+      "file": "b-sagrin.m4a",
+      "text": "sagrin"
+    },
+    "b-sak": {
+      "file": "b-sak.m4a",
+      "text": "sak"
+    },
+    "b-sakenn": {
+      "file": "b-sakenn.m4a",
+      "text": "sakenn"
+    },
+    "b-sal": {
+      "file": "b-sal.m4a",
+      "text": "sal"
+    },
+    "b-salad": {
+      "file": "b-salad.m4a",
+      "text": "salad"
+    },
+    "b-salam": {
+      "file": "b-salam.m4a",
+      "text": "salam"
+    },
+    "b-sale": {
+      "file": "b-sale.m4a",
+      "text": "sale"
+    },
+    "b-salon": {
+      "file": "b-salon.m4a",
+      "text": "salon"
+    },
+    "b-samdi": {
+      "file": "b-samdi.m4a",
+      "text": "samdi"
+    },
+    "b-san": {
+      "file": "b-san.m4a",
+      "text": "san"
+    },
+    "b-sanble": {
+      "file": "b-sanble.m4a",
+      "text": "sanble"
+    },
+    "b-sanla": {
+      "file": "b-sanla.m4a",
+      "text": "sanla"
+    },
+    "b-sans": {
+      "file": "b-sans.m4a",
+      "text": "sans"
+    },
+    "b-sante": {
+      "file": "b-sante.m4a",
+      "text": "sante"
+    },
+    "b-santi": {
+      "file": "b-santi.m4a",
+      "text": "santi"
+    },
+    "b-sanze": {
+      "file": "b-sanze.m4a",
+      "text": "sanze"
+    },
+    "b-sap": {
+      "file": "b-sap.m4a",
+      "text": "sap"
+    },
+    "b-sapo": {
+      "file": "b-sapo.m4a",
+      "text": "sapo"
+    },
+    "b-sarze": {
+      "file": "b-sarze.m4a",
+      "text": "sarze"
+    },
+    "b-sarzer": {
+      "file": "b-sarzer.m4a",
+      "text": "sarzer"
+    },
+    "b-sat": {
+      "file": "b-sat.m4a",
+      "text": "sat"
+    },
+    "b-satini": {
+      "file": "b-satini.m4a",
+      "text": "satini"
+    },
+    "b-savon": {
+      "file": "b-savon.m4a",
+      "text": "savon"
+    },
+    "b-segonn": {
+      "file": "b-segonn.m4a",
+      "text": "segonn"
+    },
+    "b-sek": {
+      "file": "b-sek.m4a",
+      "text": "sek"
+    },
+    "b-seki": {
+      "file": "b-seki.m4a",
+      "text": "seki"
+    },
+    "b-sekre": {
+      "file": "b-sekre.m4a",
+      "text": "sekre"
+    },
+    "b-sel": {
+      "file": "b-sel.m4a",
+      "text": "sel"
+    },
+    "b-selebre": {
+      "file": "b-selebre.m4a",
+      "text": "selebre"
+    },
+    "b-seleman": {
+      "file": "b-seleman.m4a",
+      "text": "seleman"
+    },
+    "b-selon": {
+      "file": "b-selon.m4a",
+      "text": "selon"
+    },
+    "b-semenn": {
+      "file": "b-semenn.m4a",
+      "text": "semenn"
+    },
+    "b-semenn-pase": {
+      "file": "b-semenn-pase.m4a",
+      "text": "semenn pase"
+    },
+    "b-semenn-prosenn": {
+      "file": "b-semenn-prosenn.m4a",
+      "text": "semenn prosenn"
+    },
+    "b-separe": {
+      "file": "b-separe.m4a",
+      "text": "separe"
+    },
+    "b-septam": {
+      "file": "b-septam.m4a",
+      "text": "septam"
+    },
+    "b-ser": {
+      "file": "b-ser.m4a",
+      "text": "ser"
+    },
+    "b-sere": {
+      "file": "b-sere.m4a",
+      "text": "sere"
+    },
+    "b-servi": {
+      "file": "b-servi.m4a",
+      "text": "servi"
+    },
+    "b-servyet": {
+      "file": "b-servyet.m4a",
+      "text": "servyet"
+    },
+    "b-seryez": {
+      "file": "b-seryez.m4a",
+      "text": "seryez"
+    },
+    "b-set": {
+      "file": "b-set.m4a",
+      "text": "set"
+    },
+    "b-seve": {
+      "file": "b-seve.m4a",
+      "text": "seve"
+    },
+    "b-sey": {
+      "file": "b-sey.m4a",
+      "text": "sey"
+    },
+    "b-sez": {
+      "file": "b-sez.m4a",
+      "text": "sez"
+    },
+    "b-sezon": {
+      "file": "b-sezon.m4a",
+      "text": "sezon"
+    },
+    "b-short": {
+      "file": "b-short.m4a",
+      "text": "short"
+    },
+    "b-si": {
+      "file": "b-si.m4a",
+      "text": "si"
+    },
+    "b-siklonn": {
+      "file": "b-siklonn.m4a",
+      "text": "siklonn"
+    },
+    "b-silvouple": {
+      "file": "b-silvouple.m4a",
+      "text": "Silvouple"
+    },
+    "b-simiz": {
+      "file": "b-simiz.m4a",
+      "text": "simiz"
+    },
+    "b-sinema": {
+      "file": "b-sinema.m4a",
+      "text": "sinema"
+    },
+    "b-sink": {
+      "file": "b-sink.m4a",
+      "text": "sink"
+    },
+    "b-sinkant": {
+      "file": "b-sinkant.m4a",
+      "text": "sinkant"
+    },
+    "b-sinon": {
+      "file": "b-sinon.m4a",
+      "text": "sinon"
+    },
+    "b-sirman": {
+      "file": "b-sirman.m4a",
+      "text": "sirman"
+    },
+    "b-siro": {
+      "file": "b-siro.m4a",
+      "text": "siro"
+    },
+    "b-sirtou": {
+      "file": "b-sirtou.m4a",
+      "text": "sirtou"
+    },
+    "b-sis": {
+      "file": "b-sis.m4a",
+      "text": "sis"
+    },
+    "b-sitron": {
+      "file": "b-sitron.m4a",
+      "text": "sitron"
+    },
+    "b-sizo": {
+      "file": "b-sizo.m4a",
+      "text": "sizo"
+    },
+    "b-so": {
+      "file": "b-so.m4a",
+      "text": "so"
+    },
+    "b-sofa": {
+      "file": "b-sofa.m4a",
+      "text": "sofa"
+    },
+    "b-sofe": {
+      "file": "b-sofe.m4a",
+      "text": "sofe"
+    },
+    "b-sofer": {
+      "file": "b-sofer.m4a",
+      "text": "sofer"
+    },
+    "b-sokola": {
+      "file": "b-sokola.m4a",
+      "text": "sokola"
+    },
+    "b-soley": {
+      "file": "b-soley.m4a",
+      "text": "soley"
+    },
+    "b-solid": {
+      "file": "b-solid.m4a",
+      "text": "solid"
+    },
+    "b-sonn": {
+      "file": "b-sonn.m4a",
+      "text": "sonn"
+    },
+    "b-sonze": {
+      "file": "b-sonze.m4a",
+      "text": "sonze"
+    },
+    "b-sorti": {
+      "file": "b-sorti.m4a",
+      "text": "sorti"
+    },
+    "b-sorti-ansam": {
+      "file": "b-sorti-ansam.m4a",
+      "text": "sorti ansam"
+    },
+    "b-sosis": {
+      "file": "b-sosis.m4a",
+      "text": "sosis"
+    },
+    "b-sote": {
+      "file": "b-sote.m4a",
+      "text": "sote"
+    },
+    "b-sou": {
+      "file": "b-sou.m4a",
+      "text": "sou"
+    },
+    "b-soufer": {
+      "file": "b-soufer.m4a",
+      "text": "soufer"
+    },
+    "b-soufle": {
+      "file": "b-soufle.m4a",
+      "text": "soufle"
+    },
+    "b-soulaze": {
+      "file": "b-soulaze.m4a",
+      "text": "soulaze"
+    },
+    "b-soulie": {
+      "file": "b-soulie.m4a",
+      "text": "soulie"
+    },
+    "b-soupe": {
+      "file": "b-soupe.m4a",
+      "text": "soupe"
+    },
+    "b-souri": {
+      "file": "b-souri.m4a",
+      "text": "souri"
+    },
+    "b-sourir": {
+      "file": "b-sourir.m4a",
+      "text": "sourir"
+    },
+    "b-sourit": {
+      "file": "b-sourit.m4a",
+      "text": "sourit"
+    },
+    "b-souvan": {
+      "file": "b-souvan.m4a",
+      "text": "souvan"
+    },
+    "b-sove": {
+      "file": "b-sove.m4a",
+      "text": "sove"
+    },
+    "b-spesial": {
+      "file": "b-spesial.m4a",
+      "text": "spesial"
+    },
+    "b-strese": {
+      "file": "b-strese.m4a",
+      "text": "strese"
+    },
+    "b-supermarse": {
+      "file": "b-supermarse.m4a",
+      "text": "supermarse"
+    },
+    "b-swaf": {
+      "file": "b-swaf.m4a",
+      "text": "swaf"
+    },
+    "b-swasann-dis": {
+      "file": "b-swasann-dis.m4a",
+      "text": "swasann-dis"
+    },
+    "b-swasant": {
+      "file": "b-swasant.m4a",
+      "text": "swasant"
+    },
+    "b-swazir": {
+      "file": "b-swazir.m4a",
+      "text": "swazir"
+    },
+    "b-taksi": {
+      "file": "b-taksi.m4a",
+      "text": "taksi"
+    },
+    "b-talerla": {
+      "file": "b-talerla.m4a",
+      "text": "talerla"
+    },
+    "b-tamaren": {
+      "file": "b-tamaren.m4a",
+      "text": "tamaren"
+    },
+    "b-tann": {
+      "file": "b-tann.m4a",
+      "text": "tann"
+    },
+    "b-tansion": {
+      "file": "b-tansion.m4a",
+      "text": "tansion"
+    },
+    "b-tantinn": {
+      "file": "b-tantinn.m4a",
+      "text": "tantinn"
+    },
+    "b-tap": {
+      "file": "b-tap.m4a",
+      "text": "tap"
+    },
+    "b-tapi": {
+      "file": "b-tapi.m4a",
+      "text": "tapi"
+    },
+    "b-tar": {
+      "file": "b-tar.m4a",
+      "text": "tar"
+    },
+    "b-tas": {
+      "file": "b-tas.m4a",
+      "text": "tas"
+    },
+    "b-tegn": {
+      "file": "b-tegn.m4a",
+      "text": "tegn"
+    },
+    "b-tegn-lalimier": {
+      "file": "b-tegn-lalimier.m4a",
+      "text": "tegn lalimier"
+    },
+    "b-tegn-televizion": {
+      "file": "b-tegn-televizion.m4a",
+      "text": "tegn televizion"
+    },
+    "b-telefonn": {
+      "file": "b-telefonn.m4a",
+      "text": "telefonn"
+    },
+    "b-telefonn-mwa": {
+      "file": "b-telefonn-mwa.m4a",
+      "text": "telefonn mwa"
+    },
+    "b-televizion": {
+      "file": "b-televizion.m4a",
+      "text": "televizion"
+    },
+    "b-telman": {
+      "file": "b-telman.m4a",
+      "text": "telman"
+    },
+    "b-teste": {
+      "file": "b-teste.m4a",
+      "text": "teste"
+    },
+    "b-ti": {
+      "file": "b-ti.m4a",
+      "text": "ti"
+    },
+    "b-ti-frer": {
+      "file": "b-ti-frer.m4a",
+      "text": "ti frer"
+    },
+    "b-ti-pe": {
+      "file": "b-ti-pe.m4a",
+      "text": "ti pe"
+    },
+    "b-ti-pou": {
+      "file": "b-ti-pou.m4a",
+      "text": "ti pou"
+    },
+    "b-ti-zanfan": {
+      "file": "b-ti-zanfan.m4a",
+      "text": "ti zanfan"
+    },
+    "b-tifi": {
+      "file": "b-tifi.m4a",
+      "text": "tifi"
+    },
+    "b-timid": {
+      "file": "b-timid.m4a",
+      "text": "timid"
+    },
+    "b-tini": {
+      "file": "b-tini.m4a",
+      "text": "tini"
+    },
+    "b-tipti": {
+      "file": "b-tipti.m4a",
+      "text": "tipti"
+    },
+    "b-tir": {
+      "file": "b-tir.m4a",
+      "text": "tir"
+    },
+    "b-tir-foto": {
+      "file": "b-tir-foto.m4a",
+      "text": "tir foto"
+    },
+    "b-tirwar": {
+      "file": "b-tirwar.m4a",
+      "text": "tirwar"
+    },
+    "b-tiyo": {
+      "file": "b-tiyo.m4a",
+      "text": "tiyo"
+    },
+    "b-to": {
+      "file": "b-to.m4a",
+      "text": "to"
+    },
+    "b-to-bel": {
+      "file": "b-to-bel.m4a",
+      "text": "to bel"
+    },
+    "b-to-ena-rezon": {
+      "file": "b-to-ena-rezon.m4a",
+      "text": "to ena rezon"
+    },
+    "b-to-finn-trouv-mo-lakle": {
+      "file": "b-to-finn-trouv-mo-lakle.m4a",
+      "text": "to finn trouv mo lakle?"
+    },
+    "b-to-kontan": {
+      "file": "b-to-kontan.m4a",
+      "text": "to kontan?"
+    },
+    "b-to-korek": {
+      "file": "b-to-korek.m4a",
+      "text": "to korek?"
+    },
+    "b-to-manke-mwa": {
+      "file": "b-to-manke-mwa.m4a",
+      "text": "to manke mwa"
+    },
+    "b-to-nn-bien-dormi": {
+      "file": "b-to-nn-bien-dormi.m4a",
+      "text": "to'nn bien dormi?"
+    },
+    "b-to-nn-manze": {
+      "file": "b-to-nn-manze.m4a",
+      "text": "to'nn manze?"
+    },
+    "b-to-pe-vini-manze": {
+      "file": "b-to-pe-vini-manze.m4a",
+      "text": "to pe vini manze?"
+    },
+    "b-to-pou-mwa": {
+      "file": "b-to-pou-mwa.m4a",
+      "text": "to pou mwa"
+    },
+    "b-to-tro-bon": {
+      "file": "b-to-tro-bon.m4a",
+      "text": "to tro bon"
+    },
+    "b-to-tro-zoli": {
+      "file": "b-to-tro-zoli.m4a",
+      "text": "to tro zoli"
+    },
+    "b-tom": {
+      "file": "b-tom.m4a",
+      "text": "tom"
+    },
+    "b-tonner": {
+      "file": "b-tonner.m4a",
+      "text": "tonner"
+    },
+    "b-tonton": {
+      "file": "b-tonton.m4a",
+      "text": "tonton"
+    },
+    "b-tou": {
+      "file": "b-tou.m4a",
+      "text": "tou"
+    },
+    "b-tou-dimounn": {
+      "file": "b-tou-dimounn.m4a",
+      "text": "tou dimounn"
+    },
+    "b-tou-drwat": {
+      "file": "b-tou-drwat.m4a",
+      "text": "tou drwat"
+    },
+    "b-tou-le-zour": {
+      "file": "b-tou-le-zour.m4a",
+      "text": "tou le zour"
+    },
+    "b-toulede": {
+      "file": "b-toulede.m4a",
+      "text": "toulede"
+    },
+    "b-touletan": {
+      "file": "b-touletan.m4a",
+      "text": "touletan"
+    },
+    "b-tourn": {
+      "file": "b-tourn.m4a",
+      "text": "tourn"
+    },
+    "b-tous": {
+      "file": "b-tous.m4a",
+      "text": "tous"
+    },
+    "b-tousel": {
+      "file": "b-tousel.m4a",
+      "text": "tousel"
+    },
+    "b-toutswit": {
+      "file": "b-toutswit.m4a",
+      "text": "toutswit"
+    },
+    "b-touy": {
+      "file": "b-touy.m4a",
+      "text": "touy"
+    },
+    "b-touzour": {
+      "file": "b-touzour.m4a",
+      "text": "touzour"
+    },
+    "b-tradwir": {
+      "file": "b-tradwir.m4a",
+      "text": "tradwir"
+    },
+    "b-trakase": {
+      "file": "b-trakase.m4a",
+      "text": "trakase"
+    },
+    "b-tranble": {
+      "file": "b-tranble.m4a",
+      "text": "tranble"
+    },
+    "b-trankil": {
+      "file": "b-trankil.m4a",
+      "text": "trankil"
+    },
+    "b-trant": {
+      "file": "b-trant.m4a",
+      "text": "trant"
+    },
+    "b-trap": {
+      "file": "b-trap.m4a",
+      "text": "trap"
+    },
+    "b-travay": {
+      "file": "b-travay.m4a",
+      "text": "travay"
+    },
+    "b-travay-lakaz": {
+      "file": "b-travay-lakaz.m4a",
+      "text": "travay lakaz"
+    },
+    "b-travayer": {
+      "file": "b-travayer.m4a",
+      "text": "travayer"
+    },
+    "b-trez": {
+      "file": "b-trez.m4a",
+      "text": "trez"
+    },
+    "b-tris": {
+      "file": "b-tris.m4a",
+      "text": "tris"
+    },
+    "b-tro": {
+      "file": "b-tro.m4a",
+      "text": "tro"
+    },
+    "b-tro-bon": {
+      "file": "b-tro-bon.m4a",
+      "text": "tro bon"
+    },
+    "b-trompe": {
+      "file": "b-trompe.m4a",
+      "text": "trompe"
+    },
+    "b-trouv": {
+      "file": "b-trouv.m4a",
+      "text": "trouv"
+    },
+    "b-trwa": {
+      "file": "b-trwa.m4a",
+      "text": "trwa"
+    },
+    "b-twa": {
+      "file": "b-twa.m4a",
+      "text": "twa"
+    },
+    "b-twalet": {
+      "file": "b-twalet.m4a",
+      "text": "twalet"
+    },
+    "b-vakans": {
+      "file": "b-vakans.m4a",
+      "text": "vakans"
+    },
+    "b-vandredi": {
+      "file": "b-vandredi.m4a",
+      "text": "vandredi"
+    },
+    "b-vann": {
+      "file": "b-vann.m4a",
+      "text": "vann"
+    },
+    "b-vant": {
+      "file": "b-vant.m4a",
+      "text": "vant"
+    },
+    "b-vantilater": {
+      "file": "b-vantilater.m4a",
+      "text": "vantilater"
+    },
+    "b-ver": {
+      "file": "b-ver.m4a",
+      "text": "ver"
+    },
+    "b-verifie": {
+      "file": "b-verifie.m4a",
+      "text": "verifie"
+    },
+    "b-vey": {
+      "file": "b-vey.m4a",
+      "text": "vey"
+    },
+    "b-vid": {
+      "file": "b-vid.m4a",
+      "text": "vid"
+    },
+    "b-video": {
+      "file": "b-video.m4a",
+      "text": "video"
+    },
+    "b-vie": {
+      "file": "b-vie.m4a",
+      "text": "vie"
+    },
+    "b-vilaz": {
+      "file": "b-vilaz.m4a",
+      "text": "vilaz"
+    },
+    "b-vin": {
+      "file": "b-vin.m4a",
+      "text": "vin"
+    },
+    "b-vini": {
+      "file": "b-vini.m4a",
+      "text": "vini"
+    },
+    "b-vinn": {
+      "file": "b-vinn.m4a",
+      "text": "vinn"
+    },
+    "b-vinn-isi": {
+      "file": "b-vinn-isi.m4a",
+      "text": "vinn isi"
+    },
+    "b-vit": {
+      "file": "b-vit.m4a",
+      "text": "vit"
+    },
+    "b-viv": {
+      "file": "b-viv.m4a",
+      "text": "viv"
+    },
+    "b-vizit": {
+      "file": "b-vizit.m4a",
+      "text": "vizit"
+    },
+    "b-vizite": {
+      "file": "b-vizite.m4a",
+      "text": "vizite"
+    },
+    "b-vole": {
+      "file": "b-vole.m4a",
+      "text": "vole"
+    },
+    "b-vomi": {
+      "file": "b-vomi.m4a",
+      "text": "vomi"
+    },
+    "b-vre": {
+      "file": "b-vre.m4a",
+      "text": "vre"
+    },
+    "b-vremem": {
+      "file": "b-vremem.m4a",
+      "text": "vremem"
+    },
+    "b-vremem-1098": {
+      "file": "b-vremem-1098.m4a",
+      "text": "vremem?"
+    },
+    "b-vwazin": {
+      "file": "b-vwazin.m4a",
+      "text": "vwazin"
+    },
+    "b-wala": {
+      "file": "b-wala.m4a",
+      "text": "wala"
+    },
+    "b-wi": {
+      "file": "b-wi.m4a",
+      "text": "Wi"
+    },
+    "b-wit": {
+      "file": "b-wit.m4a",
+      "text": "wit"
+    },
+    "b-yer": {
+      "file": "b-yer.m4a",
+      "text": "yer"
+    },
+    "b-yer-aswar": {
+      "file": "b-yer-aswar.m4a",
+      "text": "yer aswar"
+    },
+    "b-zafer": {
+      "file": "b-zafer.m4a",
+      "text": "zafer"
+    },
+    "b-zalou": {
+      "file": "b-zalou.m4a",
+      "text": "zalou"
+    },
+    "b-zame": {
+      "file": "b-zame.m4a",
+      "text": "zame"
+    },
+    "b-zanbon": {
+      "file": "b-zanbon.m4a",
+      "text": "zanbon"
+    },
+    "b-zanfan": {
+      "file": "b-zanfan.m4a",
+      "text": "zanfan"
+    },
+    "b-zanfan-gate": {
+      "file": "b-zanfan-gate.m4a",
+      "text": "zanfan gate"
+    },
+    "b-zanimo": {
+      "file": "b-zanimo.m4a",
+      "text": "zanimo"
+    },
+    "b-zanti": {
+      "file": "b-zanti.m4a",
+      "text": "zanti"
+    },
+    "b-zanvie": {
+      "file": "b-zanvie.m4a",
+      "text": "zanvie"
+    },
+    "b-zardin": {
+      "file": "b-zardin.m4a",
+      "text": "zardin"
+    },
+    "b-zariko": {
+      "file": "b-zariko.m4a",
+      "text": "zariko"
+    },
+    "b-zedi": {
+      "file": "b-zedi.m4a",
+      "text": "zedi"
+    },
+    "b-zelev": {
+      "file": "b-zelev.m4a",
+      "text": "zelev"
+    },
+    "b-zene": {
+      "file": "b-zene.m4a",
+      "text": "zene"
+    },
+    "b-zenn": {
+      "file": "b-zenn.m4a",
+      "text": "zenn"
+    },
+    "b-zenou": {
+      "file": "b-zenou.m4a",
+      "text": "zenou"
+    },
+    "b-zepol": {
+      "file": "b-zepol.m4a",
+      "text": "zepol"
+    },
+    "b-zero": {
+      "file": "b-zero.m4a",
+      "text": "zero"
+    },
+    "b-zete": {
+      "file": "b-zete.m4a",
+      "text": "zete"
+    },
+    "b-zetwal": {
+      "file": "b-zetwal.m4a",
+      "text": "zetwal"
+    },
+    "b-zi": {
+      "file": "b-zi.m4a",
+      "text": "zi"
+    },
+    "b-zilye": {
+      "file": "b-zilye.m4a",
+      "text": "zilye"
+    },
+    "b-zin": {
+      "file": "b-zin.m4a",
+      "text": "zin"
+    },
+    "b-ziromon": {
+      "file": "b-ziromon.m4a",
+      "text": "ziromon"
+    },
+    "b-zis": {
+      "file": "b-zis.m4a",
+      "text": "zis"
+    },
+    "b-ziska": {
+      "file": "b-ziska.m4a",
+      "text": "ziska"
+    },
+    "b-zisteman": {
+      "file": "b-zisteman.m4a",
+      "text": "zisteman"
+    },
+    "b-zistwar": {
+      "file": "b-zistwar.m4a",
+      "text": "zistwar"
+    },
+    "b-zoli": {
+      "file": "b-zoli.m4a",
+      "text": "zoli"
+    },
+    "b-zom": {
+      "file": "b-zom.m4a",
+      "text": "zom"
+    },
+    "b-zonion": {
+      "file": "b-zonion.m4a",
+      "text": "zonion"
+    },
+    "b-zonn": {
+      "file": "b-zonn.m4a",
+      "text": "zonn"
+    },
+    "b-zoranz": {
+      "file": "b-zoranz.m4a",
+      "text": "zoranz"
+    },
+    "b-zordi": {
+      "file": "b-zordi.m4a",
+      "text": "zordi"
+    },
+    "b-zordi-aswar": {
+      "file": "b-zordi-aswar.m4a",
+      "text": "zordi aswar"
+    },
+    "b-zordi-gramatin": {
+      "file": "b-zordi-gramatin.m4a",
+      "text": "zordi gramatin"
+    },
+    "b-zorey": {
+      "file": "b-zorey.m4a",
+      "text": "zorey"
+    },
+    "b-zoreye": {
+      "file": "b-zoreye.m4a",
+      "text": "zoreye"
+    },
+    "b-zot": {
+      "file": "b-zot.m4a",
+      "text": "zot"
+    },
+    "b-zot-bien": {
+      "file": "b-zot-bien.m4a",
+      "text": "zot bien?"
+    },
+    "b-zour": {
+      "file": "b-zour.m4a",
+      "text": "zour"
+    },
+    "b-zoure": {
+      "file": "b-zoure.m4a",
+      "text": "zoure"
+    },
+    "b-zournal": {
+      "file": "b-zournal.m4a",
+      "text": "zournal"
+    },
+    "b-zouti": {
+      "file": "b-zouti.m4a",
+      "text": "zouti"
+    },
+    "b-zouzou": {
+      "file": "b-zouzou.m4a",
+      "text": "zouzou"
+    },
+    "b-zwazo": {
+      "file": "b-zwazo.m4a",
+      "text": "zwazo"
+    },
+    "b-zwe": {
+      "file": "b-zwe.m4a",
+      "text": "zwe"
+    },
+    "b-zwenn": {
+      "file": "b-zwenn.m4a",
+      "text": "zwenn"
+    }
+  }
+}
