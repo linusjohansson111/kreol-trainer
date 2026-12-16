@@ -155,7 +155,7 @@ code {
     calc(var(--gutter) + var(--safe-l));
 }
 
-body:has(#v-cards:not([hidden])) .views {
+.views:has(> #v-cards:not([hidden])) {
   padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 12px);
 }
 
@@ -185,7 +185,6 @@ body:has(#v-cards:not([hidden])) .views {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  transition: color 0.15s var(--ease);
 }
 
 .tabbar a[aria-current="page"] {
@@ -194,10 +193,6 @@ body:has(#v-cards:not([hidden])) .views {
 
 .tabbar a:focus-visible {
   outline-offset: -4px;
-}
-
-.tabbar svg {
-  transition: transform 0.15s var(--ease);
 }
 
 .tabbar a:active svg {
@@ -278,9 +273,6 @@ body:has(#v-cards:not([hidden])) .views {
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
-  transition:
-    background-color 0.15s var(--ease),
-    transform 0.15s var(--ease);
 }
 
 .btn:hover {
@@ -365,9 +357,6 @@ body:has(#v-cards:not([hidden])) .views {
   background: transparent;
   color: var(--ink-2);
   text-decoration: none;
-  transition:
-    background-color 0.15s var(--ease),
-    transform 0.15s var(--ease);
 }
 
 .icon-btn:hover {
@@ -393,9 +382,6 @@ body:has(#v-cards:not([hidden])) .views {
   border-radius: 999px;
   background: var(--blue-tint);
   color: var(--blue);
-  transition:
-    background-color 0.15s var(--ease),
-    transform 0.15s var(--ease);
 }
 
 .speaker:hover {
@@ -456,9 +442,6 @@ select {
   background: var(--bg);
   font-size: 17px;
   caret-color: var(--blue);
-  transition:
-    border-color 0.15s var(--ease),
-    box-shadow 0.15s var(--ease);
 }
 
 input[type="search"]::-webkit-search-decoration {
@@ -503,7 +486,6 @@ select:focus-visible {
   border-radius: 999px;
   background: var(--edge);
   cursor: pointer;
-  transition: background-color 0.2s var(--ease);
 }
 
 .switch::after {
@@ -518,7 +500,6 @@ select:focus-visible {
   box-shadow:
     0 2px 6px rgb(0 0 0 / 0.15),
     0 0 0 0.5px rgb(0 0 0 / 0.04);
-  transition: transform 0.22s var(--ease);
 }
 
 .switch:checked {
@@ -593,7 +574,6 @@ select:focus-visible {
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color 0.15s var(--ease);
 }
 
 .dir-pick:hover {
@@ -631,14 +611,29 @@ select:focus-visible {
   background: var(--muted);
   transform: scaleX(var(--p, 0));
   transform-origin: left;
-  transition: transform 0.4s var(--ease);
 }
 
 .stage-card {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 12px;
+}
+
+/* A card and its grade buttons. The spare holds the next card, laid out ahead at the same size. */
+.slot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slot.spare {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
 
 .card {
@@ -652,18 +647,11 @@ select:focus-visible {
   box-shadow: var(--shadow-card);
   cursor: pointer;
   outline-offset: 3px;
-  animation: card-in 0.24s var(--ease) both;
+  touch-action: manipulation;
 }
 
 .card:focus-visible {
   border-radius: var(--r-card);
-}
-
-@keyframes card-in {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--motion) * 6px));
-  }
 }
 
 .card-top {
@@ -763,39 +751,12 @@ select:focus-visible {
   visibility: hidden;
 }
 
-.card.flipped .answer > * {
-  animation: reveal 0.24s var(--ease) both;
-}
-
-.card.flipped .answer > :nth-child(2) {
-  animation-delay: 0.04s;
-}
-
-.card.flipped .answer > :nth-child(3) {
-  animation-delay: 0.08s;
-}
-
-/* The answer rises into place under the headword. */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--motion) * 4px));
-  }
-}
-
 .card-speaker.later {
   visibility: hidden;
 }
 
 .card.flipped .card-speaker.later {
   visibility: visible;
-  animation: fade 0.2s var(--ease) both;
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
 }
 
 .hint {
@@ -803,7 +764,6 @@ select:focus-visible {
   color: var(--muted);
   font-size: 13px;
   text-align: center;
-  transition: opacity 0.15s var(--ease);
 }
 
 .card.flipped .hint {
@@ -815,21 +775,10 @@ select:focus-visible {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   visibility: hidden;
-  opacity: 0;
-  transform: translateY(calc(var(--motion) * 4px));
-  transition:
-    opacity 0.18s var(--ease),
-    transform 0.18s var(--ease),
-    visibility 0s 0.18s;
 }
 
-.grades.on {
+.card.flipped + .grades {
   visibility: visible;
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.18s var(--ease),
-    transform 0.18s var(--ease);
 }
 
 .grade {
@@ -847,9 +796,7 @@ select:focus-visible {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.2;
-  transition:
-    background-color 0.15s var(--ease),
-    transform 0.15s var(--ease);
+  touch-action: manipulation;
 }
 
 .grade small {
@@ -894,7 +841,6 @@ select:focus-visible {
   min-height: 360px;
   padding: 24px 24px 56px;
   text-align: center;
-  animation: fade 0.24s var(--ease) both;
 }
 
 .done-mark {
@@ -1000,7 +946,6 @@ select:focus-visible {
   border-radius: 10px;
   background: none;
   text-align: left;
-  transition: background-color 0.15s var(--ease);
 }
 
 .row-main:hover {
@@ -1068,20 +1013,8 @@ select:focus-visible {
   overscroll-behavior: contain;
 }
 
-.sheet[open] {
-  animation: sheet-up 0.28s var(--ease) both;
-}
-
 .sheet::backdrop {
   background: rgb(17 19 24 / 0.3);
-  animation: fade 0.2s var(--ease) both;
-}
-
-@keyframes sheet-up {
-  from {
-    transform: translateY(calc(var(--motion) * 24px));
-    opacity: 0;
-  }
 }
 
 @media (min-width: 700px) {
@@ -1285,7 +1218,6 @@ select:focus-visible {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' fill='none' stroke='%236a6f78' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l-5.5 5.5'/%3E%3C/svg%3E")
     right 18px center no-repeat;
   color: var(--ink);
-  transition: background-color 0.15s var(--ease);
 }
 
 .row.danger:hover {
@@ -1570,7 +1502,6 @@ select:focus-visible {
 .w {
   border-radius: 6px;
   cursor: pointer;
-  transition: color 0.15s var(--ease);
 }
 
 .w:hover {
@@ -1587,7 +1518,6 @@ select:focus-visible {
   font-size: 0.85em;
   font-weight: 600;
   line-height: 1.45;
-  animation: fade 0.2s var(--ease) both;
 }
 
 /* Word follow: words still to come are grey, the spoken word is blue. */
@@ -1647,9 +1577,6 @@ select:focus-visible {
   border-radius: 50%;
   background: var(--blue);
   color: var(--on-blue);
-  transition:
-    background-color 0.15s var(--ease),
-    transform 0.15s var(--ease);
 }
 
 .play:hover {
@@ -1684,9 +1611,6 @@ select:focus-visible {
   color: var(--ink-2);
   font-size: 15px;
   font-weight: 500;
-  transition:
-    background-color 0.15s var(--ease),
-    color 0.15s var(--ease);
 }
 
 .chip:hover {
@@ -1767,9 +1691,6 @@ select:focus-visible {
   color: var(--on-blue);
   font-size: 19px;
   font-weight: 600;
-  transition:
-    background-color 0.15s var(--ease),
-    transform 0.1s var(--ease);
 }
 
 .mark:hover {
@@ -1822,7 +1743,6 @@ select:focus-visible {
   gap: 6px;
   padding: 4px 8px 4px 2px;
   border-radius: var(--r-ctl);
-  transition: background-color 0.2s var(--ease);
 }
 
 .line.on {
@@ -1910,14 +1830,6 @@ select:focus-visible {
   background: var(--bg);
   box-shadow: var(--shadow-float);
   transform: translateX(-50%);
-  animation: bar-in 0.24s var(--ease) both;
-}
-
-@keyframes bar-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, calc(var(--motion) * 8px));
-  }
 }
 
 .wb-text {
@@ -1959,7 +1871,7 @@ select:focus-visible {
   flex: 1;
 }
 
-body:has(#wordbar:not([hidden])) .views {
+body:has(> #wordbar:not([hidden])) .views {
   padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 150px);
 }
 
@@ -1982,15 +1894,11 @@ body:has(#wordbar:not([hidden])) .views {
   box-shadow: var(--shadow-float);
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, calc(var(--motion) * -8px));
-  transition:
-    opacity 0.2s var(--ease),
-    transform 0.2s var(--ease);
+  transform: translateX(-50%);
 }
 
 .toast.show {
   opacity: 1;
-  transform: translate(-50%, 0);
 }
 
 /* ---------- wide screens: the tab bar becomes a side rail ---------- */
@@ -2026,7 +1934,7 @@ body:has(#wordbar:not([hidden])) .views {
     padding-left: calc(88px + var(--gutter));
   }
 
-  body:has(#v-cards:not([hidden])) .views {
+  .views:has(> #v-cards:not([hidden])) {
     padding-bottom: 24px;
   }
 
@@ -2042,7 +1950,7 @@ body:has(#wordbar:not([hidden])) .views {
   }
 }
 
-/* Reduced motion keeps the fades that show state and drops movement: no rises, presses or slides. */
+/* Nothing animates (content never waits on motion); reduced motion also drops the press scale. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion: 0;
