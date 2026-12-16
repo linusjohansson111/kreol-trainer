@@ -43,13 +43,13 @@ const DEFAULTS: Settings = {
 export class App {
   readonly store = new Store();
   readonly syncer = new Syncer(this.store);
-  readonly player = new ClipPlayer();
   readonly base = import.meta.env.BASE_URL;
   manifest: Manifest | null = null;
   private built = parseDeck(deckRaw);
   private extra = parseGlossary(glossRaw);
   private cardsCache: Card[] | null = null;
   private glossCache: Map<string, string> | null = null;
+  private wordClips: Map<string, string> | null = null;
   readonly glossary = new Glossary(
     () => this.store.all<GlossRecord>("gloss"),
     () => {
@@ -58,15 +58,17 @@ export class App {
     },
   );
 
-  constructor() {
+  constructor(readonly player = new ClipPlayer()) {
     this.store.onChange(() => {
       this.cardsCache = null;
       this.glossCache = null;
+      this.wordClips = null;
     });
   }
 
   async loadAudio(): Promise<void> {
     this.manifest = await loadManifest(this.base);
+    this.wordClips = null;
   }
 
   /** Every visible card in study order. */
@@ -118,15 +120,33 @@ export class App {
     return clipUrl(this.manifest, card, this.base);
   }
 
-  /** The clip of the card whose Kreol matches a subtitle word, if any. */
+  /** The clip of the first card whose Kreol matches a subtitle word, if any. */
   wordClip(word: string): string | null {
-    const n = norm(word);
-    for (const c of this.cards()) {
-      if (norm(c.kr) !== n) continue;
-      const u = this.clip(c);
-      if (u) return u;
+    if (!this.wordClips) {
+      this.wordClips = new Map();
+      for (const c of this.cards()) {
+        const k = norm(c.kr);
+        const u = this.wordClips.has(k) ? null : this.clip(c);
+        if (u) this.wordClips.set(k, u);
+      }
     }
-    return null;
+    return this.wordClips.get(norm(word)) ?? null;
+  }
+
+  /** Decode the clips of the current card and the next 5. */
+  prefetchQueue(queue: string[]): void {
+    this.prefetch(queue.slice(0, 6));
+  }
+
+  /** Decode the clips of cards about to be tapped, so their speakers sound at once. */
+  prefetch(ids: string[]): void {
+    const urls = [];
+    for (const id of ids) {
+      const c = this.card(id);
+      const u = c && this.clip(c);
+      if (u) urls.push(u);
+    }
+    this.player.prefetch(urls);
   }
 
   play(card: Card): boolean {

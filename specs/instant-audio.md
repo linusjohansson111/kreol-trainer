@@ -31,11 +31,11 @@ When I tap a speaker, on a card, a Deck row or a word in Listen, the Kreol word 
 - When more than the cache limit of clips has been decoded, the system shall evict the least recently used (unit test).
 - When a speaker is tapped, the system shall play the clip exactly once, even though `pointerdown` and `click` both fire (unit or Playwright test).
 - When Web Audio is unavailable, the system shall play through the `<audio>` element (unit test).
-- `npm run perf` shall report `tapToAudioMs.card` and `tapToAudioMs.deckRow` ≤ 3 ms at the default CPU ×4. The baseline is 15.5 and 16.9 ms in Chromium; on iPhone the gain is much larger.
+- `npm run perf` shall report `tapToAudioMs.card` and `tapToAudioMs.deckRow` ≤ 1.5 ms at the default CPU ×4 (10×). The baseline is 16.6 and 17.4 ms in Chromium; on iPhone the gain is much larger.
 
 ## Done when
 
-`npm run build && npm run perf` shows tap-to-audio ≤ 3 ms for cards and Deck rows, and a Playwright run confirms a second tap on the same clip makes no `/audio/` request. Put the before/after numbers in the ship summary.
+`npm run build && npm run perf` shows tap-to-audio ≤ 1.5 ms for cards and Deck rows, and a Playwright run confirms a second tap on the same clip makes no `/audio/` request. Put the before/after numbers in the ship summary.
 
 ## Shipping
 

@@ -1,13 +1,24 @@
 import type { App } from "../app";
+import type { Card } from "../deck";
 import { ICON } from "../icons";
 import { dur } from "../scheduler";
 import { esc } from "../text";
-import { $ } from "../ui";
+import { $, $$ } from "../ui";
 import { editCard } from "./editor";
 
 /** The Deck tab: search, filter and edit cards. */
 export class DeckView {
   private root = $("#v-deck");
+  /** Decodes the clips of rows coming into view, so their speakers sound at once. */
+  private near = new IntersectionObserver(
+    (es) => {
+      const ids = [];
+      for (const e of es)
+        if (e.isIntersecting) ids.push(this.rowCard(e.target)?.id ?? "");
+      this.app.prefetch(ids);
+    },
+    { rootMargin: "50% 0px" },
+  );
 
   constructor(
     private app: App,
@@ -30,18 +41,23 @@ export class DeckView {
     $("#d-add").addEventListener("click", () =>
       editCard(this.app, null, () => this.after()),
     );
-    $("#d-list").addEventListener("click", (e) => {
-      const t = e.target as HTMLElement;
-      const row = t.closest<HTMLElement>("[data-id]");
-      if (!row) return;
-      const c = this.app.card(row.dataset.id ?? "");
-      if (!c) return;
-      if (t.closest("[data-say]")) {
-        this.app.play(c);
-        return;
-      }
-      editCard(this.app, c, () => this.after());
+    const list = $("#d-list");
+    this.app.player.speakers(list, "[data-say]", (b) => {
+      const c = this.rowCard(b);
+      if (c) this.app.play(c);
     });
+    list.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      const c = this.rowCard(t);
+      if (c && !t.closest("[data-say]"))
+        editCard(this.app, c, () => this.after());
+    });
+  }
+
+  private rowCard(el: Element): Card | undefined {
+    return this.app.card(
+      el.closest<HTMLElement>("[data-id]")?.dataset.id ?? "",
+    );
   }
 
   private after(): void {
@@ -89,5 +105,7 @@ export class DeckView {
           })
           .join("")
       : '<li class="empty-row">No cards match. Try fewer letters, or add it as a new card.</li>';
+    this.near.disconnect();
+    for (const b of $$("#d-list [data-say]")) this.near.observe(b);
   }
 }

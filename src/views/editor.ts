@@ -49,21 +49,24 @@ export function editCard(
       .replace(/^\/|\/$/g, ""),
     note: $<HTMLInputElement>("#en", body).value.trim(),
   });
+  /** The clip the editor's speaker plays. */
+  let test: string | null = null;
   const audioState = () => {
     const kr = val().kr;
     const el = $("#eaudio", body);
+    test = card && kr ? app.clip({ ...card, kr }) : null;
     if (!card || !kr) {
       el.innerHTML = `${ICON.speakerOff}<span>Audio is generated for new cards in the next batch.</span>`;
       return;
     }
-    const url = app.clip({ ...card, kr });
-    el.innerHTML = url
+    el.innerHTML = test
       ? `<button type="button" class="speaker small" id="etest" aria-label="Play ${esc(kr)}">${ICON.speaker}</button><span>Audio ready</span>`
       : `${ICON.speakerOff}<span>Audio pending${kr !== card.kr ? " for the new spelling" : ""}</span>`;
-    el.querySelector("#etest")?.addEventListener("click", () => {
-      if (url) app.player.play(url);
-    });
+    if (test) app.player.prefetch([test]);
   };
+  app.player.speakers($("#eaudio", body), "#etest", () => {
+    if (test) app.player.play(test);
+  });
   audioState();
   $("#ek", body).addEventListener("input", audioState);
 

@@ -32,6 +32,7 @@ export class CardsView {
       <div class="meter" aria-hidden="true"><i id="c-meter"></i></div>
       <div class="stage-card" id="c-box"></div>`;
     this.root.addEventListener("click", (e) => this.onClick(e));
+    this.app.player.speakers(this.root, "[data-say]", () => this.say());
     this.root.addEventListener("change", (e) => {
       const t = e.target as HTMLSelectElement;
       if (t.id === "c-dir") {
@@ -113,6 +114,7 @@ export class CardsView {
     }
     this.cur = cur;
     this.flipped = false;
+    this.app.prefetchQueue(this.queue);
     box.innerHTML = this.cardHTML(cur);
     if (autoplay && this.app.settings().dir === "kr") this.autoplay();
   }
@@ -228,10 +230,9 @@ export class CardsView {
   private onClick(e: MouseEvent): void {
     const t = (e.target as HTMLElement).closest<HTMLElement>("button,#fc");
     if (!t) return;
-    if (t.matches("[data-say]")) {
-      e.stopPropagation();
-      this.say();
-    } else if (t.id === "fc") this.flip();
+    // Speakers play through player.speakers.
+    if (t.matches("[data-say]")) e.stopPropagation();
+    else if (t.id === "fc") this.flip();
     else if (t.dataset.g) this.grade(Number(t.dataset.g) as Grade);
     else if (t.id === "c-more") {
       this.app.setDayN(this.app.dayN() - 10);

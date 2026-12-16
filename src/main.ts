@@ -10,6 +10,7 @@ const VIEWS = ["cards", "listen", "deck", "settings"] as const;
 type View = (typeof VIEWS)[number];
 
 const app = new App();
+app.player.unlockOn(document);
 initSheet();
 let view: View | "" = "";
 

@@ -348,6 +348,16 @@ export class ListenView {
       .join("");
   }
 
+  /** Decode the clips of a line's words, so the word bar's speaker sounds at once. */
+  private prefetchWords(i: number): void {
+    const urls = [];
+    for (const t of this.tokOf(i)) {
+      const u = t.w ? this.app.wordClip(t.t) : null;
+      if (u) urls.push(u);
+    }
+    this.app.player.prefetch(urls);
+  }
+
   private wordShown(w: string): string {
     return this.app.glossary.meaning(w) || "?";
   }
@@ -453,7 +463,10 @@ export class ListenView {
         return;
       }
       this.lineIdx = i;
-      if (i >= 0) this.stopAt = this.end(i);
+      if (i >= 0) {
+        this.stopAt = this.end(i);
+        this.prefetchWords(i);
+      }
       this.renderStage();
       this.markTrans();
     }
@@ -918,6 +931,10 @@ export class ListenView {
       const w = (e.target as HTMLElement).closest<HTMLElement>(".w");
       if (w?.dataset.k) this.toggleWord(w.dataset.k);
     });
+    this.app.player.speakers($("#wordbar"), "[data-bsay]", () => {
+      const u = this.bar && this.app.wordClip(this.bar.w);
+      if (u) this.app.player.play(u);
+    });
     $("#wordbar").addEventListener("click", (e) => {
       if (!this.bar) return;
       const t = e.target as HTMLElement;
@@ -926,11 +943,7 @@ export class ListenView {
         this.hideBar();
         return;
       }
-      if (t.closest("[data-bsay]")) {
-        const u = this.app.wordClip(w);
-        if (u) this.app.player.play(u);
-        return;
-      }
+      if (t.closest("[data-bsay]")) return;
       if (t.closest("[data-badd]")) {
         editCard(this.app, null, this.cardsChanged, {
           kr: norm(w),
