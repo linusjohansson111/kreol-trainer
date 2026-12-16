@@ -78,7 +78,7 @@ describe.skipIf(!hasBrowser)("in the browser", () => {
     const page = await ctx.newPage();
     await page.goto(url);
     await page.waitForSelector("#c-box .card");
-    expect(await page.locator("#c-box [data-say]").getAttribute("class")).toBe(
+    expect(await page.locator("#fc [data-say]").getAttribute("class")).toBe(
       "speaker",
     );
     expect(asked).toEqual([]);
@@ -102,7 +102,7 @@ describe.skipIf(!hasBrowser)("in the browser", () => {
     await ctx.setOffline(true);
     await page.reload();
     await page.waitForSelector("#c-box .card");
-    expect(await page.locator("#c-box [data-say]").getAttribute("class")).toBe(
+    expect(await page.locator("#fc [data-say]").getAttribute("class")).toBe(
       "speaker",
     );
     await page.locator('.tabbar a[data-tab="deck"]').tap();
