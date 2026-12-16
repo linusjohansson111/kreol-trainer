@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Kreol Morisien trainer</title>
+  <!-- App icon source. The PNG icons are generated from this file at build time (vite.config.ts).
+       Full bleed with the page inside the maskable safe zone (a circle of radius 205 at the centre).
+       Colours from DESIGN.md: blue ink cover, white sheet, Seyès rule, red margin, ink. -->
+  <rect width="512" height="512" fill="#2b3fae"/>
+  <g transform="translate(256 256) scale(1.08) translate(-256 -256)">
+  <rect x="142" y="110" width="228" height="292" rx="18" fill="#ffffff"/>
+  <g stroke="#6276ce" stroke-opacity="0.45" stroke-width="5">
+    <path d="M142 190h228M142 254h228M142 318h228"/>
+  </g>
+  <path d="M190 110v292" stroke="#c92f2a" stroke-opacity="0.7" stroke-width="5"/>
+  <path d="M212 254c10-30 20-44 28-44s8 18 4 44c8-26 18-40 26-40s9 16 5 40c8-24 17-36 25-36s10 14 8 36" fill="none" stroke="#1a1f4d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
