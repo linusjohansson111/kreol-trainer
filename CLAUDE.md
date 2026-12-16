@@ -25,4 +25,4 @@ The original single-file app and its notes (`handoff/README.md`). It's reference
 - The French Web Speech voice and the "say-as" respellings from the handoff are intentionally dropped.
 - The Claude features in the handoff (`window.claude.use`: sample, tts, db, assets) are intentionally dropped.
 - iOS Safari is the target: test audio playback, safe areas and standalone (home-screen) mode with iPhone in mind.
-- Every push to `main` deploys to Pages (`.github/workflows/pages.yml`). The service worker (`src/sw.ts`, typechecked by `tsconfig.sw.json`) precaches every built file, clips included, and answers clip range requests itself; a new deploy shows on the app's next launch. App icons are generated at build time from `public/icon.svg`.
+- Every push to `main` deploys to Pages (`.github/workflows/pages.yml`). The service worker (`src/sw.ts`, typechecked by `tsconfig.sw.json`) precaches every built file, clips included, and answers clip range requests itself. A new deploy installs in the background (checked on launch and on resume) and shows on the launch after that, with no reload. App icons are generated at build time from `public/icon.svg`.

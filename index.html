@@ -11,6 +11,17 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Kreol" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // iOS often resumes the home-screen app without reloading it, so also look for a new
+      // version on resume. It installs in the background and shows on the next launch.
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible" || !navigator.serviceWorker) return;
+        navigator.serviceWorker
+          .getRegistration()
+          .then((r) => r?.update())
+          .catch(() => {});
+      });
+    </script>
   </head>
   <body>
     <div class="shell">

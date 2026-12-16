@@ -1,3 +1,4 @@
+/// <reference lib="webworker" />
 // The service worker: the app shell, data and every card clip come from the precache, so the
 // app works offline. Only same-origin requests are handled: gist sync (api.github.com) goes
 // straight to the network, and IndexedDB (recordings) is never touched.
@@ -16,8 +17,9 @@ declare const self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: (PrecacheEntry | string)[];
 };
 
-// A new version takes over once it's installed. Open pages keep the code they loaded,
-// so the user sees it on the next launch, without a prompt or a reload.
+// A new version takes over once it has installed in the background (the browser checks on
+// launch, index.html also on resume). Open pages keep the code they loaded, so the user
+// sees it on the launch after that, without a prompt or a reload.
 self.skipWaiting();
 clientsClaim();
 

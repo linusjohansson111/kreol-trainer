@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One deploy at a time; a newer push waits rather than cancelling one mid-deploy.
 concurrency:
@@ -36,9 +34,13 @@ jobs:
         with:
           path: dist
 
+  # Only the deploy job can publish: the build runs npm install scripts and third-party actions.
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
