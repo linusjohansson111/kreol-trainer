@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!handoff"]
+    "includes": ["**", "!handoff", "!DESIGN.md"]
   },
   "formatter": {
     "enabled": true,

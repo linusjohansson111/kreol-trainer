@@ -17,7 +17,6 @@ import {
 import { esc, norm, type Token, tokenize } from "../text";
 import { $, $$, closeSheet, openSheet, toast, typing } from "../ui";
 import { editCard } from "./editor";
-import { alignRuling } from "./ruling";
 
 /** A `clips` record: a recording's transcript and timings (the media file stays on the device). */
 interface Clip {
@@ -58,7 +57,7 @@ export class ListenView {
           <button type="button" class="btn primary small" id="l-add">${ICON.plus}<span>Add recording</span></button>
         </header>
         <ul class="clip-list" id="l-list"></ul>
-        <div class="guide margined" id="l-empty">
+        <div class="guide" id="l-empty">
           <h2>Bring in native speakers</h2>
           <p>The player works with any audio or video file of Mauritian speech, plus its Kreol transcript.</p>
           <ol>
@@ -82,7 +81,7 @@ export class ListenView {
           <p><b>The media file isn't on this device.</b> The transcript is saved. Choose the same file again to play it.</p>
           <label class="btn small file-btn">${ICON.file}<span>Choose file</span><input type="file" id="l-refile" accept="audio/*,video/*"></label>
         </div>
-        <div class="stage ruled" id="l-stage" aria-live="polite"></div>
+        <div class="stage" id="l-stage" aria-live="polite"></div>
         <div class="seek">
           <span id="l-cur">0:00</span>
           <input type="range" id="l-seek" min="0" max="1000" value="0" aria-label="Position">
@@ -384,7 +383,6 @@ export class ListenView {
       return;
     }
     st.innerHTML = `<p lang="mfe">${this.wordsHTML(this.lineIdx)}</p>`;
-    alignRuling(st, st.querySelector("p"));
     const els = $$(".w", st);
     const ts = this.tokOf(this.lineIdx).filter((t) => t.w);
     const tot = ts.reduce((a, t) => a + t.t.length + 1, 0);
@@ -621,7 +619,7 @@ export class ListenView {
       <div class="wb-actions">
         ${clip ? `<button type="button" class="speaker small" data-bsay aria-label="Play ${esc(w)}">${ICON.speaker}</button>` : ""}
         <button type="button" class="btn small" data-bedit>${m ? "Edit" : "Add meaning"}</button>
-        ${m ? '<button type="button" class="btn small" data-badd>+ Card</button>' : ""}
+        ${m ? `<button type="button" class="btn small" data-badd aria-label="+ Card">${ICON.plus}<span>Card</span></button>` : ""}
         <button type="button" class="icon-btn" data-bx aria-label="Close">${ICON.close}</button>
       </div>`;
     el.hidden = false;
@@ -763,9 +761,9 @@ export class ListenView {
         .map(
           (r, i) => `<li class="edit-line" data-i="${i}">
             <div class="time-edit">
-              <button type="button" class="icon-btn" data-n="-0.25" aria-label="Earlier">−</button>
+              <button type="button" class="icon-btn" data-n="-0.25" aria-label="Earlier">${ICON.minus}</button>
               <input class="et" value="${esc(r.t)}" aria-label="Start time" placeholder="m:ss.s">
-              <button type="button" class="icon-btn" data-n="0.25" aria-label="Later">+</button>
+              <button type="button" class="icon-btn" data-n="0.25" aria-label="Later">${ICON.plus}</button>
               <button type="button" class="btn small" data-now>Now</button>
               <button type="button" class="icon-btn" data-x aria-label="Delete line">${ICON.trash}</button>
             </div>

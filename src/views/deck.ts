@@ -4,7 +4,6 @@ import { dur } from "../scheduler";
 import { esc } from "../text";
 import { $ } from "../ui";
 import { editCard } from "./editor";
-import { groupKey } from "./groups";
 
 /** The Deck tab: search, filter and edit cards. */
 export class DeckView {
@@ -81,7 +80,6 @@ export class DeckView {
             const audio = this.app.clip(c);
             return `<li class="word-row" data-id="${esc(c.id)}">
               <button type="button" class="row-main" aria-label="Edit ${esc(c.kr)}">
-                <i class="cover" data-g="${groupKey(c.group)}"></i>
                 <span class="row-kr" lang="mfe">${esc(c.kr)}</span>
                 <span class="row-en">${esc(c.en)}</span>
                 <span class="row-st${!s ? " is-new" : s.due <= now ? " is-due" : ""}">${esc(st)}</span>

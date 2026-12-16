@@ -12,8 +12,6 @@ import {
 } from "../scheduler";
 import { esc } from "../text";
 import { $, toast, typing } from "../ui";
-import { groupKey } from "./groups";
-import { alignRuling } from "./ruling";
 
 /** The Cards tab: one study session over the queue. */
 export class CardsView {
@@ -29,6 +27,7 @@ export class CardsView {
     private visible: () => boolean,
   ) {
     this.root.innerHTML = `
+      <h1 class="sr">Cards</h1>
       <header class="session" id="c-session"></header>
       <div class="meter" aria-hidden="true"><i id="c-meter"></i></div>
       <div class="stage-card" id="c-box"></div>`;
@@ -41,21 +40,12 @@ export class CardsView {
       }
     });
     document.addEventListener("keydown", (e) => this.onKey(e));
-    let t: ReturnType<typeof setTimeout> | undefined;
-    addEventListener("resize", () => {
-      clearTimeout(t);
-      t = setTimeout(() => this.align(), 120);
-    });
-    void document.fonts?.ready.then(() => this.align());
   }
 
   /** Called when the tab is shown. */
   show(): void {
     if (!this.cur || this.stale) this.rebuild(true);
-    else {
-      this.renderSession();
-      this.align();
-    }
+    else this.renderSession();
   }
 
   /** The deck or settings changed: rebuild unless a card is turned over (or when forced). */
@@ -93,6 +83,7 @@ export class CardsView {
     $("#c-session").innerHTML = `
       <p class="counts"><span><b>${this.queue.length}</b> left</span><span><b>${due}</b> due</span><span><b>${fresh}</b> new</span></p>
       <label class="dir-pick"><span class="sr">Card direction</span>
+        <span class="dir-now" aria-hidden="true">${dir === "kr" ? "Kreol → English" : "English → Kreol"}</span>
         <select id="c-dir">
           <option value="kr"${dir === "kr" ? " selected" : ""}>Kreol → English</option>
           <option value="en"${dir === "en" ? " selected" : ""}>English → Kreol</option>
@@ -123,7 +114,6 @@ export class CardsView {
     this.cur = cur;
     this.flipped = false;
     box.innerHTML = this.cardHTML(cur);
-    this.align();
     if (autoplay && this.app.settings().dir === "kr") this.autoplay();
   }
 
@@ -133,15 +123,15 @@ export class CardsView {
     const isNew = !srs;
     const now = Date.now();
     const speaker = this.speakerHTML(c);
-    const krLine = `<p class="kr" lang="mfe">${esc(c.kr)}</p>`;
+    const krLine = `<p class="kr${c.kr.length > 12 ? " long" : ""}" lang="mfe">${esc(c.kr)}</p>`;
     const front = kr ? `${krLine}` : `<p class="prompt">${esc(c.en)}</p>`;
     const answer = kr
       ? `${c.ipa ? `<p class="ipa">/${esc(c.ipa)}/</p>` : ""}<p class="en">${esc(c.en)}</p>${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}`
       : `${krLine}${c.ipa ? `<p class="ipa">/${esc(c.ipa)}/</p>` : ""}${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}`;
     return `
-      <article class="card ruled" id="fc" tabindex="0" role="button" aria-label="Show the answer" data-dir="${kr ? "kr" : "en"}">
+      <article class="card" id="fc" tabindex="0" role="button" aria-label="Show the answer" data-dir="${kr ? "kr" : "en"}">
         <div class="card-top">
-          <span class="tag"><i class="cover" data-g="${groupKey(c.group)}"></i>${esc(c.group)}${isNew ? " · new" : ""}</span>
+          <span class="tag">${esc(c.group)}${isNew ? '<span class="tag-new">New</span>' : ""}</span>
           <span class="card-speaker${kr ? "" : " later"}">${speaker}</span>
         </div>
         <div class="card-face">
@@ -185,23 +175,13 @@ export class CardsView {
       ? `${unseen.toLocaleString("en")} new cards are still waiting.`
       : "";
     return `
-      <div class="done margined">
+      <div class="done">
+        <span class="done-mark">${ICON.check}</span>
         <h2>Bravo! All done for now</h2>
         <p>${nx} ${left}</p>
         <p class="learned">${learned.toLocaleString("en")} of ${cards.length.toLocaleString("en")} learned</p>
         ${unseen ? '<button type="button" class="btn primary" id="c-more">Learn 10 more new cards</button>' : ""}
       </div>`;
-  }
-
-  /** Puts the card's lines of text onto the ruling. */
-  align(): void {
-    const fc = document.querySelector<HTMLElement>("#fc");
-    if (!fc) return;
-    alignRuling(
-      fc,
-      fc.querySelector<HTMLElement>(".card-face > .kr, .card-face > .prompt"),
-      fc.querySelectorAll<HTMLElement>(".answer > *"),
-    );
   }
 
   private flip(): void {

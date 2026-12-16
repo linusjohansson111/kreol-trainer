@@ -34,7 +34,7 @@ export function editCard(
     <p class="form-error" id="eerr" hidden>Write the Kreol first.</p>
     <div class="sheet-actions">
       ${edited ? '<button type="button" class="btn" id="ereset">Undo my edits</button>' : ""}
-      ${!isNew ? `<button type="button" class="btn danger" id="edel">${card?.builtin ? "Hide card" : "Delete card"}</button>` : ""}
+      ${!isNew ? `<button type="button" class="btn danger" id="edel">${ICON.trash}<span>${card?.builtin ? "Hide card" : "Delete card"}</span></button>` : ""}
       <span class="spacer"></span>
       <button type="button" class="btn" data-close>Cancel</button>
       <button type="button" class="btn primary" id="esave">Save</button>

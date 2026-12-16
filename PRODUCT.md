@@ -35,7 +35,9 @@ Built for one language that general apps don't cover. Card audio is generated ah
 ## Brand Commitments
 
 - Name: "Kreol Morisien trainer".
-- Mood from the spec: calm, focused study. iPhone-native, bottom tab bar (Cards, Listen, Deck), light and dark.
+- Mood: calm, focused study. Clean, minimal, modern and bright, like a well-made native iPhone app; bottom tab bar (Cards, Listen, Deck).
+- Light only: the app stays bright even when the device is in dark mode. System font only, no web fonts.
+- Never the exercise-book look (ruled paper, serif or handwritten type, red-pen marks, notebook covers): the owner saw it and hated it (2026-12-16).
 - About must credit the voice: Meta MMS-TTS (`facebook/mms-tts-mfe`), CC-BY-NC 4.0.
 
 ## Evidence on Hand
