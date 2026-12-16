@@ -70,17 +70,24 @@ def drop_stale(state: dict, index: dict) -> list[str]:
     return stale
 
 
-def finish(folder: Path, index: dict, state: dict, item_id: str) -> None:
-    """Writes a completed recording's lines file and marks it machine-draft in the index."""
+def finish(folder: Path, state: dict, item_id: str) -> bool:
+    """Writes a completed recording's lines file and marks it machine-draft in index.json, as
+    it is on disk now (a replayed push may have changed it). False, writing no lines, when the
+    recording was removed or got a transcript meanwhile."""
     partial = state["partial"].pop(item_id)
+    index = load_index(folder)
     name = lines_name(item_id)
-    write_json(folder / name, {"lines": partial["lines"]})
-    for item in index["items"]:
-        if item["id"] == item_id:
-            item["transcript"] = name
-            item["transcriptKind"] = MACHINE
-    write_json(folder / INDEX, index)
+    done = bool(apply_transcripts(index, {item_id: name}))
+    if done:
+        write_json(folder / name, {"lines": partial["lines"]})
+        write_json(folder / INDEX, index)
     write_json(folder / STATE, state)
+    return done
+
+
+def still_needed(folder: Path, item_id: str) -> bool:
+    """Whether index.json on disk still lists the recording without a transcript."""
+    return any(it["id"] == item_id and needs_transcript(it) for it in load_index(folder)["items"])
 
 
 def apply_transcripts(remote: dict, ours: dict[str, str]) -> list[str]:

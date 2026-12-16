@@ -95,6 +95,10 @@ def run(
             report.out_of_time = True
             break
         item_id = item["id"]
+        if not lib.still_needed(folder, item_id):  # a replayed push brought in another change
+            state["partial"].pop(item_id, None)
+            log(f"{item_id}: no longer needs a transcript; skipped")
+            continue
         partial = state["partial"].setdefault(item_id, {"doneUntilSec": 0.0, "lines": []})
         report.started[item_id] = partial["doneUntilSec"]
         log(f"{item_id}: starting at {partial['doneUntilSec']:.1f} s")
@@ -112,7 +116,9 @@ def run(
             report.out_of_time = True
             break
         n = len(partial["lines"])
-        lib.finish(folder, index, state, item_id)
+        if not lib.finish(folder, state, item_id):
+            log(f"{item_id}: removed or transcribed elsewhere meanwhile; ours dropped")
+            continue
         report.completed.append(item_id)
         log(f"{item_id}: complete, {n} lines")
         if checkpoint:

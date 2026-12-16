@@ -54,7 +54,8 @@ def test_finishing_writes_the_lines_file_and_marks_the_item(tmp_path):
     index = {"version": 1, "items": [item("a", "2026-12-01"), item("b", "2026-12-02")]}
     lines = [{"t0": 0.5, "t1": 2.0, "text": "bonzour"}]
     state = {"partial": {"a": {"doneUntilSec": 60, "lines": lines}}}
-    lib.finish(tmp_path, index, state, "a")
+    lib.write_json(tmp_path / lib.INDEX, index)
+    assert lib.finish(tmp_path, state, "a")
     assert lib.read_json(tmp_path / "a.lines.json", {}) == {"lines": lines}
     saved = lib.load_index(tmp_path)["items"]
     assert saved[0]["transcript"] == "a.lines.json" and saved[0]["transcriptKind"] == "machine-draft"
@@ -67,3 +68,13 @@ def test_our_transcripts_never_replace_another_writers():
     applied = lib.apply_transcripts(remote, {"a": "a.lines.json", "b": "b.lines.json", "gone": "x"})
     assert applied == ["a"]
     assert remote["items"][1]["transcriptKind"] == "human"
+
+
+def test_finishing_merges_into_the_index_on_disk_and_never_replaces_a_transcript(tmp_path):
+    lib.write_json(tmp_path / lib.INDEX, {"items": [item("a", "1", "human", "a.lines.json"), item("b", "2")]})
+    state = {"partial": {"a": {"lines": []}, "gone": {"lines": []}}}
+    assert lib.finish(tmp_path, state, "a") is False
+    assert lib.finish(tmp_path, state, "gone") is False
+    assert not (tmp_path / "a.lines.json").exists()
+    assert [it["transcriptKind"] for it in lib.load_index(tmp_path)["items"]] == ["human", None]
+    assert state["partial"] == {}

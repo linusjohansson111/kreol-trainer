@@ -60,8 +60,8 @@ def other_writer(bare, tmp_path, change):
 
 
 def our_transcript(clone, item_id):
-    index, state = lib.load_index(clone.path), {"partial": {item_id: {"lines": [{"t0": 0, "t1": 1, "text": "x"}]}}}
-    lib.finish(clone.path, index, state, item_id)
+    state = {"partial": {item_id: {"lines": [{"t0": 0, "t1": 1, "text": "x"}]}}}
+    lib.finish(clone.path, state, item_id)
 
 
 def remote_file(bare, name):

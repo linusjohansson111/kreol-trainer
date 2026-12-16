@@ -128,3 +128,28 @@ def test_checkpoints_after_each_recording_and_at_the_end(tmp_path):
     run(folder, FakeEngine(clock, {"a.m4a": 5, "b.m4a": 5}), 100, clock, checkpoint=saved.append)
     assert saved == ["Machine-draft transcript: a", "Machine-draft transcript: b",
                      "Transcription progress"]  # fmt: skip
+
+
+def test_changes_brought_in_by_a_replayed_push_are_kept(tmp_path):
+    """After the first recording's push is replayed, index.json on disk has another writer's
+    changes: later recordings must merge into it, not write the run's old copy back."""
+    folder = library(tmp_path, [item("a", "2026-04-01"), item("b", "2026-03-01"),
+                                item("x", "2026-02-01"), item("c", "2026-01-01")])  # fmt: skip
+    clock = Clock()
+    engine = FakeEngine(clock, {f"{i}.m4a": 5 for i in "abxc"})
+
+    def checkpoint(message):
+        if message.endswith(": a"):  # the replay brought these in
+            index = lib.load_index(folder)
+            index["items"] = [it for it in index["items"] if it["id"] != "x"]
+            index["items"][1].update(transcript="b.lines.json", transcriptKind="human")
+            index["items"].append(item("y", "2025-01-01"))
+            lib.write_json(folder / lib.INDEX, index)
+
+    report = run(folder, engine, 100, clock, checkpoint=checkpoint)
+    assert report.completed == ["a", "c"]
+    by_id = {it["id"]: it for it in lib.load_index(folder)["items"]}
+    assert sorted(by_id) == ["a", "b", "c", "y"]  # x stays removed, y stays added
+    assert by_id["b"]["transcriptKind"] == "human"
+    assert not (folder / "b.lines.json").exists()
+    assert by_id["c"]["transcriptKind"] == "machine-draft"
