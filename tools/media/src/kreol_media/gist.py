@@ -163,10 +163,15 @@ class Gist:
 
 
 def add_item(item: dict, audio: Path) -> Callable[[Path], None]:
+    """Uploads the item and its audio. An item with the same id is replaced, its old files
+    (draft, transcript) deleted."""
+
     def apply(clone: Path) -> None:
-        shutil.copyfile(audio, clone / item["audio"])
         doc = ix.load(clone / ix.INDEX)
-        ix.upsert(doc, item)
+        if old := ix.upsert(doc, item):
+            for name in ix.files_of(old):
+                (clone / name).unlink(missing_ok=True)
+        shutil.copyfile(audio, clone / item["audio"])
         ix.save(doc, clone / ix.INDEX)
 
     return apply

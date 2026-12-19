@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 INDEX = "index.json"
-SAFE_NAME = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 
 def empty() -> dict:
@@ -79,19 +79,16 @@ def rejected(item: dict) -> dict:
     return new
 
 
-def upsert(doc: dict, item: dict) -> None:
-    """Replaces the item with the same id in place (keeping its transcript and any fields this
-    tool doesn't write), or appends it."""
+def upsert(doc: dict, item: dict) -> dict | None:
+    """Replaces the item with the same id in place, or appends it, and returns the replaced item.
+    Nothing of the old item is kept: new audio makes its status, draft and transcript wrong."""
     items = doc["items"]
     for i, old in enumerate(items):
         if isinstance(old, dict) and old.get("id") == item["id"]:
-            new = {**old, **item}
-            if old.get("transcript"):
-                new["transcript"] = old["transcript"]
-                new["transcriptKind"] = old.get("transcriptKind")
-            items[i] = new
-            return
+            items[i] = item
+            return old
     items.append(item)
+    return None
 
 
 def remove(doc: dict, ids: set[str]) -> list[dict]:
@@ -118,11 +115,14 @@ def audio_bytes(item: object) -> int:
 
 def prune_selection(items: list, budget: int, source: str = "allo-maurice") -> list[str]:
     """Ids of the oldest items from `source` (by date, then id), whatever their status, to remove
-    so that all the audio in the gist, every item's, fits in `budget` bytes."""
+    so that all the audio in the gist, every item's, fits in `budget` bytes. None when even
+    removing all of them wouldn't be enough."""
     mine = [it for it in items if isinstance(it, dict) and it.get("source") == source
             and isinstance(it.get("id"), str)]  # fmt: skip
     mine.sort(key=lambda it: (str(it.get("date", "")), it["id"]))
     total = sum(audio_bytes(it) for it in items)
+    if total - sum(audio_bytes(it) for it in mine) > budget:
+        return []  # removing them all wouldn't be enough: keep them
     gone = []
     for it in mine:
         if total <= budget:

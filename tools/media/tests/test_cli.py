@@ -12,6 +12,7 @@ import pytest
 from kreol_media import added, cli, record
 from kreol_media import index as ix
 from kreol_media.audio import ENCODE, FFMPEG, RATE, probe
+from kreol_media.gist import Gist
 
 needs_ffmpeg = pytest.mark.skipif(
     not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="ffmpeg not installed"
@@ -35,6 +36,9 @@ class FakeGitHub:
         git("clone", "-q", str(self.remote), str(cli.data_dir() / "gist"))
 
     def commit(self, files: dict[str, str | bytes | Path], message: str) -> None:
+        if git("--git-dir", str(self.remote), "branch", "--list", "main").strip():
+            git("fetch", "-q", "origin", cwd=self.seed)  # kreol-media may have squashed meanwhile
+            git("reset", "-q", "--hard", "origin/main", cwd=self.seed)
         for name, content in files.items():
             if isinstance(content, Path):
                 shutil.copyfile(content, self.seed / name)
@@ -45,7 +49,6 @@ class FakeGitHub:
         git("add", "-A", cwd=self.seed)
         git("commit", "-q", "-m", message, cwd=self.seed)
         git("push", "-q", "origin", "HEAD:main", cwd=self.seed)
-        git("pull", "-q", "--rebase", cwd=self.seed)
 
     def files(self) -> list[str]:
         return sorted(git("--git-dir", str(self.remote), "ls-tree", "--name-only", "main").split())
@@ -155,6 +158,10 @@ def test_publish_cuts_the_audio_to_the_kept_lines_and_squashes(github, tmp_path)
     assert loudness(samples, 2.1, 2.5) < 50  # the pause
     assert loudness(samples, 0.5, 1.5) > 1000 and loudness(samples, 3.0, 5.5) > 1000
 
+    github.commit({"other.txt": "x"}, "Someone else pushed")
+    cli.publish(ID)  # a rerun, as after a failed squash, only squashes
+    assert github.commits() == 1 and github.index()["items"] == [item]
+
 
 @needs_ffmpeg
 def test_publish_with_nothing_kept_rejects_the_item_and_removes_its_audio(github, tmp_path):
@@ -219,8 +226,28 @@ def test_record_defaults_to_the_one_hour_show(monkeypatch):
     monkeypatch.setattr(cli, "record_allo_maurice", lambda *a: calls.append(a))
     cli.main(["record-allo-maurice"])
     cli.main(["record-allo-maurice", "--duration", "10"])
-    cli.main(["record-allo-maurice", "--test", "--duration", "10", "--keep"])
+    cli.main(["record-allo-maurice", "--test", "--keep"])
+    cli.main(["record-allo-maurice", "--test", "--duration", "30"])
     assert record.SHOW_SECONDS == 3600
-    assert calls == [(3600, False, False), (10, False, False), (10, True, True)]
+    assert calls == [(3600, False, False), (10, False, False), (10, True, True), (30, True, False)]
     with pytest.raises(SystemExit):
         cli.main(["record-allo-maurice", "--keep"])
+
+
+def sized(item_id, size, source="allo-maurice"):
+    return {**ix.make_item(item_id, item_id, source, item_id[-10:], 1.0, size, "C")}
+
+
+def test_make_room_rotates_then_refuses_an_upload_that_wont_fit(github, tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "GIST_BUDGET", 100)
+    monkeypatch.setattr(cli, "GIST_LIMIT", 120)
+    items = [sized("sc-2000-01-01", 50, "soundcloud"), sized("allo-2026-12-01", 30), sized("allo-2026-12-02", 30)]
+    github.commit({ix.INDEX: ix.dumps({"version": 1, "items": items})}, "Items")
+    upload = tmp_path / "new.m4a"
+    cli.make_room(Gist(cli.data_dir()), 40, upload)  # 110 MB > min(100, 120 - 40): drop the oldest
+    assert ix.item_ids(github.index()) == {"sc-2000-01-01", "allo-2026-12-02"}
+    with pytest.raises(SystemExit, match="no room in the gist"):  # removing all wouldn't do: keep them
+        cli.make_room(Gist(cli.data_dir()), 80, upload)
+    assert ix.item_ids(github.index()) == {"sc-2000-01-01", "allo-2026-12-02"}
+    with pytest.raises(SystemExit, match="no room"):  # a test upload doesn't rotate
+        cli.make_room(Gist(cli.data_dir()), 41, upload, rotate=False)

@@ -33,9 +33,12 @@ from .gist import Gist, add_item, apply_review, remove_items
 
 log = logging.getLogger("kreol_media")
 MAURITIUS = ZoneInfo("Indian/Mauritius")
-# The gist refuses pushes once it's over its size quota (about 100 MB). Rotation keeps its audio
-# under this, so a new hour (about 11 MB) still fits.
+# The gist refuses every push once it's over its size quota (about 100 MB), even removals.
+# Rotation keeps its audio under GIST_BUDGET, so a new hour (about 11 MB) still fits, and no upload
+# may take it past GIST_LIMIT.
 GIST_BUDGET = 80 * 1000 * 1000
+GIST_LIMIT = 95 * 1000 * 1000
+TEST_SECONDS = 10
 SQUASH_MESSAGE = "Kreol trainer media"
 
 
@@ -121,8 +124,10 @@ def record_allo_maurice(duration: float, test: bool = False, keep: bool = False)
     title = f"Allô Maurice, {start:%-d %B %Y}" + (" (test recording)" if test else "")
     item = ix.make_item(item_id, title, "allo-maurice", date, got, out.stat().st_size,
                         record.CREDIT)  # fmt: skip
-    if not test:
-        prune(gist)
+    if not test and item_id in ix.item_ids(gist.index()):  # in case the first read failed
+        raise SystemExit(f"{item_id} is already in the gist: not replacing it; the recording "
+                         f"is at {out}")  # fmt: skip
+    make_room(gist, item["bytes"], out, rotate=not test)
     gist.publish(add_item(item, out), f"Add {item_id}")
     log.info("uploaded %s (%.0f s, %d bytes)", item_id, got, item["bytes"])
     if test:
@@ -136,15 +141,32 @@ def record_allo_maurice(duration: float, test: bool = False, keep: bool = False)
     shutil.rmtree(work, ignore_errors=True)
 
 
-def prune(gist: Gist) -> None:
-    """Before an upload: removes the oldest Allô Maurice recordings until all the gist's audio
-    is under GIST_BUDGET, so the upload fits even if the gist got too full meanwhile."""
-    old = set(ix.prune_selection(gist.index()["items"], GIST_BUDGET))
+def prune(gist: Gist, incoming: int) -> None:
+    """Removes the oldest Allô Maurice recordings until all the gist's audio is under
+    GIST_BUDGET, and under GIST_LIMIT with the incoming upload."""
+    budget = min(GIST_BUDGET, GIST_LIMIT - incoming)
+    old = set(ix.prune_selection(gist.index()["items"], budget))
     if not old:
         return
     gist.publish(remove_items(old), f"Keep the gist's audio under {GIST_BUDGET // 10**6} MB")
     gist.squash(SQUASH_MESSAGE)
     log.info("pruned %s", ", ".join(sorted(old)))
+
+
+def make_room(gist: Gist, incoming: int, upload: Path, rotate: bool = True) -> None:
+    """Before an upload: rotates (unless not `rotate`), then refuses the upload if it would take
+    the gist past GIST_LIMIT, where GitHub's quota would block every later push. A failed
+    rotation is logged, and the upload still goes ahead if it fits."""
+    if rotate:
+        try:
+            prune(gist, incoming)
+        except Exception as e:  # noqa: BLE001 - the upload may still fit; don't lose it
+            log.error("rotation failed (%s); uploading if it still fits", e)
+    total = sum(ix.audio_bytes(it) for it in gist.index()["items"])
+    if total + incoming > GIST_LIMIT:
+        raise SystemExit(f"no room in the gist: {total / 1e6:.1f} MB + {incoming / 1e6:.1f} MB would "
+                         f"pass {GIST_LIMIT / 1e6:.0f} MB, near GitHub's quota. Not uploaded: "
+                         f"{upload}")  # fmt: skip
 
 
 def add(source: str, title: str | None) -> None:
@@ -170,7 +192,7 @@ def add(source: str, title: str | None) -> None:
     transcode([got], out)
     duration = check_library_file(out)
     item = ix.make_item(item_id, name, "added", today, duration, out.stat().st_size, credit)
-    prune(gist)
+    make_room(gist, item["bytes"], out)
     gist.publish(add_item(item, out), f"Add {item_id}")
     shutil.rmtree(work, ignore_errors=True)
     log.info("added %s (%.0f s, %d bytes); the nightly filter drafts it", item_id, duration,
@@ -261,7 +283,12 @@ def publish(item_id: str) -> None:
     gist = Gist(data_dir())
     work = data_dir() / "work" / f"publish-{item_id}"
     shutil.rmtree(work, ignore_errors=True)
-    item = _filtered(gist.index(), item_id)
+    doc = gist.index()
+    if (done := ix.find(doc, item_id)) and ix.status(done) in ("reviewed", "rejected"):
+        _squash_after(gist, item_id)  # a rerun after a failed squash
+        log.info("%s was already %s: squashed the gist's history", item_id, ix.status(done))
+        return
+    item = _filtered(doc, item_id)
     draft, audio = _draft_name(item), item.get("audio")
     if not isinstance(audio, str) or not ix.SAFE_NAME.match(audio):
         raise SystemExit(f"{item_id} has no audio")
@@ -276,7 +303,7 @@ def publish(item_id: str) -> None:
     total = rv.speech_seconds(lines)
     if not kept:
         gist.publish(apply_review(item_id, draft_text, None, None), f"Reject {item_id}")
-        gist.squash(SQUASH_MESSAGE)
+        _squash_after(gist, item_id)
         shutil.rmtree(work, ignore_errors=True)
         log.info("%s rejected: 0 of %d lines kept, audio removed", item_id, len(lines))
         return
@@ -292,7 +319,7 @@ def publish(item_id: str) -> None:
     rv.fit(new_lines, duration)
     gist.publish(apply_review(item_id, draft_text, out, rv.transcript(new_lines), duration),
                  f"Review {item_id}")  # fmt: skip
-    gist.squash(SQUASH_MESSAGE)
+    _squash_after(gist, item_id)
     shutil.rmtree(work, ignore_errors=True)
     kept_speech = sum(lines[i]["t1"] - lines[i]["t0"] for i, _ in kept)
     log.info("%s reviewed: kept %d of %d lines (%.1f of %.1f min of speech), published %.1f min",
@@ -313,14 +340,26 @@ def read_raw(url: str) -> bytes:
         return r.read()
 
 
+def _squash_after(gist: Gist, item_id: str) -> None:
+    try:
+        gist.squash(SQUASH_MESSAGE)
+    except RuntimeError as e:
+        raise SystemExit(f"{item_id} is published, but squashing the gist's history failed ({e}), "
+                         f"so its uncut audio is still in it: run `kreol-media publish {item_id}` "
+                         "again") from None  # fmt: skip
+
+
 def verify_on_github(gist: Gist, item: dict) -> None:
     """Reads the item back through the GitHub API, the way the app does."""
     for _ in range(10):
         files = github_files(gist.id)
         raw = files.get(ix.INDEX, {}).get("raw_url")
         sized = files.get(item["audio"], {}).get("size") == item["bytes"]
-        if raw and sized and item["id"] in ix.item_ids(json.loads(read_raw(raw))):
-            return
+        try:
+            if raw and sized and item["id"] in ix.item_ids(json.loads(read_raw(raw))):
+                return
+        except (OSError, ValueError) as e:  # not there yet, or the network hiccuped: try again
+            log.warning("reading the gist back: %s", e)
         time.sleep(3)
     raise SystemExit(f"{item['id']} was pushed but GitHub doesn't show it")
 
@@ -347,8 +386,8 @@ def main(argv: list[str] | None = None) -> None:
     sc.add_argument("--limit", type=int, default=50)
     sc.add_argument("--dry-run", action="store_true", help="list what would be added")
     rec = sub.add_parser("record-allo-maurice")
-    rec.add_argument("--duration", type=float, default=record.SHOW_SECONDS,
-                     help="seconds (default: the show's 1 h)")  # fmt: skip
+    rec.add_argument("--duration", type=float,
+                     help="seconds (default: the show's 1 h, or 10 s with --test)")  # fmt: skip
     rec.add_argument("--test", action="store_true",
                      help="end-to-end check: upload allo-test-<date>, read it back, remove it")  # fmt: skip
     rec.add_argument("--keep", action="store_true", help="with --test, leave the test item in the gist")
@@ -369,7 +408,8 @@ def main(argv: list[str] | None = None) -> None:
     elif args.cmd == "record-allo-maurice":
         if args.keep and not args.test:
             parser.error("--keep only goes with --test")
-        record_allo_maurice(args.duration, args.test, args.keep)
+        duration = args.duration or (TEST_SECONDS if args.test else record.SHOW_SECONDS)
+        record_allo_maurice(duration, args.test, args.keep)
     elif args.cmd == "add":
         add(args.source, args.title)
     elif args.cmd == "review-list":

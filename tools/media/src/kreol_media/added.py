@@ -24,13 +24,15 @@ def credit(info: dict, url: str) -> str:
 
 def download(url: str, dest: Path) -> tuple[Path, dict]:
     """Downloads the link's best audio into dest: an audio-only format when there is one,
-    otherwise the whole video, whose audio alone is kept later. Refuses playlists."""
-    opts = {"format": "bestaudio/best", "outtmpl": str(dest / "%(id)s.%(ext)s"), "noplaylist": True}
+    otherwise the whole video, whose audio alone is kept later. Refuses playlists, also behind a
+    short link, before downloading anything."""
+    opts = {"format": "bestaudio/best", "outtmpl": str(dest / "%(id)s.%(ext)s"), "noplaylist": True,
+            "extract_flat": "in_playlist"}  # fmt: skip
     with _ydl(**opts) as ydl:
-        raw = ydl.extract_info(url, download=False, process=False)
-        if raw.get("_type") in ("playlist", "multi_video"):
+        found = ydl.extract_info(url, download=False)
+        if found.get("_type") in ("playlist", "multi_video") or "entries" in found:
             raise SystemExit("that link is a playlist: give the link of one recording")
-        info = ydl.process_ie_result(raw, download=True)
+        info = ydl.extract_info(found.get("webpage_url") or url, download=True)
     downloads = info.get("requested_downloads") or []
     if not downloads:
         raise SystemExit("yt-dlp downloaded nothing from that link")
