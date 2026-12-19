@@ -1,7 +1,9 @@
 """The media gist's index.json: {"version": 1, "items": [Item]}, items keyed by id.
 
-Other writers (transcribe-ci, paradisec-import) share the file, so unknown fields and items are
-kept as they are, and an item's transcript is never changed here.
+Other writers (the Transcribe workflow, paradisec-import) share the file, so unknown fields and
+items are kept as they are. An item's `status` moves recorded -> filtered (the nightly filter adds
+a `draft`) -> reviewed (`publish`, with a transcript), or to rejected; a missing status means
+recorded.
 """
 
 import json
@@ -50,7 +52,31 @@ def make_item(item_id: str, title: str, source: str, date: str, duration: float,
         "transcript": None,
         "transcriptKind": None,
         "credit": credit,
+        "status": "recorded",
     }
+
+
+def status(item: dict) -> str:
+    return item.get("status") or "recorded"
+
+
+def find(doc: dict, item_id: str) -> dict | None:
+    return next((it for it in doc["items"] if isinstance(it, dict) and it.get("id") == item_id), None)
+
+
+def reviewed(item: dict, transcript: str, size: int, duration: float) -> dict:
+    """The item after `publish`: its audio replaced by the cut, its draft gone."""
+    new = {k: v for k, v in item.items() if k != "draft"}
+    new.update(status="reviewed", audio=f"{item['id']}.m4a", bytes=size,
+               durationSec=round(duration, 1), transcript=transcript, transcriptKind=None)  # fmt: skip
+    return new
+
+
+def rejected(item: dict) -> dict:
+    """The item after a review that kept nothing: no audio, no draft, no transcript."""
+    new = {k: v for k, v in item.items() if k != "draft"}
+    new.update(status="rejected", audio=None, bytes=0, transcript=None, transcriptKind=None)
+    return new
 
 
 def upsert(doc: dict, item: dict) -> None:
@@ -76,13 +102,15 @@ def remove(doc: dict, ids: set[str]) -> list[dict]:
 
 
 def files_of(item: dict) -> list[str]:
-    """The gist files an item owns: its audio and transcript, when they're plain file names."""
-    names = [item.get("audio"), item.get("transcript")]
+    """The gist files an item owns: its audio, transcript and draft, when they're plain file
+    names."""
+    names = [item.get("audio"), item.get("transcript"), item.get("draft")]
     return [n for n in names if isinstance(n, str) and SAFE_NAME.match(n) and n != INDEX]
 
 
 def prune_selection(items: list, source: str = "allo-maurice", keep: int = 30) -> list[str]:
-    """Ids of the items from `source` beyond the `keep` newest (by date, then id)."""
+    """Ids of the items from `source` beyond the `keep` newest (by date, then id), whatever their
+    status."""
     mine = [it for it in items if isinstance(it, dict) and it.get("source") == source
             and isinstance(it.get("id"), str)]  # fmt: skip
     mine.sort(key=lambda it: (str(it.get("date", "")), it["id"]), reverse=True)

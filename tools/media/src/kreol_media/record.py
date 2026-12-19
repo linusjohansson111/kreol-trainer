@@ -19,7 +19,7 @@ from .audio import probe
 # live to Radio Plus"). Verified 2026-12-16: icy-name "Radio Plus Ltd", icy-url
 # radioplus.defimedia.info, and a 60-second test recording.
 STREAM_URL = "https://stream.radio.co/s8cc7a5da4/listen"
-SHOW_SECONDS = 3 * 60 * 60
+SHOW_SECONDS = 60 * 60  # 06:00-07:00 Mauritius time
 CREDIT = "Radio Plus, Allô Maurice (live recording)"
 RETRY_PAUSE = 10
 

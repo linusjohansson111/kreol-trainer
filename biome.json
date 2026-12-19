@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!handoff", "!DESIGN.md"]
+    "includes": ["**", "!handoff", "!DESIGN.md", "!.claude/skills"]
   },
   "formatter": {
     "enabled": true,

@@ -11,8 +11,24 @@ def test_make_item_follows_the_shared_interface():
     assert it == {
         "id": "allo-2026-12-16", "title": "T", "source": "allo-maurice", "date": "2026-12-16",
         "durationSec": 10800.0, "audio": "allo-2026-12-16.m4a", "bytes": 3,
-        "transcript": None, "transcriptKind": None, "credit": "C",
+        "transcript": None, "transcriptKind": None, "credit": "C", "status": "recorded",
     }  # fmt: skip
+
+
+def test_a_missing_status_means_recorded():
+    assert ix.status({"id": "a"}) == "recorded"
+    assert ix.status(item("a", status="filtered")) == "filtered"
+
+
+def test_reviewed_and_rejected_status_transitions():
+    filtered = item("a", status="filtered", draft="a.draft.json", audio="a.m4a", note="kept")
+    done = ix.reviewed(filtered, "a.lines.json", 42, 61.04)
+    rest = {k: v for k, v in filtered.items() if k != "draft"}
+    assert done == {**rest, "status": "reviewed", "transcript": "a.lines.json", "transcriptKind": None,
+                    "bytes": 42, "durationSec": 61.0}  # fmt: skip
+    gone = ix.rejected(filtered)
+    assert (gone["status"], gone["audio"], gone["bytes"], gone["transcript"]) == ("rejected", None, 0, None)
+    assert "draft" not in gone and gone["note"] == "kept"
 
 
 def test_upsert_appends_new_items():
@@ -51,6 +67,22 @@ def test_prune_keeps_the_newest_allo_recordings_only():
     assert sorted(ix.prune_selection(items, "allo-maurice", 30)) == ["allo-2026-11-01", "allo-2026-11-02"]
 
 
+def test_prune_counts_items_whatever_their_status():
+    items = [item("allo-2026-12-01", date="2026-12-01", status="reviewed"),
+             item("allo-2026-12-02", date="2026-12-02", status="rejected"),
+             item("allo-2026-12-03", date="2026-12-03", status="filtered", draft="d.json")]  # fmt: skip
+    assert ix.prune_selection(items, "allo-maurice", 2) == ["allo-2026-12-01"]
+
+
+def test_rotation_removes_drafts_too(tmp_path):
+    old = item("allo-2026-11-01", status="filtered", draft="allo-2026-11-01.draft.json")
+    for name in ("allo-2026-11-01.m4a", "allo-2026-11-01.draft.json"):
+        (tmp_path / name).write_text("x")
+    ix.save({"version": 1, "items": [old]}, tmp_path / ix.INDEX)
+    remove_items({"allo-2026-11-01"})(tmp_path)
+    assert sorted(p.name for p in tmp_path.iterdir()) == [ix.INDEX]
+
+
 def test_prune_with_few_recordings_removes_nothing():
     assert ix.prune_selection([item("allo-2026-12-01")], "allo-maurice", 30) == []
 
@@ -70,5 +102,6 @@ def test_add_and_remove_items_in_a_clone(tmp_path):
 
 
 def test_files_of_never_names_the_index_or_paths():
-    assert ix.files_of({"audio": "../index.json", "transcript": ix.INDEX}) == []
+    assert ix.files_of({"audio": "../index.json", "transcript": ix.INDEX, "draft": "/x"}) == []
     assert ix.files_of({"audio": "a.m4a", "transcript": None}) == ["a.m4a"]
+    assert ix.files_of({"audio": None, "draft": "a.draft.json"}) == ["a.draft.json"]

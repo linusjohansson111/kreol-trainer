@@ -92,6 +92,18 @@ class Gist:
             self._sync()
             return ix.load(self.clone / ix.INDEX)
 
+    def checkout(self, names: list[str], dest: Path) -> dict:
+        """The current index.json on GitHub, with copies of the named files (those that exist)
+        in dest, taken together so they match."""
+        with locked(self.root):
+            self._ensure_clone()
+            self._sync()
+            dest.mkdir(parents=True, exist_ok=True)
+            for name in names:
+                if ix.SAFE_NAME.match(name) and (self.clone / name).is_file():
+                    shutil.copyfile(self.clone / name, dest / name)
+            return ix.load(self.clone / ix.INDEX)
+
     def publish(self, apply: Callable[[Path], None], message: str) -> bool:
         """Applies a change to a fresh clone, commits and pushes it. On a rejected push, pulls with
         rebase and retries; if the rebase conflicts, starts again from the new tip. False when the
@@ -105,7 +117,7 @@ class Gist:
                 push = self._git("push", "-q", "origin", f"HEAD:{self.branch}", check=False)
                 if push.returncode == 0:
                     return True
-                log.warning("push rejected (%s), retrying", push.stderr.strip().splitlines()[-1:])
+                log.warning("push rejected, retrying: %s", " / ".join(push.stderr.strip().splitlines()[-4:]))
                 time.sleep(2 * (attempt + 1))
                 if self._git("pull", "-q", "--rebase", "origin", self.branch, check=False).returncode:
                     self._git("rebase", "--abort", check=False)
@@ -161,6 +173,35 @@ def remove_items(ids: set[str]) -> Callable[[Path], None]:
         for item in ix.remove(doc, ids):
             for name in ix.files_of(item):
                 (clone / name).unlink(missing_ok=True)
+        ix.save(doc, clone / ix.INDEX)
+
+    return apply
+
+
+def apply_review(item_id: str, draft_text: str, audio: Path | None, transcript: dict | None,
+                 duration: float = 0.0) -> Callable[[Path], None]:  # fmt: skip
+    """Publishes a review: the cut audio and transcript replace the item's audio and draft. With
+    no audio, the item is rejected and its audio and draft deleted. Refuses if the item or its
+    draft changed since the draft was read."""
+
+    def apply(clone: Path) -> None:
+        doc = ix.load(clone / ix.INDEX)
+        item = ix.find(doc, item_id)
+        draft = item.get("draft") if item else None
+        if (not item or ix.status(item) != "filtered" or not isinstance(draft, str)
+                or not ix.SAFE_NAME.match(draft) or not (clone / draft).is_file()
+                or (clone / draft).read_text(encoding="utf-8") != draft_text):  # fmt: skip
+            raise RuntimeError(f"{item_id} changed on GitHub while it was being reviewed")
+        for name in ix.files_of(item):
+            (clone / name).unlink(missing_ok=True)
+        if audio is None or transcript is None:
+            new = ix.rejected(item)
+        else:
+            new = ix.reviewed(item, f"{item_id}.lines.json", audio.stat().st_size, duration)
+            shutil.copyfile(audio, clone / new["audio"])
+            text = json.dumps(transcript, ensure_ascii=False, separators=(",", ":")) + "\n"
+            (clone / new["transcript"]).write_text(text, encoding="utf-8")
+        doc["items"] = [new if it is item else it for it in doc["items"]]
         ix.save(doc, clone / ix.INDEX)
 
     return apply

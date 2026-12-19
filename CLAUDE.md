@@ -9,7 +9,7 @@ A personal iPhone home-screen web app for learning Mauritian Creole: spaced-repe
 - `npx biome check --write .` fixes formatting and lint.
 - Card audio: `uv run --project tools/audio kreol-audio` (see `tools/audio/README.md`).
 - Media transcripts: the Transcribe workflow, nightly on `main` (see `tools/transcribe/README.md`). Its log is public: print only ids, counts and durations.
-- Media gist (SoundCloud episodes, the daily Allô Maurice recording): `uv run --project tools/media kreol-media` (see `tools/media/README.md`). Cron runs an installed copy: after changing `tools/media`, rerun `uv tool install --force --reinstall ./tools/media`.
+- Media gist (SoundCloud episodes, the daily Allô Maurice hour, recordings handed over with `add`, and Claude's review and `publish` with the `review-library` skill): `uv run --project tools/media kreol-media` (see `tools/media/README.md`). Cron runs an installed copy: after changing `tools/media`, rerun `uv tool install --force --reinstall ./tools/media`.
 
 ## handoff/
 

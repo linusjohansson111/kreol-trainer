@@ -16,7 +16,7 @@ def block(exe: str, log: str, local_tz: str | None) -> str:
     if "%" in command:
         raise ValueError("cron treats % as a newline: use paths without %")
     lines = [
-        f"{MARK}: record Radio Plus's Allô Maurice, 06:00-09:00 Mauritius time."
+        f"{MARK}: record Radio Plus's Allô Maurice, 06:00-07:00 Mauritius time."
         " The computer must be awake then.",
         f"CRON_TZ={SHOW_TZ}",
         f"0 6 * * * {command}",
