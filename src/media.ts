@@ -63,15 +63,12 @@ export async function putMedia(
   await tx(store, "readwrite", (s) => s.put(value, id));
 }
 
-export async function getMedia<T = Blob>(
+/** The stored value, or undefined when there is none. Throws when the read fails. */
+export function getMedia<T = Blob>(
   id: string,
   store: MediaStore,
 ): Promise<T | undefined> {
-  try {
-    return await tx<T | undefined>(store, "readonly", (s) => s.get(id));
-  } catch {
-    return undefined;
-  }
+  return tx<T | undefined>(store, "readonly", (s) => s.get(id));
 }
 
 export async function deleteMedia(

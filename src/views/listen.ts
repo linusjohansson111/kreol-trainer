@@ -192,7 +192,13 @@ export class ListenView {
       // The user may have moved on while it downloaded.
       if (!this.visible() || this.open) return;
     }
-    const got = await this.lib.open(it);
+    let got: Awaited<ReturnType<Library["open"]>>;
+    try {
+      got = await this.lib.open(it);
+    } catch {
+      toast("This device couldn't read the download. Try again.");
+      return;
+    }
     // The user may have opened something else, or left Listen, meanwhile.
     if (!this.visible() || this.open) return;
     if (!got) {

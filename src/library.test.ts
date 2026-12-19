@@ -72,6 +72,8 @@ describe("parseIndex", () => {
         },
         { ...entry({ id: "add-2026-12-18-tutor" }), source: "added" },
         { ...entry({ id: "no-credit" }), credit: undefined },
+        { ...entry({ id: "blank-credit" }), credit: "  " },
+        { ...good, id: "odd-credit", credit: 7 },
         null,
         "not an item",
         { ...good, id: "dup", title: "first dup" },
@@ -82,7 +84,6 @@ describe("parseIndex", () => {
         { ...good, id: "bad-date", date: "14/12/2026" },
         { ...good, id: "bad-dur", durationSec: "1 h" },
         { ...good, id: "neg-bytes", bytes: -1 },
-        { ...good, id: "empty-credit", credit: "" },
         { ...good, id: "folder-audio", audio: "audio/x.m4a" },
         { ...good, id: "dot-audio", audio: "..m4a" },
         { ...good, id: "not-m4a", audio: "x.mp3" },
@@ -94,13 +95,15 @@ describe("parseIndex", () => {
     expect(items.map((i) => i.id)).toEqual([
       "add-2026-12-18-tutor",
       "allo-2026-12-14",
+      "blank-credit",
       "no-credit",
       "sc-2026-12-01-a",
       "dup",
       "pd-001",
     ]);
-    expect(items[4].title).toBe("first dup");
+    expect(items[5].title).toBe("first dup");
     expect(items[2].credit).toBe("");
+    expect(items[3].credit).toBe("");
     expect(items[1]).toEqual({
       ...item({ id: "allo-2026-12-14" }),
       source: "allo-maurice",
@@ -194,9 +197,11 @@ describe("parseTranscript", () => {
             t1: 6,
             words: [
               ok,
-              word(5, 5, "Zero", "length"),
-              { t0: 5, t1: 6, w: "Nomeaning" },
-              { ...word(5, 6, "Fr", "only true counts"), fr: "yes" },
+              word(5.5, 5.4, "Backwards", "dropped"),
+              { t0: 5, t1: 6, en: "no word" },
+              word(5, 5, "Zero", "still shown"),
+              { t0: 5.1, t1: 6, w: "Nomeaning" },
+              { ...word(5.2, 6, "Fr", "only true counts"), fr: "yes" },
               null,
             ],
           },
@@ -208,7 +213,9 @@ describe("parseTranscript", () => {
         t1: 6,
         words: [
           { t0: 0, t1: 1, w: "Wi", en: "yes", fr: false },
-          { t0: 5, t1: 6, w: "Fr", en: "only true counts", fr: false },
+          { t0: 5, t1: 5, w: "Zero", en: "still shown", fr: false },
+          { t0: 5.1, t1: 6, w: "Nomeaning", en: "?", fr: false },
+          { t0: 5.2, t1: 6, w: "Fr", en: "only true counts", fr: false },
         ],
       },
     ]);

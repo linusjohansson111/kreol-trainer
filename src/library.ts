@@ -89,7 +89,12 @@ function toItem(x: unknown): LibItem | null {
   if (o.status !== "reviewed") return null;
   const id = typeof o.id === "string" && FILE.test(o.id) ? o.id : null;
   const title = str(o.title);
-  const credit = o.credit == null ? "" : str(o.credit);
+  const credit =
+    o.credit == null
+      ? ""
+      : typeof o.credit === "string"
+        ? o.credit.trim()
+        : null;
   const source =
     typeof o.source === "string" && Object.hasOwn(SOURCES, o.source)
       ? (o.source as Source)
@@ -153,20 +158,29 @@ function time(v: unknown): number | null {
   return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
 }
 
-/** A timed span: both times set, ending after it starts. */
-function span(o: Record<string, unknown>): { t0: number; t1: number } | null {
+/** A timed span: both times set, ending after it starts (or, with `empty`, at it). */
+function span(
+  o: Record<string, unknown>,
+  empty = false,
+): { t0: number; t1: number } | null {
   const t0 = time(o.t0);
   const t1 = time(o.t1);
-  return t0 != null && t1 != null && t1 > t0 ? { t0, t1 } : null;
+  return t0 != null && t1 != null && (t1 > t0 || (empty && t1 === t0))
+    ? { t0, t1 }
+    : null;
 }
 
+/**
+ * A word to show. One the aligner gave no length still shows (it's just never the word being
+ * said), and one with no meaning shows "?" when tapped, so a sentence never loses a word.
+ */
 function toWord(x: unknown): Word | null {
   if (!x || typeof x !== "object") return null;
   const o = x as Record<string, unknown>;
-  const t = span(o);
+  const t = span(o, true);
   const w = str(o.w)?.replace(/\s+/g, " ");
-  const en = str(o.en)?.replace(/\s+/g, " ");
-  return t && w && en ? { ...t, w, en, fr: o.fr === true } : null;
+  const en = str(o.en)?.replace(/\s+/g, " ") ?? "?";
+  return t && w ? { ...t, w, en, fr: o.fr === true } : null;
 }
 
 function toLine(x: unknown): Line | null {
@@ -452,8 +466,12 @@ export class Library {
       this.missing = !got;
       this.gist = got?.gist ?? null;
       this.all = got?.items ?? [];
-      saveCache({ gist: this.gist, items: this.all });
-      await this.prune();
+      // No media gist (say, a token from another account): show nothing, but keep the saved
+      // list and the downloads, so an index that was really read is what clears the device.
+      if (got) {
+        saveCache({ gist: this.gist, items: this.all });
+        await this.prune();
+      }
     } catch (e) {
       this.error =
         e instanceof LibraryError
@@ -473,12 +491,16 @@ export class Library {
       ...(await mediaIds("library")),
       ...(await mediaIds("transcripts")),
     ]);
-    for (const id of ids) {
-      if (this.progress.has(id)) continue;
-      const it = this.item(id);
-      const t = await getMedia<Cached>(id, "transcripts");
-      if (!it || !t || t.file !== it.transcript || t.bytes !== it.bytes)
-        await this.remove(id);
+    try {
+      for (const id of ids) {
+        if (this.progress.has(id)) continue;
+        const it = this.item(id);
+        const t = await getMedia<Cached>(id, "transcripts");
+        if (!it || !t || t.file !== it.transcript || t.bytes !== it.bytes)
+          await this.remove(id);
+      }
+    } catch {
+      /* the device's storage couldn't be read: keep everything until the next launch */
     }
   }
 
@@ -534,7 +556,7 @@ export class Library {
 
   /**
    * A downloaded item's audio and transcript, or null (and the download is dropped) when the
-   * device doesn't hold this version of it.
+   * device doesn't hold this version of it. Throws when the device's storage can't be read.
    */
   async open(item: LibItem): Promise<{ blob: Blob; lines: Line[] } | null> {
     const blob = await getMedia<Blob>(item.id, "library");
