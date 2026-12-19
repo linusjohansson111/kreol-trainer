@@ -16,7 +16,7 @@ From the repo root, `kreol-media` is `uv run --project tools/media kreol-media`.
 - `kreol-media add <file-or-link> [--title T]` uploads any audio or video, a local file or a link yt-dlp can read, as `add-<date>-<slug of the title>` (local date) with source `added`. Only its audio is kept, in the library format. The title defaults to the file name or the link's title. Playlists are refused.
 - `kreol-media review-list`, `review-show <id> [--from N] [--count M]` and `publish <id>`: see "Reviewing" below.
 
-**Rotation.** GitHub refuses every push to a gist over its size quota (about 100 MB; this one hit it at 106 MB). So before each upload, `record-allo-maurice` and `add` remove the oldest Allô Maurice recordings, whatever their status, until all the gist's audio is under 80 MB, deleting their audio, drafts and transcripts and squashing the gist's history to one commit so it actually shrinks. That leaves room for one new hour (about 11 MB). Reviewed recordings take less: only their kept Kreol.
+**Rotation.** GitHub refuses every push to a gist over its size quota (about 100 MB; this one hit it at 106 MB). So before each upload, `record-allo-maurice` and `add` remove the oldest Allô Maurice recordings, whatever their status, until all the gist's audio is under 80 MB, deleting their audio, drafts and transcripts and squashing the gist's history to one commit so it actually shrinks. That leaves room for one new hour (about 11 MB). Reviewed recordings take less: only their kept Kreol. Once over the quota, GitHub refuses every push, even a removal, and the tool says so: the way out is a new gist (back up the files, delete the gist, let the tool create a new one and push them back), as done on 2026-12-19.
 
 ## The daily recording
 

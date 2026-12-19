@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -298,17 +299,28 @@ def publish(item_id: str) -> None:
              item_id, len(kept), len(lines), kept_speech / 60, total / 60, duration / 60)  # fmt: skip
 
 
+def github_files(gist_id: str) -> dict:
+    """The gist's files ({name: {size, raw_url, ...}}) as GitHub lists them, without content.
+    `GET /gists/<id>` isn't used: past about 1 MB it returns files with empty content."""
+    jq = f'.[] | select(.id == "{gist_id}") | .files'
+    out = subprocess.run(["gh", "api", "--paginate", "gists", "--jq", jq], capture_output=True, text=True)
+    return json.loads(out.stdout) if out.returncode == 0 and out.stdout.strip() else {}
+
+
+def read_raw(url: str) -> bytes:
+    """A gist file from its raw URL, which serves secret gists without a token, as the app does."""
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return r.read()
+
+
 def verify_on_github(gist: Gist, item: dict) -> None:
     """Reads the item back through the GitHub API, the way the app does."""
     for _ in range(10):
-        out = subprocess.run(["gh", "api", f"gists/{gist.id}"], capture_output=True, text=True)
-        if out.returncode == 0:
-            files = json.loads(out.stdout)["files"]
-            content = files.get(ix.INDEX, {}).get("content") or '{"items": []}'
-            listed = ix.item_ids(json.loads(content))
-            size = files.get(item["audio"], {}).get("size")
-            if item["id"] in listed and size == item["bytes"]:
-                return
+        files = github_files(gist.id)
+        raw = files.get(ix.INDEX, {}).get("raw_url")
+        sized = files.get(item["audio"], {}).get("size") == item["bytes"]
+        if raw and sized and item["id"] in ix.item_ids(json.loads(read_raw(raw))):
+            return
         time.sleep(3)
     raise SystemExit(f"{item['id']} was pushed but GitHub doesn't show it")
 
