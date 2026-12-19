@@ -46,17 +46,6 @@ export function parseDeck(raw: string): Card[] {
   return out;
 }
 
-/** Parses `data/glossary.txt`: `kr|en` lines. */
-export function parseGlossary(raw: string): [string, string][] {
-  const out: [string, string][] = [];
-  for (const line of raw.split("\n")) {
-    if (!line.trim() || line.startsWith("#")) continue;
-    const i = line.indexOf("|");
-    if (i > 0) out.push([line.slice(0, i), line.slice(i + 1)]);
-  }
-  return out;
-}
-
 /**
  * The cards in study order: built-in cards (user edits applied, hidden ones left out),
  * then custom cards in the order they were added.
@@ -116,21 +105,4 @@ export function slug(kr: string): string {
 /** A new custom card id: `c-<slug>-<base36 time>`, never colliding with `b-` ids. */
 export function customId(kr: string, now = Date.now()): string {
   return `c-${slug(kr) || "card"}-${now.toString(36)}`;
-}
-
-/**
- * The tap-to-translate glossary built from cards and the extra glossary, as in the prototype:
- * single-word cards first (a later card overwrites an earlier one), then glossary entries fill gaps.
- */
-export function buildGlossary(
-  cards: Card[],
-  extra: [string, string][],
-): Map<string, string> {
-  const bg = new Map<string, string>();
-  for (const c of cards) {
-    if (/\s/.test(c.kr.trim())) continue;
-    bg.set(c.kr.toLowerCase().replace(/[?!…]/g, "").replace(/^-/, ""), c.en);
-  }
-  for (const [k, v] of extra) if (!bg.has(k)) bg.set(k, v);
-  return bg;
 }

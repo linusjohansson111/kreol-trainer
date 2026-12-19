@@ -26,6 +26,8 @@
   --on-blue: #ffffff;
   --red: #c8322b;
   --red-tint: #fdeeed;
+  /* Pure French words in Listen (with italics): 5:1 on the fill, 4.9:1 on the blue tint. */
+  --fr: #a15500;
 
   --shadow-card:
     0 0 0 1px rgb(17 19 24 / 0.05), 0 1px 2px rgb(17 19 24 / 0.04),
@@ -166,7 +168,7 @@ code {
     calc(var(--gutter) + var(--safe-l));
 }
 
-/* data-view and data-wordbar are set by the app: a :has() on [hidden] would restyle the whole
+/* data-view is set by the app: a :has() on [hidden] would restyle the whole
    page on every tab switch. */
 .views[data-view="cards"] {
   padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 12px);
@@ -333,7 +335,7 @@ code {
 }
 
 .btn.small::after,
-.chip:not(.select-chip)::after {
+.chip::after {
   content: "";
   position: absolute;
   inset: -4px 0;
@@ -1099,23 +1101,6 @@ select:focus-visible {
   font-weight: 600;
 }
 
-.field input[type="file"] {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.field input[type="file"]::file-selector-button {
-  min-height: 44px;
-  margin-right: 12px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--fill);
-  color: var(--ink);
-  font: 600 15px var(--font);
-  cursor: pointer;
-}
-
 .audio-state {
   display: flex;
   align-items: center;
@@ -1357,11 +1342,6 @@ select:focus-visible {
   font-size: 13px;
 }
 
-/* With no own recordings, "Library" is the first title under the header. */
-.group-title[hidden] + .clip-list:empty + .group-title {
-  margin-top: 8px;
-}
-
 .lib-filter {
   margin: 0 0 12px;
 }
@@ -1385,31 +1365,6 @@ select:focus-visible {
   color: var(--muted);
 }
 
-/* The transcript's provenance. A machine draft gets an outline, so it never passes for checked text. */
-.lib-kind {
-  padding: 1px 7px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.lib-kind.machine-draft {
-  box-shadow: inset 0 0 0 1px var(--edge);
-  color: var(--ink-2);
-}
-
-.lib-kind.human {
-  background: var(--blue-tint);
-  color: var(--blue);
-}
-
-.lib-kind.none {
-  padding: 0;
-  color: var(--muted);
-  font-weight: 500;
-}
-
 .lib-bar {
   display: block;
   height: 3px;
@@ -1428,65 +1383,6 @@ select:focus-visible {
 
 .player-head .lib-tags {
   margin-top: 6px;
-}
-
-.guide {
-  padding: 8px 0 0;
-}
-
-.guide h2 {
-  margin-bottom: 8px;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-}
-
-.guide > p {
-  max-width: 52ch;
-  color: var(--ink-2);
-}
-
-.guide ol {
-  display: grid;
-  gap: 16px;
-  margin: 24px 0;
-  counter-reset: step;
-}
-
-.guide li {
-  position: relative;
-  max-width: 52ch;
-  padding-left: 40px;
-  color: var(--ink-2);
-  font-size: 16px;
-  line-height: 1.45;
-  counter-increment: step;
-}
-
-.guide li::before {
-  content: counter(step);
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--fill);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.guide li b {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.guide .muted {
-  font-size: 15px;
 }
 
 /* ---------- Listen: player ---------- */
@@ -1573,18 +1469,6 @@ select:focus-visible {
   margin: 0 0 12px;
 }
 
-.file-btn {
-  overflow: hidden;
-}
-
-.file-btn input {
-  position: absolute;
-  z-index: 1;
-  inset: -4px 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
 /* The current line, large and centred like a subtitle. */
 .stage {
   display: flex;
@@ -1612,44 +1496,44 @@ select:focus-visible {
   font-size: 15px;
 }
 
+/* Transcript words. Kreol is plain ink; a pure French word is amber italics; a tapped word is a
+   blue-tint pill holding its English. The word being said turns blue as a 2 px underline sweeps
+   in under it, so the state never rests on colour alone. */
 .w {
   border-radius: 6px;
+  background:
+    linear-gradient(var(--blue), var(--blue)) left bottom / 0 2px no-repeat;
   cursor: pointer;
+  transition:
+    color 0.16s var(--ease),
+    background-size 0.22s var(--ease);
 }
 
-.w:hover {
-  color: var(--blue);
+.w.fr {
+  color: var(--fr);
+  font-style: italic;
 }
 
-/* A tapped word shows its English meaning in blue. */
 .w.tr {
   display: inline-block;
   padding: 0 5px;
   border-radius: 7px;
-  background: var(--blue-tint);
+  background-color: var(--blue-tint);
   color: var(--blue);
   font-size: 0.85em;
+  font-style: normal;
   font-weight: 600;
   line-height: 1.45;
 }
 
-/* Word follow: words still to come are grey, the spoken word is blue. */
-.stage.kara .w {
-  color: var(--edge);
+/* On the playing line (already blue tint) the pill turns white so it still reads as one. */
+.line.on .w.tr {
+  background-color: var(--bg);
 }
 
-.stage.kara .w.said {
-  color: var(--ink);
-}
-
-.stage.kara .w.now {
+.w.now {
   color: var(--blue);
-  text-decoration: underline 2px;
-  text-underline-offset: 6px;
-}
-
-.stage.kara .w.tr {
-  color: var(--blue);
+  background-size: 100% 2px;
 }
 
 .seek {
@@ -1751,84 +1635,8 @@ select:focus-visible {
     center / contain no-repeat;
 }
 
-.select-chip {
-  padding: 0;
-}
-
-/* The select overhangs its 36 px chip to a 44 px target. */
-.select-chip select {
-  min-height: 44px;
-  margin: -4px 0;
-  padding: 0 30px 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background-color: transparent;
-  background-position: right 12px center;
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.sync-panel {
-  margin: 16px 0;
-  padding: 16px;
-  border-radius: var(--r-card);
-  background: var(--fill);
-}
-
-.sync-step {
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.sync-panel .muted {
-  margin-top: 2px;
-  font-size: 14px;
-}
-
-.sync-next {
-  margin: 16px 0;
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.mark {
-  width: 100%;
-  min-height: 64px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--blue);
-  color: var(--on-blue);
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.mark:hover {
-  background: var(--blue-press);
-}
-
-.mark:active {
-  transform: scale(0.98);
-}
-
-.sync-panel .btn.small:not(.primary) {
-  background: var(--bg);
-}
-
-.transcript-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+.transcript-title {
   margin: 32px 0 12px;
-}
-
-.transcript-head h2 {
-  flex-basis: 100%;
-  margin-bottom: 4px;
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -1881,111 +1689,13 @@ select:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.ts:hover {
+  color: var(--blue);
+}
+
 .line.on .ts {
   color: var(--blue);
   font-weight: 600;
-}
-
-.ts:not(:disabled):hover {
-  color: var(--blue);
-}
-
-.ts:disabled {
-  cursor: default;
-}
-
-.edit-lines {
-  display: grid;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.edit-line {
-  display: grid;
-  gap: 8px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.time-edit {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.time-edit .et {
-  width: 96px;
-  min-height: 40px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-.time-edit .btn.small {
-  margin-left: 6px;
-}
-
-.time-edit [data-x] {
-  margin-left: auto;
-}
-
-/* ---------- word bar ---------- */
-
-.wordbar {
-  position: fixed;
-  bottom: calc(var(--tabbar-h) + var(--safe-b) + 8px);
-  left: 50%;
-  z-index: 25;
-  display: grid;
-  gap: 10px;
-  width: min(var(--measure), calc(100% - 16px));
-  padding: 14px 10px 10px 16px;
-  border-radius: var(--r-card);
-  background: var(--bg);
-  box-shadow: var(--shadow-float);
-  transform: translateX(-50%);
-}
-
-.wb-text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
-  padding-right: 6px;
-  font-size: 17px;
-}
-
-.wb-text b {
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.wb-mean {
-  color: var(--blue);
-  font-weight: 500;
-}
-
-.wb-actions,
-.wb-edit {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.wb-actions .speaker {
-  margin-left: -6px;
-}
-
-.wb-actions .icon-btn,
-.wb-edit .icon-btn {
-  margin-left: auto;
-}
-
-.wb-edit input {
-  flex: 1;
-}
-
-.views[data-wordbar] {
-  padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 150px);
 }
 
 /* ---------- toast ---------- */
@@ -2051,11 +1761,6 @@ select:focus-visible {
     padding-bottom: 24px;
   }
 
-  .wordbar {
-    bottom: 20px;
-    left: calc(50% + 44px);
-  }
-
   .view-cards:not([hidden]) {
     max-width: 560px;
     min-height: min(720px, calc(100dvh - 48px));
@@ -2074,7 +1779,6 @@ select:focus-visible {
   .speaker:active,
   .grade:active,
   .play:active,
-  .mark:active,
   .tabbar a:active svg {
     transform: none;
   }
@@ -2083,5 +1787,10 @@ select:focus-visible {
   .switch::after,
   .meter i {
     transition-duration: 0s;
+  }
+
+  /* The spoken word's colour still fades; its underline appears without sweeping in. */
+  .w {
+    transition-property: color;
   }
 }

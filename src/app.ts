@@ -1,19 +1,9 @@
 import deckRaw from "../data/deck.txt?raw";
-import glossRaw from "../data/glossary.txt?raw";
 import { ClipPlayer, clipUrl, MANIFEST, type Manifest } from "./audio";
-import {
-  buildGlossary,
-  type Card,
-  type CardRecord,
-  mergeCards,
-  parseDeck,
-  parseGlossary,
-} from "./deck";
-import { Glossary, type GlossRecord } from "./gloss";
+import { type Card, type CardRecord, mergeCards, parseDeck } from "./deck";
 import { type Srs, today } from "./scheduler";
 import { Store } from "./store";
 import { Syncer } from "./sync";
-import { norm } from "./text";
 
 export interface Settings {
   /** Card front: Kreol ("kr") or English ("en"). */
@@ -21,22 +11,12 @@ export interface Settings {
   newPerDay: number;
   /** Play the Kreol side's clip when it is shown. */
   autoplay: boolean;
-  cc: boolean;
-  kara: boolean;
-  loop: boolean;
-  pauseEach: boolean;
-  speed: number;
 }
 
 const DEFAULTS: Settings = {
   dir: "kr",
   newPerDay: 20,
   autoplay: true,
-  cc: true,
-  kara: true,
-  loop: false,
-  pauseEach: false,
-  speed: 1,
 };
 
 /** Shared state and data access for the views. */
@@ -46,23 +26,11 @@ export class App {
   readonly base = import.meta.env.BASE_URL;
   manifest: Manifest | null = MANIFEST;
   private built = parseDeck(deckRaw);
-  private extra = parseGlossary(glossRaw);
   private cardsCache: Card[] | null = null;
-  private glossCache: Map<string, string> | null = null;
-  private wordClips: Map<string, string> | null = null;
-  readonly glossary = new Glossary(
-    () => this.store.all<GlossRecord>("gloss"),
-    () => {
-      this.glossCache ??= buildGlossary(this.cards(), this.extra);
-      return this.glossCache;
-    },
-  );
 
   constructor(readonly player = new ClipPlayer()) {
     this.store.onChange(() => {
       this.cardsCache = null;
-      this.glossCache = null;
-      this.wordClips = null;
     });
   }
 
@@ -113,19 +81,6 @@ export class App {
   /** The card's clip URL, or null while its audio is pending. */
   clip(card: Card): string | null {
     return clipUrl(this.manifest, card, this.base);
-  }
-
-  /** The clip of the first card whose Kreol matches a subtitle word, if any. */
-  wordClip(word: string): string | null {
-    if (!this.wordClips) {
-      this.wordClips = new Map();
-      for (const c of this.cards()) {
-        const k = norm(c.kr);
-        const u = this.wordClips.has(k) ? null : this.clip(c);
-        if (u) this.wordClips.set(k, u);
-      }
-    }
-    return this.wordClips.get(norm(word)) ?? null;
   }
 
   /** Decode the clips of the current card and the next 5. */

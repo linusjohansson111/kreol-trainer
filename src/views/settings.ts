@@ -27,7 +27,7 @@ export class SettingsView {
 
       <h2 class="group-title">Sync</h2>
       <div class="group" id="s-sync"></div>
-      <p class="group-foot">Your progress, cards, meanings and transcripts sync through one private gist named <code>kreol-trainer-sync.json</code>. Recordings stay on each device. Listen's Library reads recordings from a second private gist, “Kreol trainer media”, with the same token. Create a token at <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Kreol%20trainer" target="_blank" rel="noopener">github.com/settings/tokens</a> with only the <b>gist</b> scope. It's stored on this device only.</p>
+      <p class="group-foot">Your progress and cards sync through one private gist named <code>kreol-trainer-sync.json</code>. Downloaded recordings stay on each device. Listen's Library reads recordings from a second private gist, “Kreol trainer media”, with the same token. Create a token at <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Kreol%20trainer" target="_blank" rel="noopener">github.com/settings/tokens</a> with only the <b>gist</b> scope. It's stored on this device only.</p>
 
       <h2 class="group-title">Progress</h2>
       <div class="group">

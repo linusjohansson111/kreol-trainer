@@ -33,11 +33,7 @@ let later: Later | null = null;
 function setUpLater(): Later {
   later ??= {
     deck: new DeckView(app, () => cards.invalidate()),
-    listen: new ListenView(
-      app,
-      () => view === "listen",
-      () => cards.invalidate(),
-    ),
+    listen: new ListenView(() => view === "listen"),
     settings: new SettingsView(app, (force) => cards.invalidate(force)),
   };
   return later;
@@ -131,9 +127,7 @@ document.addEventListener(
 // Records merged in from another device: refresh what depends on them. Deck and Settings
 // follow the store themselves.
 app.store.onChange((origin) => {
-  if (origin !== "remote") return;
-  cards.invalidate();
-  later?.listen.refresh();
+  if (origin === "remote") cards.invalidate();
 });
 
 addEventListener("hashchange", (e) => {

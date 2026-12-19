@@ -2,12 +2,13 @@
  * The Listen Library: recordings in the user's second private gist, "Kreol trainer media".
  * The gist is found by listing gists with the sync token; its files are read from
  * gist.githubusercontent.com, never through `GET /gists/<id>` (which returns every file's content).
- * Downloads and their transcripts stay on the device (IndexedDB). Only the user's own line edits
- * sync, as a small patch in the `clips` collection.
+ * Only recordings Claude has reviewed are listed, and only a version 2 transcript plays
+ * (`specs/listen-play-only.md`). Downloads and their transcripts stay on the device (IndexedDB);
+ * nothing about the Library syncs.
  */
 import { deleteMedia, getMedia, mediaIds, putMedia } from "./media";
-import { loadLocal, type Store } from "./store";
-import type { Line } from "./subs";
+import { loadLocal } from "./store";
+import type { Line, Word } from "./subs";
 import { findGist, SyncError } from "./sync";
 
 export const MEDIA_GIST = "Kreol trainer media";
@@ -15,10 +16,9 @@ const RAW = "https://gist.githubusercontent.com";
 const INDEX = "index.json";
 const CACHE = "kreol.library";
 
-export type Source = "paradisec" | "soundcloud" | "allo-maurice";
-export type TranscriptKind = "human" | "machine-draft";
+export type Source = "paradisec" | "soundcloud" | "allo-maurice" | "added";
 
-/** One recording in the media gist's index.json. */
+/** One reviewed recording in the media gist's index.json. */
 export interface LibItem {
   id: string;
   title: string;
@@ -27,8 +27,8 @@ export interface LibItem {
   durationSec: number;
   audio: string;
   bytes: number;
-  transcript: string | null;
-  transcriptKind: TranscriptKind | null;
+  transcript: string;
+  /** "" when the index gives none. */
   credit: string;
 }
 
@@ -37,15 +37,8 @@ export const SOURCES: Record<Source, string> = {
   paradisec: "Corpus",
   soundcloud: "Enquête en Direct",
   "allo-maurice": "Allô Maurice",
+  added: "Added",
 };
-
-export function kindLabel(kind: TranscriptKind | null): string {
-  return kind === "machine-draft"
-    ? "Machine draft, unverified"
-    : kind === "human"
-      ? "Human transcript"
-      : "No transcript yet";
-}
 
 /** "31 MB", "820 KB". */
 export function fmtBytes(n: number): string {
@@ -89,12 +82,14 @@ function file(v: unknown, ext: string): string | null {
   return typeof v === "string" && FILE.test(v) && v.endsWith(ext) ? v : null;
 }
 
+/** A reviewed item, or null for anything else (any other status, or a bad field). */
 function toItem(x: unknown): LibItem | null {
   if (!x || typeof x !== "object") return null;
   const o = x as Record<string, unknown>;
+  if (o.status !== "reviewed") return null;
   const id = typeof o.id === "string" && FILE.test(o.id) ? o.id : null;
   const title = str(o.title);
-  const credit = str(o.credit);
+  const credit = o.credit == null ? "" : str(o.credit);
   const source =
     typeof o.source === "string" && Object.hasOwn(SOURCES, o.source)
       ? (o.source as Source)
@@ -108,21 +103,17 @@ function toItem(x: unknown): LibItem | null {
   const durationSec = num(o.durationSec);
   const bytes = num(o.bytes);
   const audio = file(o.audio, ".m4a");
-  const transcript = o.transcript == null ? null : file(o.transcript, ".json");
-  const kind =
-    o.transcriptKind === "human" || o.transcriptKind === "machine-draft"
-      ? o.transcriptKind
-      : null;
+  const transcript = file(o.transcript, ".json");
   if (
     !id ||
     !title ||
-    !credit ||
+    credit == null ||
     !source ||
     !date ||
     durationSec == null ||
     bytes == null ||
     !audio ||
-    (o.transcript != null && (!transcript || !kind))
+    !transcript
   )
     return null;
   return {
@@ -134,12 +125,14 @@ function toItem(x: unknown): LibItem | null {
     audio,
     bytes,
     transcript,
-    transcriptKind: transcript ? kind : null,
     credit,
   };
 }
 
-/** The usable items of an index.json, newest first. Bad items are skipped, unknown fields dropped. */
+/**
+ * The reviewed items of an index.json, newest first. Items of any other status (or none) and bad
+ * items are skipped, unknown fields dropped.
+ */
 export function parseIndex(data: unknown): LibItem[] {
   const raw = (data as { items?: unknown } | null)?.items;
   if (!Array.isArray(raw)) return [];
@@ -160,22 +153,50 @@ function time(v: unknown): number | null {
   return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
 }
 
-/** A `.lines.json` file's lines, as the Listen player plays them: timed lines in start order. */
-export function parseTranscript(data: unknown): Line[] {
-  const raw = (data as { lines?: unknown } | null)?.lines;
-  if (!Array.isArray(raw)) return [];
-  const out: Line[] = [];
-  for (const x of raw) {
-    if (!x || typeof x !== "object") continue;
-    const o = x as Record<string, unknown>;
-    const text =
-      typeof o.text === "string" ? o.text.replace(/\s+/g, " ").trim() : "";
-    if (!text) continue;
-    const t0 = time(o.t0);
-    const t1 = time(o.t1);
-    out.push({ t0, t1: t0 != null && t1 != null && t1 > t0 ? t1 : null, text });
+/** A timed span: both times set, ending after it starts. */
+function span(o: Record<string, unknown>): { t0: number; t1: number } | null {
+  const t0 = time(o.t0);
+  const t1 = time(o.t1);
+  return t0 != null && t1 != null && t1 > t0 ? { t0, t1 } : null;
+}
+
+function toWord(x: unknown): Word | null {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const t = span(o);
+  const w = str(o.w)?.replace(/\s+/g, " ");
+  const en = str(o.en)?.replace(/\s+/g, " ");
+  return t && w && en ? { ...t, w, en, fr: o.fr === true } : null;
+}
+
+function toLine(x: unknown): Line | null {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const t = span(o);
+  if (!t || !Array.isArray(o.words)) return null;
+  const words: Word[] = [];
+  for (const w of o.words) {
+    const word = toWord(w);
+    if (word) words.push(word);
   }
-  return out.sort((a, b) => (a.t0 ?? 1e9) - (b.t0 ?? 1e9));
+  return words.length
+    ? { ...t, words: words.sort((a, b) => a.t0 - b.t0) }
+    : null;
+}
+
+/**
+ * A version 2 `<id>.lines.json`'s lines in start order, or null for any other version: nothing
+ * else may play. Bad lines and words are skipped.
+ */
+export function parseTranscript(data: unknown): Line[] | null {
+  const d = data as { version?: unknown; lines?: unknown } | null;
+  if (d?.version !== 2 || !Array.isArray(d.lines)) return null;
+  const out: Line[] = [];
+  for (const x of d.lines) {
+    const l = toLine(x);
+    if (l) out.push(l);
+  }
+  return out.sort((a, b) => a.t0 - b.t0);
 }
 
 // ---------- reading the media gist ----------
@@ -258,45 +279,24 @@ async function rawJson(
   }
 }
 
-/** Every id the index names, usable item or not; null when it has no items list at all. */
-function listedIds(data: unknown): Set<string> | null {
-  const raw = (data as { items?: unknown } | null)?.items;
-  if (!Array.isArray(raw)) return null;
-  const ids = new Set<string>();
-  for (const x of raw) {
-    const id = (x as { id?: unknown } | null)?.id;
-    if (typeof id === "string") ids.add(id);
-  }
-  return ids;
-}
-
-/**
- * The media gist and its items, or null when there is no media gist. `listed` holds every id
- * the index names, so a download is only dropped once its item is really gone.
- */
+/** The media gist and its reviewed items, or null when there is no media gist. */
 export async function loadIndex(
   token: string,
   fetchFn: typeof fetch = fetch,
-): Promise<{
-  gist: MediaGist;
-  items: LibItem[];
-  listed: Set<string> | null;
-} | null> {
+): Promise<{ gist: MediaGist; items: LibItem[] } | null> {
   const gist = await findMediaGist(token, fetchFn);
   if (!gist) return null;
-  const data = await rawJson(gist, INDEX, fetchFn);
-  return { gist, items: parseIndex(data), listed: listedIds(data) };
+  return { gist, items: parseIndex(await rawJson(gist, INDEX, fetchFn)) };
 }
 
+/** The item's transcript lines, or null when it isn't a version 2 transcript. */
 export async function fetchTranscript(
   g: MediaGist,
   item: LibItem,
   fetchFn: typeof fetch = fetch,
   signal?: AbortSignal,
-): Promise<Line[]> {
-  return item.transcript
-    ? parseTranscript(await rawJson(g, item.transcript, fetchFn, signal))
-    : [];
+): Promise<Line[] | null> {
+  return parseTranscript(await rawJson(g, item.transcript, fetchFn, signal));
 }
 
 /** The item's audio as an `audio/mp4` blob, reporting bytes as they arrive. */
@@ -330,171 +330,12 @@ export async function fetchAudio(
   return new Blob(parts, { type: "audio/mp4" });
 }
 
-// ---------- the user's line edits ----------
-
-/** At base line `at`, remove `n` lines and put these in their place. */
-export type Hunk = [at: number, n: number, add: Line[]];
-
-const lineKey = (l: Line) => `${l.t0 ?? ""}|${l.t1 ?? ""}|${l.text}`;
-
-/** A short fingerprint of a transcript, to notice when the gist's copy changes. */
-export function hashLines(lines: Line[]): string {
-  let h = 0x811c9dc5;
-  for (const l of lines) {
-    const s = `${lineKey(l)}\n`;
-    for (let i = 0; i < s.length; i++)
-      h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
-  }
-  return `${lines.length}:${(h >>> 0).toString(36)}`;
-}
-
-/**
- * The edits that turn `a` into `b`, as few hunks as Myers' diff finds. Past `maxD` edits it
- * gives up and replaces the whole differing middle in one hunk.
- */
-export function diffLines(a: Line[], b: Line[], maxD = 400): Hunk[] {
-  const A = a.map(lineKey);
-  const B = b.map(lineKey);
-  let s = 0;
-  while (s < A.length && s < B.length && A[s] === B[s]) s++;
-  let ea = A.length;
-  let eb = B.length;
-  while (ea > s && eb > s && A[ea - 1] === B[eb - 1]) {
-    ea--;
-    eb--;
-  }
-  const n = ea - s;
-  const m = eb - s;
-  if (!n && !m) return [];
-  const copy = (from: number, to: number) => structuredClone(b.slice(from, to));
-  const lim = Math.min(n + m, maxD);
-  const off = lim + 1;
-  const v = new Int32Array(2 * lim + 3);
-  // trace[d]: v before step d, for diagonals -d-1..d+1.
-  const trace: Int32Array[] = [];
-  let found = false;
-  search: for (let d = 0; d <= lim; d++) {
-    trace.push(v.slice(off - d - 1, off + d + 2));
-    for (let k = -d; k <= d; k += 2) {
-      let x =
-        k === -d || (k !== d && v[off + k - 1] < v[off + k + 1])
-          ? v[off + k + 1]
-          : v[off + k - 1] + 1;
-      let y = x - k;
-      while (x < n && y < m && A[s + x] === B[s + y]) {
-        x++;
-        y++;
-      }
-      v[off + k] = x;
-      if (x >= n && y >= m) {
-        found = true;
-        break search;
-      }
-    }
-  }
-  if (!found) return [[s, n, copy(s, eb)]];
-  // Walk back from the end: each step d > 0 is one deletion or insertion.
-  const ops: { x: number; y: number | null }[] = [];
-  let x = n;
-  let y = m;
-  for (let d = trace.length - 1; d > 0; d--) {
-    const t = trace[d];
-    const at = (k: number) => t[k + d + 1];
-    const k = x - y;
-    const pk = k === -d || (k !== d && at(k - 1) < at(k + 1)) ? k + 1 : k - 1;
-    const px = at(pk);
-    const py = px - pk;
-    // Insertion of B[py] before A[px], or deletion of A[px].
-    ops.push({ x: px, y: pk === k + 1 ? py : null });
-    x = px;
-    y = py;
-  }
-  const hunks: Hunk[] = [];
-  for (const op of ops.reverse()) {
-    const ax = s + op.x;
-    let h = hunks[hunks.length - 1];
-    if (!h || h[0] + h[1] !== ax) {
-      h = [ax, 0, []];
-      hunks.push(h);
-    }
-    if (op.y == null) h[1]++;
-    else h[2].push(structuredClone(b[s + op.y]));
-  }
-  return hunks;
-}
-
-/** The base transcript with the hunks applied (fresh line objects). */
-export function applyHunks(base: Line[], hunks: Hunk[]): Line[] {
-  const out: Line[] = [];
-  let i = 0;
-  for (const [at, n, add] of hunks) {
-    if (at < i || at + n > base.length) return structuredClone(base);
-    out.push(...base.slice(i, at), ...add);
-    i = at + n;
-  }
-  out.push(...base.slice(i));
-  return structuredClone(out);
-}
-
-/** The `clips` key of a Library item's line edits. Own recordings never start with it. */
-export const libKey = (id: string) => `lib:${id}`;
-export const isLibKey = (key: string) => key.startsWith("lib:");
-
-/**
- * A Library item's line edits. `title` and the empty `lines` let builds from before the Library,
- * which list every `clips` record as a recording, show it instead of crashing.
- */
-interface LibEdits {
-  lib: string;
-  title: string;
-  lines: [];
-  base: string;
-  hunks: Hunk[];
-}
-
-/**
- * The lines to play for a Library item: the gist's transcript plus the user's edits. `stale`
- * when the edits were made to a transcript the gist has since replaced, so they're left out.
- */
-export function libLines(
-  store: Store,
-  id: string,
-  base: Line[],
-): { lines: Line[]; stale: boolean } {
-  const e = store.get<LibEdits>("clips", libKey(id));
-  if (!e || !Array.isArray(e.hunks))
-    return { lines: structuredClone(base), stale: false };
-  if (e.base !== hashLines(base))
-    return { lines: structuredClone(base), stale: true };
-  return { lines: applyHunks(base, e.hunks), stale: false };
-}
-
-/** Keeps the user's version of a Library item's lines: only what differs from the gist's. */
-export function saveLibLines(
-  store: Store,
-  id: string,
-  base: Line[],
-  lines: Line[],
-  title: string,
-): void {
-  const hunks = diffLines(base, lines);
-  if (!hunks.length) store.del("clips", libKey(id));
-  else
-    store.put("clips", libKey(id), {
-      lib: id,
-      title,
-      lines: [],
-      base: hashLines(base),
-      hunks,
-    } satisfies LibEdits);
-}
-
 // ---------- the Library on this device ----------
 
-/** A downloaded item's transcript, as fetched with its audio. */
+/** A downloaded item's transcript, saved with its audio. `file` and `bytes` say which version. */
 interface Cached {
-  file: string | null;
-  kind: TranscriptKind | null;
+  file: string;
+  bytes: number;
   lines: Line[];
 }
 
@@ -516,7 +357,14 @@ function loadCache(): CacheDoc {
 
 function saveCache(d: CacheDoc): void {
   try {
-    globalThis.localStorage?.setItem(CACHE, JSON.stringify(d));
+    // Saved as the index it came from, so the cache is parsed by the same rules.
+    globalThis.localStorage?.setItem(
+      CACHE,
+      JSON.stringify({
+        gist: d.gist,
+        items: d.items.map((i) => ({ ...i, status: "reviewed" })),
+      }),
+    );
   } catch {
     /* quota or private mode */
   }
@@ -524,13 +372,19 @@ function saveCache(d: CacheDoc): void {
 
 const NO_TOKEN =
   "Add your GitHub token in Settings to see the recordings in your media gist.";
+const NEWER =
+  "This recording needs a newer version of the app. It's hidden until the app updates.";
+
+/** Which version of an item a download or a failed transcript belongs to. */
+const version = (i: LibItem) => `${i.id}|${i.transcript}|${i.bytes}`;
 
 /**
  * The index (cached on the device, refreshed when Listen opens), downloads in progress and the
  * downloaded items. Listeners get an item id when only that item's download progressed.
+ * Constructing it clears the device of downloads the Library no longer lists.
  */
 export class Library {
-  items: LibItem[];
+  private all: LibItem[];
   gist: MediaGist | null;
   /** What went wrong on the last refresh, if anything. */
   error: LibraryError | null = null;
@@ -538,23 +392,35 @@ export class Library {
   missing = false;
   downloaded = new Set<string>();
   progress = new Map<string, { got: number; total: number }>();
+  /** Item versions whose transcript this app can't play (an unknown version): hidden. */
+  private unplayable = new Set<string>();
   private aborts = new Map<string, AbortController>();
   private refreshing: Promise<void> | null = null;
   private listeners = new Set<(id?: string) => void>();
   /** Settles once `downloaded` holds what IndexedDB has. */
   readonly ready: Promise<void>;
+  /** Settles once the launch's clean-up of stale downloads is done. */
+  readonly pruned: Promise<void>;
 
   constructor(
     private token: () => string | undefined = () => loadLocal().token,
     private fetchFn: typeof fetch = (i, init) => fetch(i, init),
   ) {
     const c = loadCache();
-    this.items = c.items;
+    this.all = c.items;
     this.gist = c.gist;
     this.ready = mediaIds("library").then((ids) => {
       for (const id of ids) this.downloaded.add(id);
       this.emit();
     });
+    this.pruned = this.prune();
+  }
+
+  /** The listed items: reviewed, and not known to be unplayable here. */
+  get items(): LibItem[] {
+    return this.unplayable.size
+      ? this.all.filter((i) => !this.unplayable.has(version(i)))
+      : this.all;
   }
 
   onChange(fn: (id?: string) => void): void {
@@ -585,15 +451,9 @@ export class Library {
       this.error = null;
       this.missing = !got;
       this.gist = got?.gist ?? null;
-      this.items = got?.items ?? [];
-      saveCache({ gist: this.gist, items: this.items });
-      // Downloads the index no longer names would take space with no way to reach them.
-      const listed = got?.listed;
-      if (listed) {
-        await this.ready;
-        for (const id of this.downloaded)
-          if (!listed.has(id)) void this.remove(id);
-      }
+      this.all = got?.items ?? [];
+      saveCache({ gist: this.gist, items: this.all });
+      await this.prune();
     } catch (e) {
       this.error =
         e instanceof LibraryError
@@ -601,6 +461,25 @@ export class Library {
           : new LibraryError("The Library couldn't load.");
     }
     this.emit();
+  }
+
+  /**
+   * Deletes the downloads (audio and transcript) of items that aren't listed, or whose listed
+   * version differs from the one on the device (the gist's audio was replaced).
+   */
+  private async prune(): Promise<void> {
+    await this.ready;
+    const ids = new Set([
+      ...(await mediaIds("library")),
+      ...(await mediaIds("transcripts")),
+    ]);
+    for (const id of ids) {
+      if (this.progress.has(id)) continue;
+      const it = this.item(id);
+      const t = await getMedia<Cached>(id, "transcripts");
+      if (!it || !t || t.file !== it.transcript || t.bytes !== it.bytes)
+        await this.remove(id);
+    }
   }
 
   /** Downloads an item's transcript and audio. False when cancelled; throws on failure. */
@@ -613,6 +492,10 @@ export class Library {
     this.emit();
     try {
       const lines = await fetchTranscript(g, item, this.fetchFn, ctl.signal);
+      if (!lines) {
+        this.unplayable.add(version(item));
+        throw new LibraryError(NEWER);
+      }
       const blob = await fetchAudio(
         g,
         item,
@@ -623,7 +506,8 @@ export class Library {
         this.fetchFn,
         ctl.signal,
       );
-      await putMedia(item.id, this.cached(item, lines), "transcripts");
+      const t: Cached = { file: item.transcript, bytes: item.bytes, lines };
+      await putMedia(item.id, t, "transcripts");
       await putMedia(item.id, blob, "library");
       this.downloaded.add(item.id);
       return true;
@@ -649,47 +533,23 @@ export class Library {
   }
 
   /**
-   * A downloaded item's audio and transcript. The transcript is fetched again when the index
-   * lists a different one (a draft finished, or a human transcript replaced it) and the
-   * network allows; otherwise the device's copy plays.
+   * A downloaded item's audio and transcript, or null (and the download is dropped) when the
+   * device doesn't hold this version of it.
    */
-  async open(item: LibItem): Promise<{
-    blob: Blob;
-    lines: Line[];
-    kind: TranscriptKind | null;
-  } | null> {
+  async open(item: LibItem): Promise<{ blob: Blob; lines: Line[] } | null> {
     const blob = await getMedia<Blob>(item.id, "library");
-    if (!blob) {
-      this.downloaded.delete(item.id);
-      this.emit();
+    const t = await getMedia<Cached>(item.id, "transcripts");
+    if (
+      !blob ||
+      !t ||
+      t.file !== item.transcript ||
+      t.bytes !== item.bytes ||
+      !Array.isArray(t.lines)
+    ) {
+      await this.remove(item.id);
       return null;
     }
-    let t = await getMedia<Cached>(item.id, "transcripts");
-    if (
-      this.gist &&
-      item.transcript &&
-      (t?.file !== item.transcript || t.kind !== item.transcriptKind)
-    ) {
-      try {
-        t = this.cached(
-          item,
-          await fetchTranscript(
-            this.gist,
-            item,
-            this.fetchFn,
-            AbortSignal.timeout(8000),
-          ),
-        );
-        await putMedia(item.id, t, "transcripts");
-      } catch {
-        /* offline or slow: keep the device's copy */
-      }
-    }
-    return { blob, lines: t?.lines ?? [], kind: t?.kind ?? null };
-  }
-
-  private cached(item: LibItem, lines: Line[]): Cached {
-    return { file: item.transcript, kind: item.transcriptKind, lines };
+    return { blob, lines: t.lines };
   }
 
   private emit(id?: string): void {

@@ -16,6 +16,7 @@ colors:
   blue-tint: "#edf2ff"
   again-red: "#c8322b"
   red-tint: "#fdeeed"
+  french-amber: "#a15500"
 typography:
   headword:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
@@ -212,12 +213,12 @@ A near-monochrome palette of white, cool greys and near-black, with one clean da
 
 ### Primary
 
-- **Daylight Blue** (#2a63f0): a 4.5:1-safe rendition of #2F6BFF (5.07:1 on white, 4.61:1 on the grey fill). Primary actions (Save, Good, play, Mark, the header action), the active tab, the word being spoken and the playing transcript line, translated words, switched-on chips and switches, links and the back button. Pressed and hover: **Pressed Blue** (#1f52d4).
+- **Daylight Blue** (#2a63f0): a 4.5:1-safe rendition of #2F6BFF (5.07:1 on white, 4.61:1 on the grey fill). Primary actions (Save, Good, play, the header action), the active tab, the word being spoken and the playing transcript line, translated words, switched-on chips and switches, links and the back button. Pressed and hover: **Pressed Blue** (#1f52d4).
 - **Blue Tint** (#edf2ff): the ground for the speaker button, switched-on chips, translated-word pills, the playing transcript line and the done mark.
 
 ### Neutral
 
-- **White** (#ffffff): the page, the flashcard, sheets, the word bar, the toast and text fields.
+- **White** (#ffffff): the page, the flashcard, sheets, the toast and text fields.
 - **Fill** (#f3f4f6): every contained surface that isn't floating: settings groups, the recordings list, the subtitle stage, grade buttons, secondary buttons and chips. **Fill Pressed** (#e9ebef) is its hover and pressed state.
 - **Hairline** (#e6e8ec) between list rows on white; **Separator** (#dcdfe4) between rows inside a grey group.
 - **Ink** (#111318): text, the headword, icons on the transport.
@@ -228,6 +229,7 @@ A near-monochrome palette of white, cool greys and near-black, with one clean da
 ### Semantic
 
 - **Again Red** (#c8322b): the Again label and error text (sync failures, form errors), with **Red Tint** (#fdeeed) behind form errors.
+- **French Amber** (#a15500): pure French words in a Listen transcript, always in italics too (5.0:1 on the grey fill, 4.9:1 on the blue tint). Amber stays apart from the blue for red-green colour blindness.
 
 ### Named Rules
 
@@ -247,7 +249,7 @@ A near-monochrome palette of white, cool greys and near-black, with one clean da
 - **Large Title** (700, 34px, 1.1, -0.02em): Deck and Listen page titles. **Title** (700, 28px): the open recording's title, balanced.
 - **Prompt** (600, 28px, 1.2): the English front when cards run English first.
 - **Subtitle** (500, 24px, 1.4): the current line in the Listen stage, centred and balanced.
-- **Section Title** (700, 22px, 1.25): sheet titles, the Listen guide, the done state. Transcript heading is 20px.
+- **Section Title** (700, 22px, 1.25): sheet titles, the done state. Transcript heading is 20px.
 - **Meaning** (500, 22px, 1.3): the English answer on the card.
 - **Body** (400, 17px, 1.4): rows, fields, list Kreol (600), settings rows.
 - **Button** (600, 16px; 15px on small buttons and chips): every button label.
@@ -262,7 +264,7 @@ A near-monochrome palette of white, cool greys and near-black, with one clean da
 
 ## Layout
 
-One column, 16px gutters plus safe-area insets, capped at 640px of content. Spacing steps are 4, 8, 12, 16, 20, 24 and 32px; more space sits above a group title (28px) than below it (8px). Cards fill the viewport between the one-line session header and the tab bar, with the grade row's height reserved so nothing shifts on reveal. Settings and the recordings list are inset grouped lists; the deck is a plain list with hairlines. Every touch target is at least 44px: small buttons and chips extend their hit area with a transparent pseudo-element, and the speed select overhangs its chip. At 900px and wider the tab bar becomes an 88px left rail and the card column narrows to 560px.
+One column, 16px gutters plus safe-area insets, capped at 640px of content. Spacing steps are 4, 8, 12, 16, 20, 24 and 32px; more space sits above a group title (28px) than below it (8px). Cards fill the viewport between the one-line session header and the tab bar, with the grade row's height reserved so nothing shifts on reveal. Settings and the recordings list are inset grouped lists; the deck is a plain list with hairlines. Every touch target is at least 44px: small buttons and chips extend their hit area with a transparent pseudo-element. At 900px and wider the tab bar becomes an 88px left rail and the card column narrows to 560px.
 
 ## Elevation & Depth
 
@@ -271,14 +273,14 @@ Flat by default, with tonal layering (white on grey, grey on white). Exactly one
 **Shadow Vocabulary:**
 
 - **Card** (`0 0 0 1px rgb(17 19 24 / 0.05), 0 1px 2px rgb(17 19 24 / 0.04), 0 10px 30px -8px rgb(17 19 24 / 0.1)`): the flashcard only.
-- **Float** (`0 0 0 1px rgb(17 19 24 / 0.05), 0 2px 6px rgb(17 19 24 / 0.05), 0 16px 40px -10px rgb(17 19 24 / 0.2)`): sheets, the word bar, the toast.
+- **Float** (`0 0 0 1px rgb(17 19 24 / 0.05), 0 2px 6px rgb(17 19 24 / 0.05), 0 16px 40px -10px rgb(17 19 24 / 0.2)`): sheets, the toast.
 - **Tab bar**: white at 90% with a 20px backdrop blur and a 1px hairline on top, so content reads through as it scrolls under.
 
 **The One Lifted Card Rule.** Only the flashcard casts a shadow on the page. Groups, the stage, lists and buttons are flat fills.
 
 ## Shapes
 
-Gently rounded, never sharp and never blobby: 16px on cards, groups, the stage, the media box and sheets (top corners only on phones); 14px on grade buttons and the Mark button; 12px on buttons, fields and transcript lines; 10px on small buttons; 6–7px on tags and translated-word pills; full pills on chips; circles for the speaker (44px), icon buttons (44px), the play button (64px) and the done mark (56px). Icons are authored line icons on a 24px grid at a 1.8 stroke with round caps; filled shapes only for play, pause, skip and the speaker cone.
+Gently rounded, never sharp and never blobby: 16px on cards, groups, the stage, the media box and sheets (top corners only on phones); 14px on grade buttons; 12px on buttons, fields and transcript lines; 10px on small buttons; 6–7px on tags and translated-word pills; full pills on chips; circles for the speaker (44px), icon buttons (44px), the play button (64px) and the done mark (56px). Icons are authored line icons on a 24px grid at a 1.8 stroke with round caps; filled shapes only for play, pause, skip and the speaker cone.
 
 ## Components
 
@@ -294,13 +296,13 @@ Four equal grey fills, 60px tall, 14px corners: label (Button) over interval (12
 
 - **Primary**: blue fill, white 16px/600 label, 44px, 12px corners. Hover and pressed: Pressed Blue. Press scales to 0.97.
 - **Secondary**: grey fill, ink label. Inside a grey group or panel it flips to white.
-- **Header action** ("New card", "Add recording"): blue tint with a blue label, so the large title keeps the lead.
+- **Header action** ("New card"): blue tint with a blue label, so the large title keeps the lead.
 - **Destructive** ("Hide card", "Delete card"): no fill, ink label with a trash glyph, on the left of the sheet actions. The confirm button in a confirmation sheet is filled ink.
 - **Disabled**: 40% opacity, no press.
 
 ### Chips
 
-Pills, 36px face with a 44px hit area, grey fill, 15px/500 Ink Soft. Switched on: blue tint, blue 600 label and a check glyph, so the state never rests on colour alone. The speed chip holds a transparent 16px select.
+Pills, 36px face with a 44px hit area, grey fill, 15px/500 Ink Soft. Switched on: blue tint, blue 600 label and a check glyph, so the state never rests on colour alone.
 
 ### Inputs
 
@@ -314,9 +316,9 @@ Tab bar: three tabs (Cards, Listen, Deck), 26px line icons over 11px labels, Mut
 
 Deck rows: Kreol (17px/600) over English (15px, Muted), status right (new in Ink Soft, due in Ink 600, intervals Muted), a quiet grey speaker; hairlines between rows. Settings and recordings: grey groups with 16px corners and inset separators; action rows carry a chevron.
 
-### Listen Stage and Word Bar
+### Listen Stage
 
-The current line sits large and centred on a grey stage. With word follow on, words still to come are Edge grey, spoken words Ink, and the current word blue with a 2px underline. A tapped word becomes a blue-tint pill holding its English meaning. The word bar floats above the tab bar in white with the Float shadow: Kreol word (20px/600), meaning in blue, then speaker, Edit or Add meaning, "+ Card" and close.
+The player only plays: play and pause, a seek bar, previous and next sentence, and a transcript that follows playback (scrolling it by hand pauses the following for a few seconds). The current line sits large and centred on a grey stage. Kreol words are plain Ink; a pure French word is French Amber in italics. The word being said turns blue as a 2px underline sweeps in under it (220ms); with reduced motion the colour still fades but the underline just appears. A tapped word becomes a blue-tint pill holding its English meaning (white on the playing line), and a second tap restores it.
 
 ### Sheets and Toast
 

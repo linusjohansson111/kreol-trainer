@@ -4,13 +4,8 @@ import { ICON } from "../icons";
 import { esc } from "../text";
 import { $, closeSheet, openSheet, toast } from "../ui";
 
-/** Opens the card editor: a new card (optionally prefilled) or an existing one. */
-export function editCard(
-  app: App,
-  card: Card | null,
-  after: () => void,
-  pre: Partial<Card> = {},
-): void {
+/** Opens the card editor: a new card or an existing one. */
+export function editCard(app: App, card: Card | null, after: () => void): void {
   const isNew = !card;
   const c = card ?? {
     kr: "",
@@ -18,7 +13,6 @@ export function editCard(
     en: "",
     note: "",
     group: MY_CARDS,
-    ...pre,
   };
   const rec = card ? app.cardRecord(card.id) : undefined;
   const edited = !!card?.builtin && !!rec && !rec.hidden;
@@ -80,7 +74,7 @@ export function editCard(
     if (!card) {
       app.store.put("cards", customId(x.kr), {
         ...x,
-        group: pre.group || MY_CARDS,
+        group: MY_CARDS,
         custom: true,
       });
       toast("Card added. It joins your new cards.");

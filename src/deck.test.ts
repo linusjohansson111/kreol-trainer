@@ -1,14 +1,6 @@
 import { describe, expect, it } from "vitest";
 import deckRaw from "../data/deck.txt?raw";
-import glossRaw from "../data/glossary.txt?raw";
-import {
-  buildGlossary,
-  type Card,
-  customId,
-  mergeCards,
-  parseDeck,
-  parseGlossary,
-} from "./deck";
+import { type Card, customId, mergeCards, parseDeck } from "./deck";
 
 const built = parseDeck(deckRaw);
 
@@ -71,15 +63,5 @@ describe("customId", () => {
       `c-ki-manyer-${(1765000000000).toString(36)}`,
     );
     expect(customId("Ki manyer?").startsWith("b-")).toBe(false);
-  });
-});
-
-describe("buildGlossary", () => {
-  it("uses single-word cards (later ones win) and fills gaps from the glossary", () => {
-    const bg = buildGlossary(built, parseGlossary(glossRaw));
-    expect(bg.get("la")).toBe("the (after the noun)");
-    expect(bg.get("manze")).toBe("to eat");
-    expect(bg.get("moris")).toBe("Mauritius");
-    expect(bg.has("ki manyer")).toBe(false);
   });
 });

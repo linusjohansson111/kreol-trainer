@@ -1,22 +1,24 @@
 /**
- * Media in IndexedDB, so it survives a reload and plays offline: own recordings ("files", keyed by
- * clip id), and Library downloads ("library") and their transcripts ("transcripts"), keyed by
- * Library item id.
+ * Library downloads in IndexedDB, so they survive a reload and play offline: the audio
+ * ("library") and its transcript ("transcripts"), keyed by Library item id.
  */
 const DB = "kreol-media";
-export type MediaStore = "files" | "library" | "transcripts";
-const STORES: MediaStore[] = ["files", "library", "transcripts"];
+export type MediaStore = "library" | "transcripts";
+const STORES: MediaStore[] = ["library", "transcripts"];
 
 let dbp: Promise<IDBDatabase> | null = null;
 
 function open(): Promise<IDBDatabase> {
   if (!dbp) {
     dbp = new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB, 2);
+      const req = indexedDB.open(DB, 3);
       req.onupgradeneeded = () => {
+        const db = req.result;
         for (const s of STORES)
-          if (!req.result.objectStoreNames.contains(s))
-            req.result.createObjectStore(s);
+          if (!db.objectStoreNames.contains(s)) db.createObjectStore(s);
+        // Version 3: own recordings ("files") are gone, along with the audio they held.
+        if (db.objectStoreNames.contains("files"))
+          db.deleteObjectStore("files");
       };
       req.onsuccess = () => {
         const db = req.result;
@@ -54,7 +56,7 @@ async function tx<T>(
 export async function putMedia(
   id: string,
   value: unknown,
-  store: MediaStore = "files",
+  store: MediaStore,
 ): Promise<void> {
   // Ask the browser not to evict media under storage pressure (best effort).
   void navigator.storage?.persist?.().catch(() => false);
@@ -63,7 +65,7 @@ export async function putMedia(
 
 export async function getMedia<T = Blob>(
   id: string,
-  store: MediaStore = "files",
+  store: MediaStore,
 ): Promise<T | undefined> {
   try {
     return await tx<T | undefined>(store, "readonly", (s) => s.get(id));
@@ -74,7 +76,7 @@ export async function getMedia<T = Blob>(
 
 export async function deleteMedia(
   id: string,
-  store: MediaStore = "files",
+  store: MediaStore,
 ): Promise<void> {
   try {
     await tx(store, "readwrite", (s) => s.delete(id));
@@ -83,7 +85,7 @@ export async function deleteMedia(
   }
 }
 
-export async function mediaIds(store: MediaStore = "files"): Promise<string[]> {
+export async function mediaIds(store: MediaStore): Promise<string[]> {
   try {
     return (
       await tx<IDBValidKey[]>(store, "readonly", (s) => s.getAllKeys())

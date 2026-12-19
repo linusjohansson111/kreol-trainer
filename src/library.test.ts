@@ -1,23 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
-  applyHunks,
-  diffLines,
   fetchAudio,
   fetchTranscript,
   fmtBytes,
   fmtDur,
   type LibItem,
-  libKey,
-  libLines,
   loadIndex,
   MEDIA_GIST,
   parseIndex,
   parseTranscript,
   rawUrl,
-  saveLibLines,
 } from "./library";
 import { Store } from "./store";
-import { type Line, parseSubs } from "./subs";
 import { SYNC_FILE, syncOnce } from "./sync";
 
 const item = (over: Partial<LibItem> & { id: string }): LibItem => ({
@@ -28,32 +22,56 @@ const item = (over: Partial<LibItem> & { id: string }): LibItem => ({
   audio: `${over.id}.m4a`,
   bytes: 10_800_000,
   transcript: `${over.id}.lines.json`,
-  transcriptKind: "machine-draft",
   credit: "Radio One Maurice, Enquête en Direct (SoundCloud)",
   ...over,
 });
 
+/** An index entry as the media tools write it. */
+const entry = (
+  over: Partial<LibItem> & { id: string },
+  status = "reviewed",
+) => ({
+  ...item(over),
+  status,
+});
+
 describe("parseIndex", () => {
+  it("lists only reviewed items", () => {
+    const { status: _, ...missing } = entry({ id: "missing" });
+    const items = parseIndex({
+      version: 1,
+      items: [
+        missing,
+        entry({ id: "recorded" }, "recorded"),
+        entry({ id: "filtered" }, "filtered"),
+        entry({ id: "rejected" }, "rejected"),
+        entry({ id: "reviewed" }),
+        entry({ id: "odd" }, "Reviewed"),
+      ],
+    });
+    expect(items.map((i) => i.id)).toEqual(["reviewed"]);
+  });
+
   it("skips bad items, drops unknown fields and lists the rest newest first", () => {
-    const good = item({ id: "sc-2026-12-01-a" });
+    const good = entry({ id: "sc-2026-12-01-a" });
     const index = {
       version: 1,
       generatedBy: "radio-capture",
       items: [
         good,
         {
-          ...item({ id: "allo-2026-12-14" }),
+          ...entry({ id: "allo-2026-12-14" }),
           source: "allo-maurice",
-          transcript: null,
-          transcriptKind: null,
+          transcriptKind: "machine-draft",
           extra: { x: 1 },
         },
         {
-          ...item({ id: "pd-001" }),
+          ...entry({ id: "pd-001" }),
           source: "paradisec",
           date: "2003-05-17",
-          transcriptKind: "human",
         },
+        { ...entry({ id: "add-2026-12-18-tutor" }), source: "added" },
+        { ...entry({ id: "no-credit" }), credit: undefined },
         null,
         "not an item",
         { ...good, id: "dup", title: "first dup" },
@@ -64,30 +82,32 @@ describe("parseIndex", () => {
         { ...good, id: "bad-date", date: "14/12/2026" },
         { ...good, id: "bad-dur", durationSec: "1 h" },
         { ...good, id: "neg-bytes", bytes: -1 },
-        { ...good, id: "no-credit", credit: "" },
+        { ...good, id: "empty-credit", credit: "" },
         { ...good, id: "folder-audio", audio: "audio/x.m4a" },
         { ...good, id: "dot-audio", audio: "..m4a" },
         { ...good, id: "not-m4a", audio: "x.mp3" },
-        { ...good, id: "kindless", transcriptKind: null },
-        { ...good, id: "odd-kind", transcriptKind: "ai" },
+        { ...good, id: "no-transcript", transcript: null },
         { ...good, id: "folder-transcript", transcript: "transcripts/x.json" },
       ],
     };
     const items = parseIndex(JSON.parse(JSON.stringify(index)));
     expect(items.map((i) => i.id)).toEqual([
+      "add-2026-12-18-tutor",
       "allo-2026-12-14",
+      "no-credit",
       "sc-2026-12-01-a",
       "dup",
       "pd-001",
     ]);
-    expect(items[2].title).toBe("first dup");
-    expect(items[0]).toEqual({
+    expect(items[4].title).toBe("first dup");
+    expect(items[2].credit).toBe("");
+    expect(items[1]).toEqual({
       ...item({ id: "allo-2026-12-14" }),
       source: "allo-maurice",
-      transcript: null,
-      transcriptKind: null,
     });
-    expect(Object.keys(items[0]).sort()).toEqual(Object.keys(good).sort());
+    expect(Object.keys(items[1]).sort()).toEqual(
+      Object.keys(item({ id: "x" })).sort(),
+    );
   });
 
   it("treats a document with no items list as empty", () => {
@@ -96,137 +116,103 @@ describe("parseIndex", () => {
   });
 });
 
-describe("parseTranscript", () => {
-  it("gives the same lines Listen plays for the same subtitles", () => {
-    const json = {
-      lines: [
-        { t0: 3.4, t1: 6, text: "Mo bien, mersi.\nEk twa?" },
-        { t0: 0.2, t1: 1, text: "Alo!", speaker: "A" },
-        { t0: 1.5, t1: 3.25, text: "  Bonzour,  ki manyer? " },
-      ],
-    };
-    const srt =
-      "1\n00:00:00,200 --> 00:00:01,000\nAlo!\n\n2\n00:00:01,500 --> 00:00:03,250\nBonzour, ki manyer?\n\n3\n00:00:03,400 --> 00:00:06,000\nMo bien, mersi.\nEk twa?\n";
-    expect(parseTranscript(json)).toEqual(parseSubs(srt));
-  });
+const word = (t0: number, t1: number, w: string, en: string, fr?: true) => ({
+  t0,
+  t1,
+  w,
+  en,
+  ...(fr ? { fr } : {}),
+});
 
-  it("skips unusable lines and keeps untimed ones after the timed", () => {
+describe("parseTranscript", () => {
+  it("reads a version 2 transcript: lines in start order, words with their meanings and French flags", () => {
     expect(
       parseTranscript({
+        version: 2,
         lines: [
-          { t0: null, t1: null, text: "Untimed" },
-          { t0: 2, t1: 1, text: "Ends before it starts" },
-          { t0: "1", text: "String time" },
-          { t0: 1, t1: 2, text: "   " },
-          { t0: 1, t1: 2 },
-          7,
-          { t0: 0, t1: 0.5, text: "Zero" },
+          {
+            t0: 3,
+            t1: 4.5,
+            words: [word(3.6, 4.5, "kontan", "happy"), word(3, 3.5, "Mo", "I")],
+          },
+          {
+            t0: 0.2,
+            t1: 2,
+            words: [
+              word(0.2, 0.8, "Bonzour", "hello"),
+              word(0.9, 2, "monsieur", "sir", true),
+            ],
+            speaker: "A",
+          },
         ],
       }),
     ).toEqual([
-      { t0: 0, t1: 0.5, text: "Zero" },
-      { t0: 2, t1: null, text: "Ends before it starts" },
-      { t0: null, t1: null, text: "Untimed" },
-      { t0: null, t1: null, text: "String time" },
+      {
+        t0: 0.2,
+        t1: 2,
+        words: [
+          { t0: 0.2, t1: 0.8, w: "Bonzour", en: "hello", fr: false },
+          { t0: 0.9, t1: 2, w: "monsieur", en: "sir", fr: true },
+        ],
+      },
+      {
+        t0: 3,
+        t1: 4.5,
+        words: [
+          { t0: 3, t1: 3.5, w: "Mo", en: "I", fr: false },
+          { t0: 3.6, t1: 4.5, w: "kontan", en: "happy", fr: false },
+        ],
+      },
     ]);
-    expect(parseTranscript({})).toEqual([]);
-    expect(parseTranscript(null)).toEqual([]);
-  });
-});
-
-const L = (n: number): Line[] =>
-  Array.from({ length: n }, (_, i) => ({
-    t0: i * 2,
-    t1: i * 2 + 1.5,
-    text: `Liny ${i}`,
-  }));
-
-/** A tiny seeded random generator, so failures reproduce. */
-function rng(seed: number) {
-  return () => {
-    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-    return seed / 0x7fffffff;
-  };
-}
-
-describe("diffLines and applyHunks", () => {
-  it("rebuild any edited transcript from the base", () => {
-    const r = rng(7);
-    for (let round = 0; round < 200; round++) {
-      const base = L(Math.floor(r() * 40));
-      const b = structuredClone(base);
-      const edits = Math.floor(r() * 6);
-      for (let e = 0; e < edits; e++) {
-        const i = Math.floor(r() * (b.length + 1));
-        const what = r();
-        if (what < 0.3 && b.length) b.splice(Math.min(i, b.length - 1), 1);
-        else if (what < 0.6)
-          b.splice(i, 0, { t0: null, t1: null, text: `new ${e}` });
-        else if (b.length) b[Math.min(i, b.length - 1)].text += " (edited)";
-      }
-      const hunks = diffLines(base, b);
-      expect(applyHunks(base, hunks)).toEqual(b);
-      expect(hunks.reduce((n, h) => n + h[2].length, 0)).toBeLessThanOrEqual(
-        edits,
-      );
-    }
   });
 
-  it("falls back to one hunk past the edit limit, still exact", () => {
-    const base = L(50);
-    const b = base.map((l) => ({ ...l, t0: (l.t0 ?? 0) + 0.1 }));
-    const hunks = diffLines(base, b, 10);
-    expect(hunks).toHaveLength(1);
-    expect(applyHunks(base, hunks)).toEqual(b);
+  it("refuses any other version, so nothing unchecked plays", () => {
+    const lines = [{ t0: 0, t1: 1, words: [word(0, 1, "Alo", "hello")] }];
+    for (const version of [undefined, 1, 3, "2"])
+      expect(parseTranscript({ version, lines })).toBeNull();
+    expect(
+      parseTranscript({ lines: [{ t0: 0, t1: 1, text: "Machine draft" }] }),
+    ).toBeNull();
+    for (const d of [null, {}, { version: 2 }, { version: 2, lines: "x" }])
+      expect(parseTranscript(d)).toBeNull();
   });
 
-  it("ignores hunks that don't fit the base", () => {
-    const base = L(3);
-    expect(applyHunks(base, [[2, 5, []]])).toEqual(base);
-  });
-});
-
-describe("Library line edits", () => {
-  it("opens an item without writing to clips, and stores only the user's changes", () => {
-    const store = new Store(null);
-    const base = L(2000);
-    const open = libLines(store, "sc-1", base);
-    expect(open).toEqual({ lines: base, stale: false });
-    saveLibLines(store, "sc-1", base, open.lines, "Ep 1");
-    expect(store.snapshot().clips).toEqual({});
-
-    const edited = structuredClone(open.lines);
-    edited[1500].text = "Mo pe aprann kreol";
-    edited.splice(10, 1);
-    saveLibLines(store, "sc-1", base, edited, "Ep 1");
-    const rec = store.snapshot().clips[libKey("sc-1")];
-    expect(rec).toBeDefined();
-    expect(JSON.stringify(rec).length).toBeLessThan(300);
-    // Builds from before the Library list it as a recording instead of crashing.
-    expect(rec).toMatchObject({ title: "Ep 1", lines: [] });
-    expect(libLines(store, "sc-1", base)).toEqual({
-      lines: edited,
-      stale: false,
-    });
-
-    // The gist's transcript changed: the old edits no longer apply.
-    const newer = L(1999);
-    expect(libLines(store, "sc-1", newer)).toEqual({
-      lines: newer,
-      stale: true,
-    });
-
-    // Back to the gist's version: the edits go.
-    saveLibLines(store, "sc-1", base, base, "Ep 1");
-    expect(store.all("clips")).toEqual({});
-  });
-
-  it("returns fresh lines, so the player's edits can't leak into the base", () => {
-    const store = new Store(null);
-    const base = L(3);
-    const { lines } = libLines(store, "x", base);
-    lines[0].t0 = null;
-    expect(base[0].t0).toBe(0);
+  it("skips unusable lines and words", () => {
+    const ok = word(0, 1, "Wi", "yes");
+    expect(
+      parseTranscript({
+        version: 2,
+        lines: [
+          { t0: 2, t1: 1, words: [ok] },
+          { t0: null, t1: 1, words: [ok] },
+          { t0: 0, t1: 1 },
+          { t0: 0, t1: 1, words: [] },
+          { t0: 0, t1: 1, words: [word(0, 1, "  ", "x")] },
+          7,
+          {
+            t0: 5,
+            t1: 6,
+            words: [
+              ok,
+              word(5, 5, "Zero", "length"),
+              { t0: 5, t1: 6, w: "Nomeaning" },
+              { ...word(5, 6, "Fr", "only true counts"), fr: "yes" },
+              null,
+            ],
+          },
+        ],
+      }),
+    ).toEqual([
+      {
+        t0: 5,
+        t1: 6,
+        words: [
+          { t0: 0, t1: 1, w: "Wi", en: "yes", fr: false },
+          { t0: 5, t1: 6, w: "Fr", en: "only true counts", fr: false },
+        ],
+      },
+    ]);
+    expect(parseTranscript({ version: 2, lines: [] })).toEqual([]);
   });
 });
 
@@ -236,11 +222,15 @@ function fakeGitHub() {
     "index.json": {
       version: 1,
       items: [
-        item({ id: "sc-1", bytes: 6 }),
-        { ...item({ id: "typo" }), durationSec: "600" },
+        entry({ id: "sc-1", bytes: 6 }),
+        entry({ id: "sc-2" }, "filtered"),
+        { ...entry({ id: "typo" }), durationSec: "600" },
       ],
     },
-    "sc-1.lines.json": { lines: [{ t0: 0, t1: 1, text: "Bonzour" }] },
+    "sc-1.lines.json": {
+      version: 2,
+      lines: [{ t0: 0, t1: 1, words: [word(0, 1, "Bonzour", "hello")] }],
+    },
   };
   const gists: Record<
     string,
@@ -298,12 +288,14 @@ describe("reading the media gist", () => {
     const got = await loadIndex("tok", gh.fetchFn);
     expect(got?.gist).toEqual({ owner: "me", id: "media" });
     expect(got?.items.map((i) => i.id)).toEqual(["sc-1"]);
-    // A download is dropped only once the index stops naming it, not when one field is bad.
-    expect(got?.listed).toEqual(new Set(["sc-1", "typo"]));
     const g = got?.gist ?? { owner: "", id: "" };
     const it = got?.items[0] as LibItem;
     expect(await fetchTranscript(g, it, gh.fetchFn)).toEqual([
-      { t0: 0, t1: 1, text: "Bonzour" },
+      {
+        t0: 0,
+        t1: 1,
+        words: [{ t0: 0, t1: 1, w: "Bonzour", en: "hello", fr: false }],
+      },
     ]);
     const seen: number[] = [];
     const blob = await fetchAudio(g, it, (n) => seen.push(n), gh.fetchFn);

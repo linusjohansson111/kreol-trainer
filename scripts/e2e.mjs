@@ -1,7 +1,7 @@
 // End-to-end check of Listen's Library. Builds the app into a temporary folder, serves it with
 // `vite preview` and drives it with Playwright's Chromium at iPhone size. GitHub's gists API and
-// the gist raw host are mocked with a synthetic fixture (a deck clip as the recording), so no
-// real media is involved. Usage: npm run e2e
+// the gist raw host are mocked with a synthetic fixture (a deck clip as the recording, with a
+// version 2 transcript), so no real media is involved. Usage: npm run e2e
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
@@ -13,58 +13,63 @@ const SYNC_FILE = "kreol-trainer-sync.json";
 const audio = readFileSync("public/audio/b-to-pe-vini-manze.m4a");
 const ID = "sc-2026-12-10-enket";
 const CREDIT = "Radio One Maurice, Enquête en Direct (SoundCloud)";
+const item = (id, status, over = {}) => ({
+  id,
+  title: `Item ${id}`,
+  source: "soundcloud",
+  date: "2026-12-10",
+  durationSec: 1.5,
+  audio: `${id}.m4a`,
+  bytes: audio.length,
+  transcript: `${id}.lines.json`,
+  credit: CREDIT,
+  ...(status ? { status } : {}),
+  ...over,
+});
 const files = {
   "index.json": JSON.stringify({
     version: 1,
     items: [
-      {
-        id: ID,
+      item(ID, "reviewed", {
         title: "Enquête en Direct: to pe vini manze?",
-        source: "soundcloud",
-        date: "2026-12-10",
-        durationSec: 1.5,
-        audio: `${ID}.m4a`,
-        bytes: audio.length,
-        transcript: `${ID}.lines.json`,
-        transcriptKind: "machine-draft",
-        credit: CREDIT,
         futureField: { anything: true },
-      },
-      {
-        id: "pd-0001",
-        title: "Spoken Morisien: market",
-        source: "paradisec",
-        date: "2003-05-17",
-        durationSec: 600,
-        audio: "pd-0001.m4a",
-        bytes: 1800000,
-        transcript: "pd-0001.lines.json",
-        transcriptKind: "human",
-        credit: "Spoken Morisien Corpus (PARADISEC)",
-      },
-      {
-        id: "allo-2026-12-14",
-        title: "Allô Maurice, 14 Dec",
-        source: "allo-maurice",
-        date: "2026-12-14",
-        durationSec: 10800,
-        audio: "allo-2026-12-14.m4a",
-        bytes: 32400000,
-        transcript: null,
-        transcriptKind: null,
-        credit: "Radio Plus, Allô Maurice (live recording)",
-      },
+      }),
+      // Never listed: not reviewed.
+      item("sc-no-status", undefined, { transcriptKind: "machine-draft" }),
+      item("sc-recorded", "recorded"),
+      item("sc-filtered", "filtered", { draft: "sc-filtered.draft.json" }),
+      item("allo-2026-12-14", "rejected", { source: "allo-maurice" }),
       { id: "broken", title: "No source", date: "2026-12-15" },
       "not an item",
     ],
   }),
   [`${ID}.lines.json`]: JSON.stringify({
+    version: 2,
     lines: [
-      { t0: 0, t1: 0.7, text: "To pe vini" },
-      { t0: 0.7, t1: null, text: "manze?" },
+      {
+        t0: 0,
+        t1: 0.7,
+        words: [
+          { t0: 0, t1: 0.2, w: "To", en: "you" },
+          { t0: 0.2, t1: 0.35, w: "pe", en: "(-ing)" },
+          { t0: 0.4, t1: 0.7, w: "vini", en: "come" },
+        ],
+      },
+      {
+        t0: 0.8,
+        t1: 1.5,
+        words: [{ t0: 0.8, t1: 1.4, w: "manger", fr: true, en: "to eat" }],
+      },
     ],
   }),
   [`${ID}.m4a`]: audio,
+};
+/** Each word's span, keyed as the player keys it ("line:word"). */
+const WORDS = {
+  "0:0": [0, 0.2],
+  "0:1": [0.2, 0.35],
+  "0:2": [0.4, 0.7],
+  "1:0": [0.8, 1.4],
 };
 
 // The mocked GitHub: the media gist, plus the sync gist once the app creates it.
@@ -194,27 +199,17 @@ try {
   };
 
   await page.goto(`${url}#listen`);
-  await rows().nth(2).waitFor();
-  check((await rows().count()) === 3, "the Library skips the bad items");
+  await row(ID).waitFor();
   check(
     JSON.stringify(
       await rows().evaluateAll((els) => els.map((e) => e.dataset.lib)),
-    ) === JSON.stringify(["allo-2026-12-14", ID, "pd-0001"]),
-    "newest first",
+    ) === JSON.stringify([ID]),
+    "the Library lists only the reviewed recording",
   );
   const listText = await page.locator("#l-items").innerText();
-  for (const t of [
-    "Machine draft, unverified",
-    "Human transcript",
-    "No transcript yet",
-    CREDIT,
-    "Spoken Morisien Corpus (PARADISEC)",
-  ])
-    check(listText.includes(t), `the list shows “${t}”`);
+  check(listText.includes(CREDIT), "the list shows the credit");
+  check(!listText.includes("Machine draft"), "no machine-draft labels");
   await shot(page, "library");
-  await page.locator('#l-filter [data-src="paradisec"]').tap();
-  check((await rows().count()) === 1, "the source filter narrows the list");
-  await page.locator('#l-filter [data-src="all"]').tap();
 
   await row(ID).locator("[data-lopen]").tap();
   await page.locator("#l-player").waitFor({ state: "visible" });
@@ -222,45 +217,98 @@ try {
     (await page.locator("#l-title").innerText()).includes("to pe vini manze"),
     "tapping an item downloads it and opens the player",
   );
-  const info = await page.locator("#l-info").innerText();
   check(
-    info.includes("Machine draft, unverified") && info.includes(CREDIT),
-    "the player shows the label and credit",
+    (await page.locator("#l-info").innerText()).includes(CREDIT),
+    "the player shows the credit",
   );
   check(
     (await page.locator("#l-trans .line").count()) === 2,
     "the transcript is shown",
   );
-  await playsFor("online");
+  check(
+    (await page
+      .locator("#v-listen")
+      .locator(
+        'input:not([type="range"]), textarea, select, [contenteditable], #l-add, #l-bsync, #l-bedit, .sync-panel',
+      )
+      .count()) === 0 && (await page.locator("#wordbar").count()) === 0,
+    "nothing to type, add, edit or sync",
+  );
+
+  // While it plays, the word being said is highlighted in sync.
+  await page.locator("#l-play").tap();
+  const seen = await page
+    .waitForFunction(
+      () => {
+        const v = document.querySelector("#l-vid");
+        const k = document.querySelector("#l-stage .w.now")?.dataset.k;
+        return k && v.currentTime > 0.1 ? { k, ct: v.currentTime } : null;
+      },
+      null,
+      { timeout: 8000, polling: "raf" },
+    )
+    .then(
+      (h) => h.jsonValue(),
+      () => null,
+    );
+  const span = seen && WORDS[seen.k];
+  check(
+    !!span && seen.ct >= span[0] - 0.05 && seen.ct < span[1] + 0.1,
+    `one word highlighted in sync while playing (${seen ? `${seen.k} at ${seen.ct.toFixed(2)} s` : "none"})`,
+  );
+  await page.waitForFunction(
+    () => document.querySelector("#l-vid").ended,
+    null,
+    { timeout: 8000 },
+  );
+  check(true, "online: the recording plays to the end");
+
+  // Paused inside "vini": exactly that word is current, in the stage and the transcript.
+  await page.evaluate(async () => {
+    const v = document.querySelector("#l-vid");
+    await new Promise((r) => {
+      v.addEventListener("timeupdate", r, { once: true });
+      v.currentTime = 0.55;
+    });
+  });
+  check(
+    JSON.stringify(
+      await page
+        .locator("#v-listen .w.now")
+        .evaluateAll((els) => els.map((e) => e.dataset.k)),
+    ) === JSON.stringify(["0:2", "0:2"]),
+    "the word under the playhead carries the current-word state",
+  );
+
+  const fr = page.locator('#l-trans .w[data-k="1:0"]');
+  await page.waitForTimeout(300); // colours fade over 160 ms
+  const frStyle = await fr.evaluate((e) => {
+    const s = getComputedStyle(e);
+    return [e.textContent, e.lang, s.color, s.fontStyle].join("|");
+  });
+  check(
+    frStyle === "manger|fr|rgb(161, 85, 0)|italic",
+    `a French word shows its French spelling in the French colour (${frStyle})`,
+  );
   await shot(page, "player");
 
-  await page.locator("#l-trans .w", { hasText: "manze" }).tap();
-  await page.locator("#wordbar").waitFor({ state: "visible" });
-  check(
-    (await page.locator("#wordbar .wb-mean").innerText()) === "to eat",
-    "tap-to-translate works on Library transcripts",
+  await fr.tap();
+  await page.waitForTimeout(300);
+  const trStyle = await fr.evaluate((e) =>
+    [e.textContent, e.lang, getComputedStyle(e).color].join("|"),
   );
-  await page.locator("#wordbar [data-bx]").tap();
+  check(
+    trStyle === "to eat|en|rgb(42, 99, 240)",
+    `a tapped word shows its English in the translation colour (${trStyle})`,
+  );
+  await shot(page, "translated");
+  await fr.tap();
+  check((await fr.innerText()) === "manger", "a second tap restores the word");
   check(
     !(
-      (await page.evaluate(() => localStorage.getItem("kreol.clips"))) ?? ""
-    ).includes("To pe vini"),
-    "opening it puts no lines in the clips collection",
-  );
-
-  // Fixing one line's text keeps only that line, times intact, as the synced edit.
-  await page.locator("#l-bedit").tap();
-  await page.locator("#sheet .ex").first().fill("To pe vini la");
-  await page.locator("#e-save").tap();
-  const rec = await page.evaluate(
-    (id) =>
-      JSON.parse(localStorage.getItem("kreol.clips") ?? "{}")[`lib:${id}`],
-    ID,
-  );
-  check(
-    JSON.stringify(rec?.hunks) ===
-      JSON.stringify([[0, 1, [{ t0: 0, t1: 0.7, text: "To pe vini la" }]]]),
-    "an edit to one line stores just that line",
+      await page.evaluate(() => localStorage.getItem("kreol.clips") ?? "")
+    ).includes(ID),
+    "playing writes nothing to the clips collection",
   );
 
   await page.locator("#l-back").tap();
@@ -277,7 +325,7 @@ try {
   offline = true;
   await ctx.setOffline(true);
   await page.reload();
-  await rows().nth(2).waitFor();
+  await row(ID).waitFor();
   check(
     (await page.locator("#l-lstatus").innerText()).includes("Offline"),
     "offline, the saved list shows",
@@ -289,9 +337,35 @@ try {
     (await page.locator("#l-trans .line").count()) === 2,
     "offline, the transcript is shown",
   );
+
+  // The recording was published again (its bytes changed): the next launch drops the old download.
+  offline = false;
+  await ctx.setOffline(false);
+  const index = JSON.parse(files["index.json"]);
+  index.items[0].bytes += 1;
+  files["index.json"] = JSON.stringify(index);
+  await page.reload();
+  await page
+    .locator(`#l-items [data-lib="${ID}"] .lib-state`, {
+      hasText: "to download",
+    })
+    .waitFor({ timeout: 8000 });
+  const kept = await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const req = indexedDB.open("kreol-media");
+        req.onsuccess = () => {
+          const r = req.result
+            .transaction("library")
+            .objectStore("library")
+            .getAllKeys();
+          r.onsuccess = () => resolve(r.result);
+        };
+      }),
+  );
   check(
-    (await page.locator("#l-trans").innerText()).includes("To pe vini la"),
-    "offline, the user's edit is applied",
+    kept.length === 0,
+    "a download whose bytes changed is deleted on launch",
   );
 
   check(

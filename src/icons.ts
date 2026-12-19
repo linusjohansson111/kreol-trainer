@@ -27,17 +27,8 @@ export const ICON = {
     '<path d="M17.5 6v12"/><path d="M6 6.9v10.2a.7.7 0 0 0 1.1.6l6.9-5.1a.7.7 0 0 0 0-1.2L7.1 6.3A.7.7 0 0 0 6 6.9z" fill="currentColor" stroke="none"/>',
     24,
   ),
-  back5: svg(
-    '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.6h3.6"/><text x="12" y="15.2" font-size="7.5" font-weight="600" text-anchor="middle" fill="currentColor" stroke="none" font-family="-apple-system, system-ui, sans-serif">5</text>',
-    24,
-  ),
-  fwd5: svg(
-    '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v3.6h-3.6"/><text x="12" y="15.2" font-size="7.5" font-weight="600" text-anchor="middle" fill="currentColor" stroke="none" font-family="-apple-system, system-ui, sans-serif">5</text>',
-    24,
-  ),
   chevronLeft: svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>', 24),
   plus: svg('<path d="M12 5.5v13M5.5 12h13"/>', 18),
-  minus: svg('<path d="M5.5 12h13"/>', 18),
   close: svg('<path d="M7 7l10 10M17 7 7 17"/>', 20),
   check: svg('<path d="M5.5 12.5l4.2 4.2 8.8-9.4"/>', 28),
   gear: svg(
@@ -51,10 +42,6 @@ export const ICON = {
   wave: svg(
     '<path d="M3.5 11v2M7 8v8M10.5 5v14M14 8.5v7M17.5 6.5v11M21 10.5v3"/>',
     28,
-  ),
-  file: svg(
-    '<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5"/>',
-    18,
   ),
   trash: svg(
     '<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1 1 0 0 0 1 .9h7.2a1 1 0 0 0 1-.9L17.5 7"/>',
