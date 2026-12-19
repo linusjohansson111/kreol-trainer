@@ -117,7 +117,12 @@ class Gist:
                 push = self._git("push", "-q", "origin", f"HEAD:{self.branch}", check=False)
                 if push.returncode == 0:
                     return True
-                log.warning("push rejected, retrying: %s", " / ".join(push.stderr.strip().splitlines()[-4:]))
+                if "size quota" in push.stderr:
+                    raise RuntimeError("GitHub refuses pushes: the gist is over its size quota (about "
+                                       "100 MB), even for pushes that would shrink it")  # fmt: skip
+                lines = push.stderr.strip().splitlines()
+                reason = [ln.strip() for ln in lines if ln.startswith("remote:")] or lines[-1:]
+                log.warning("push rejected, retrying: %s", " / ".join(reason))
                 time.sleep(2 * (attempt + 1))
                 if self._git("pull", "-q", "--rebase", "origin", self.branch, check=False).returncode:
                     self._git("rebase", "--abort", check=False)

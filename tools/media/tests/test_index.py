@@ -59,19 +59,22 @@ def test_upsert_leaves_other_items_alone():
     assert doc["items"][:2] == [other, "junk"]
 
 
-def test_prune_keeps_the_newest_allo_recordings_only():
-    items = [item(f"allo-2026-11-{d:02d}", date=f"2026-11-{d:02d}") for d in range(1, 31)]
-    items += [item("allo-2026-12-01", date="2026-12-01"), item("allo-2026-12-02", date="2026-12-02")]
-    items += [item("sc-old", source="soundcloud", date="2000-01-01"),
-              item("p-old", source="paradisec", date="1990-01-01")]  # fmt: skip
-    assert sorted(ix.prune_selection(items, "allo-maurice", 30)) == ["allo-2026-11-01", "allo-2026-11-02"]
+def test_prune_removes_the_oldest_allo_recordings_until_all_audio_fits():
+    items = [item(f"allo-2026-11-{d:02d}", date=f"2026-11-{d:02d}", bytes=10) for d in (3, 1, 2, 4)]
+    items += [item("sc-old", source="soundcloud", date="2000-01-01", bytes=25),
+              item("p-old", source="paradisec", date="1990-01-01", bytes=5)]  # fmt: skip
+    assert ix.prune_selection(items, 50) == ["allo-2026-11-01", "allo-2026-11-02"]
+    assert ix.prune_selection(items, 60) == ["allo-2026-11-01"]
+    assert ix.prune_selection(items, 70) == []
+    assert ix.prune_selection(items, 0) == [f"allo-2026-11-0{d}" for d in (1, 2, 3, 4)]
 
 
 def test_prune_counts_items_whatever_their_status():
-    items = [item("allo-2026-12-01", date="2026-12-01", status="reviewed"),
-             item("allo-2026-12-02", date="2026-12-02", status="rejected"),
-             item("allo-2026-12-03", date="2026-12-03", status="filtered", draft="d.json")]  # fmt: skip
-    assert ix.prune_selection(items, "allo-maurice", 2) == ["allo-2026-12-01"]
+    items = [item("allo-2026-12-01", date="2026-12-01", status="reviewed", bytes=30),
+             item("allo-2026-12-02", date="2026-12-02", status="rejected", audio=None, bytes=0),
+             item("allo-2026-12-03", date="2026-12-03", status="filtered", draft="d.json", bytes=30)]  # fmt: skip
+    assert ix.prune_selection(items, 30) == ["allo-2026-12-01"]
+    assert ix.prune_selection(items, 0) == ["allo-2026-12-01", "allo-2026-12-02", "allo-2026-12-03"]
 
 
 def test_rotation_removes_drafts_too(tmp_path):
@@ -83,8 +86,8 @@ def test_rotation_removes_drafts_too(tmp_path):
     assert sorted(p.name for p in tmp_path.iterdir()) == [ix.INDEX]
 
 
-def test_prune_with_few_recordings_removes_nothing():
-    assert ix.prune_selection([item("allo-2026-12-01")], "allo-maurice", 30) == []
+def test_prune_within_the_budget_removes_nothing():
+    assert ix.prune_selection([item("allo-2026-12-01", bytes=80)], 80) == []
 
 
 def test_add_and_remove_items_in_a_clone(tmp_path):

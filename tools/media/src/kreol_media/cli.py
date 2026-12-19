@@ -32,7 +32,9 @@ from .gist import Gist, add_item, apply_review, remove_items
 
 log = logging.getLogger("kreol_media")
 MAURITIUS = ZoneInfo("Indian/Mauritius")
-KEEP_ALLO = 30
+# The gist refuses pushes once it's over its size quota (about 100 MB). Rotation keeps its audio
+# under this, so a new hour (about 11 MB) still fits.
+GIST_BUDGET = 80 * 1000 * 1000
 SQUASH_MESSAGE = "Kreol trainer media"
 
 
@@ -118,6 +120,8 @@ def record_allo_maurice(duration: float, test: bool = False, keep: bool = False)
     title = f"Allô Maurice, {start:%-d %B %Y}" + (" (test recording)" if test else "")
     item = ix.make_item(item_id, title, "allo-maurice", date, got, out.stat().st_size,
                         record.CREDIT)  # fmt: skip
+    if not test:
+        prune(gist)
     gist.publish(add_item(item, out), f"Add {item_id}")
     log.info("uploaded %s (%.0f s, %d bytes)", item_id, got, item["bytes"])
     if test:
@@ -128,16 +132,16 @@ def record_allo_maurice(duration: float, test: bool = False, keep: bool = False)
             gist.publish(remove_items({item_id}), f"Remove {item_id}")
             gist.squash(SQUASH_MESSAGE)
             log.info("end-to-end check passed: %s uploaded, seen on GitHub, removed", item_id)
-    else:
-        prune(gist)
     shutil.rmtree(work, ignore_errors=True)
 
 
 def prune(gist: Gist) -> None:
-    old = set(ix.prune_selection(gist.index()["items"], "allo-maurice", KEEP_ALLO))
+    """Before an upload: removes the oldest Allô Maurice recordings until all the gist's audio
+    is under GIST_BUDGET, so the upload fits even if the gist got too full meanwhile."""
+    old = set(ix.prune_selection(gist.index()["items"], GIST_BUDGET))
     if not old:
         return
-    gist.publish(remove_items(old), f"Keep the {KEEP_ALLO} newest Allô Maurice recordings")
+    gist.publish(remove_items(old), f"Keep the gist's audio under {GIST_BUDGET // 10**6} MB")
     gist.squash(SQUASH_MESSAGE)
     log.info("pruned %s", ", ".join(sorted(old)))
 
@@ -165,6 +169,7 @@ def add(source: str, title: str | None) -> None:
     transcode([got], out)
     duration = check_library_file(out)
     item = ix.make_item(item_id, name, "added", today, duration, out.stat().st_size, credit)
+    prune(gist)
     gist.publish(add_item(item, out), f"Add {item_id}")
     shutil.rmtree(work, ignore_errors=True)
     log.info("added %s (%.0f s, %d bytes); the nightly filter drafts it", item_id, duration,

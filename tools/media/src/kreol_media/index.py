@@ -108,10 +108,25 @@ def files_of(item: dict) -> list[str]:
     return [n for n in names if isinstance(n, str) and SAFE_NAME.match(n) and n != INDEX]
 
 
-def prune_selection(items: list, source: str = "allo-maurice", keep: int = 30) -> list[str]:
-    """Ids of the items from `source` beyond the `keep` newest (by date, then id), whatever their
-    status."""
+def audio_bytes(item: object) -> int:
+    """The size of the item's audio in the gist; 0 when it has none."""
+    if not isinstance(item, dict) or not isinstance(item.get("audio"), str):
+        return 0
+    size = item.get("bytes")
+    return size if isinstance(size, int) and not isinstance(size, bool) and size > 0 else 0
+
+
+def prune_selection(items: list, budget: int, source: str = "allo-maurice") -> list[str]:
+    """Ids of the oldest items from `source` (by date, then id), whatever their status, to remove
+    so that all the audio in the gist, every item's, fits in `budget` bytes."""
     mine = [it for it in items if isinstance(it, dict) and it.get("source") == source
             and isinstance(it.get("id"), str)]  # fmt: skip
-    mine.sort(key=lambda it: (str(it.get("date", "")), it["id"]), reverse=True)
-    return [it["id"] for it in mine[keep:]]
+    mine.sort(key=lambda it: (str(it.get("date", "")), it["id"]))
+    total = sum(audio_bytes(it) for it in items)
+    gone = []
+    for it in mine:
+        if total <= budget:
+            break
+        gone.append(it["id"])
+        total -= audio_bytes(it)
+    return gone
