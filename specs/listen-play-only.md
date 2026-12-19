@@ -36,3 +36,7 @@ Listen becomes a play-only player for my Library. It lists only recordings that 
 ## Done when
 
 `npm run e2e`, against a mocked GitHub with a version 2 fixture, shows the reviewed recording playing: one word highlighted in sync, a French word coloured, a tapped word showing English. The non-reviewed fixtures are absent.
+
+## Shipping
+
+Landing is pre-approved by the user (2026-12-19): when the ship skill reaches the step that asks whether to land, don't ask; land. Pushing main is the user's job (a hook blocks it), so don't push main.

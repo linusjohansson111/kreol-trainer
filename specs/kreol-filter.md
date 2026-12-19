@@ -44,3 +44,7 @@ Every recording in my media gist is checked segment by segment so that only Kreo
 ## Done when
 
 A CI run passes the gate: report the reject counts per set and the Kreol keep rate. Then a real nightly or dispatched run filters at least one gist recording into a draft with a clean log: report the kept and dropped durations and the audio hours per runner hour.
+
+## Shipping
+
+Landing is pre-approved by the user (2026-12-19): when the ship skill reaches the step that asks whether to land, don't ask; land. Pushing main is the user's job (a hook blocks it), so don't push main.

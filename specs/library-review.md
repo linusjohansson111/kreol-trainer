@@ -42,3 +42,7 @@ When I ask Claude Code to process new recordings, it reads each filtered draft a
 ## Done when
 
 End to end on an `allo-test` item: a short recording, a draft (a real one if `kreol-filter` has landed, otherwise a fixture), the skill run, then `publish`. Reading the gist back through the GitHub API shows `status: "reviewed"`, a v2 transcript and the expected audio duration. Then remove the test item. Reinstall the cron copy (`uv tool install --force --reinstall ./tools/media`) and check the crontab block still starts at 06:00.
+
+## Shipping
+
+Landing is pre-approved by the user (2026-12-19): when the ship skill reaches the step that asks whether to land, don't ask; land. Pushing main is the user's job (a hook blocks it), so don't push main.
