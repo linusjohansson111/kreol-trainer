@@ -72,10 +72,21 @@ def new_partial() -> dict:
     return {"doneUntilSec": 0.0, "lines": [], "keptSec": 0.0, "droppedSec": 0.0, "dropped": {}}
 
 
+def current(partial: object) -> bool:
+    """Whether partial progress is this filter's: the old transcriber's has no counts and
+    lines of text instead of words, so a recording it left half done starts again."""
+    return (
+        isinstance(partial, dict)
+        and new_partial().keys() <= partial.keys()
+        and all(isinstance(line, dict) and "words" in line for line in partial["lines"])
+    )
+
+
 def drop_stale(state: dict, index: dict) -> list[str]:
-    """Forgets partial progress for recordings that were removed or filtered elsewhere."""
+    """Forgets partial progress for recordings that were removed or filtered elsewhere, and
+    any the old transcriber left."""
     live = {it["id"] for it in index["items"] if needs_filter(it)}
-    stale = [i for i in state["partial"] if i not in live]
+    stale = [i for i, partial in state["partial"].items() if i not in live or not current(partial)]
     for i in stale:
         del state["partial"][i]
     return stale

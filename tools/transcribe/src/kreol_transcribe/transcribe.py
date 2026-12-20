@@ -154,7 +154,7 @@ def run(
     index, state = lib.load_index(folder), lib.load_state(folder)
     stale = lib.drop_stale(state, index)
     if stale:
-        say(f"forgot partial progress of {len(stale)} recordings that no longer need it")
+        say(f"forgot partial progress of {len(stale)} recordings (done elsewhere, or older format)")
     todo = lib.queue(index)
     say(f"{len(todo)} recordings to filter, {len(state['partial'])} partly done")
     report = Report()

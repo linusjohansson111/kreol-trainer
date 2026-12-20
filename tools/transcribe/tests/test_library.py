@@ -55,7 +55,7 @@ def test_items_with_unsafe_file_names_are_skipped():
 
 def test_partial_progress_is_forgotten_once_an_item_is_no_longer_recorded():
     index = {"items": [item("todo", "2026-12-01"), item("r", "2026-12-02", "reviewed")]}
-    state = {"partial": {"todo": {}, "r": {}, "gone": {}}}
+    state = {"partial": {"todo": lib.new_partial(), "r": lib.new_partial(), "gone": lib.new_partial()}}
     assert sorted(lib.drop_stale(state, index)) == ["gone", "r"]
     assert list(state["partial"]) == ["todo"]
 
@@ -109,3 +109,16 @@ def test_results_are_the_items_that_moved_on_from_recorded():
     after = {"items": [item("a", "1", "filtered", draft="a.draft.json"), item("b", "2", "rejected"),
                        item("c", "3", "filtered", draft="c.draft.json"), item("d", "4")]}  # fmt: skip
     assert lib.results(before, after) == {"a": "a.draft.json", "b": None}
+
+
+def test_the_old_transcribers_partial_progress_is_forgotten():
+    index = {"items": [{"id": "a"}, {"id": "b"}, {"id": "c"}]}
+    ours = {**lib.new_partial(), "doneUntilSec": 600.0,
+            "lines": [{"t0": 1.0, "t1": 2.0, "words": [{"t0": 1.0, "t1": 2.0, "w": "bonzour"}]}]}  # fmt: skip
+    state = {"partial": {
+        "a": ours,
+        "b": {"doneUntilSec": 5400.0, "lines": [{"t0": 1.0, "t1": 2.0, "text": "bonzour"}]},
+        "c": {**lib.new_partial(), "lines": [{"t0": 1.0, "t1": 2.0, "text": "bonzour"}]},
+    }}  # fmt: skip
+    assert sorted(lib.drop_stale(state, index)) == ["b", "c"]
+    assert state["partial"] == {"a": ours}
