@@ -34,6 +34,7 @@ If a budget is physically out of reach, measure the floor in the same setup (for
 - **Instant over motion.** The user's top priority is that the app feels instant, so no content waits on an animation. Remove the entrance, reveal, stagger and fade animations, including `card-in`, `reveal` and its delays, view entrances, and sheet and bar slide-ins. Feedback that doesn't hold content back, such as a press state, may change instantly with no transition. The flip shows the answer in the next frame.
 - **Prepare the next card ahead.** While a card is showing, the next card's DOM is already built off-screen, so grading swaps it in instead of rendering. Rebuild that spare after the swap, at idle time.
 - **The card and the grade buttons act on `pointerdown`,** with `click` kept for keyboard and accessibility, and never acting twice. Add `touch-action: manipulation`.
+- **Changed 2026-12-20, at the user's request: the card flips on `click`, when the finger lifts, not on `pointerdown`.** Flipping on press showed the answer for a moment whenever a touch turned into a scroll. The grade buttons still act on `pointerdown`.
 - Keep the reduced-motion rule. It becomes moot, since nothing animates.
 
 ## Acceptance criteria

@@ -1,5 +1,6 @@
-// Real taps in Chromium (Playwright) at iPhone size: the card and the grade buttons act on
-// pointerdown, and the click that follows the tap must not act again. Skipped where
+// Real taps in Chromium (Playwright) at iPhone size: the grade buttons act on pointerdown, and
+// the click that follows the tap must not act again; the card flips on the click, when the
+// finger lifts, so a press that turns into a scroll never shows the answer. Skipped where
 // Playwright's Chromium isn't installed (it is wherever `npm run perf` runs).
 import { existsSync } from "node:fs";
 import { type Browser, chromium, type Page } from "playwright-core";
@@ -66,10 +67,10 @@ describe.skipIf(!hasChromium)("cards on a real tap", () => {
       };
     });
 
-  it("flips on pointerdown, and the tap's click doesn't flip it back", async () => {
+  it("flips when the finger lifts, not on pointerdown, and only once", async () => {
     await page.locator("#fc").tap();
     const s = await state();
-    expect(s.atDown.flipped).toBe(true);
+    expect(s.atDown.flipped).toBe(false);
     expect(s.clicks).toBe(1);
     expect(s.flipped).toBe(true);
     expect(await page.locator("#grades button").first().isVisible()).toBe(true);
@@ -89,7 +90,7 @@ describe.skipIf(!hasChromium)("cards on a real tap", () => {
     expect(s.srs).toHaveLength(1);
   }, 30_000);
 
-  it("undoes a flip when the touch turns into a scroll, and a second finger doesn't unguard the click", async () => {
+  it("never flips when the touch turns into a scroll", async () => {
     const flipped = await page.evaluate(() => {
       const fc = document.querySelector("#fc") as HTMLElement;
       const ev = (type: string, id: number, isPrimary = true) =>
@@ -100,17 +101,20 @@ describe.skipIf(!hasChromium)("cards on a real tap", () => {
           isPrimary,
         });
       const out: boolean[] = [];
+      // A scroll: the press is cancelled and no click follows.
       fc.dispatchEvent(ev("pointerdown", 7));
       out.push(fc.classList.contains("flipped"));
       fc.dispatchEvent(ev("pointercancel", 7));
       out.push(fc.classList.contains("flipped"));
+      // A tap, with a second finger down meanwhile: one flip, on the click.
       fc.dispatchEvent(ev("pointerdown", 8));
       fc.dispatchEvent(ev("pointerdown", 9, false));
+      out.push(fc.classList.contains("flipped"));
       fc.dispatchEvent(ev("pointerup", 8));
       fc.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
       out.push(fc.classList.contains("flipped"));
       return out;
     });
-    expect(flipped).toEqual([true, false, true]);
+    expect(flipped).toEqual([false, false, false, true]);
   }, 30_000);
 });
