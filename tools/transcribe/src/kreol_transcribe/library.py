@@ -1,5 +1,9 @@
-"""The media gist's files: index.json, <id>.m4a, <id>.lines.json, and this tool's
-transcribe-state.json, which holds the partial progress of unfinished recordings."""
+"""The media gist's files: index.json, <id>.m4a, <id>.draft.json, and this tool's
+transcribe-state.json, which holds the partial progress of unfinished recordings.
+
+An item's status is "recorded" (also when it's missing), "filtered", "rejected" or "reviewed".
+This tool moves recorded items to filtered (with a draft) or rejected, and never touches the
+others."""
 
 import json
 import re
@@ -7,13 +11,13 @@ from pathlib import Path
 
 INDEX = "index.json"
 STATE = "transcribe-state.json"
-MACHINE = "machine-draft"
-HUMAN = "human"
+RECORDED, FILTERED, REJECTED = "recorded", "filtered", "rejected"
+DRAFT_VERSION = 1
 SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 
-def lines_name(item_id: str) -> str:
-    return f"{item_id}.lines.json"
+def draft_name(item_id: str) -> str:
+    return f"{item_id}.draft.json"
 
 
 def dump(obj: object) -> str:
@@ -42,10 +46,13 @@ def load_state(folder: Path) -> dict:
     return state
 
 
-def needs_transcript(item: dict) -> bool:
-    """True for a recording with no transcript of any kind. Human and machine-draft
-    transcripts are never redone."""
-    return item.get("transcriptKind") is None and not item.get("transcript")
+def status(item: dict) -> str:
+    """Missing means recorded, whatever transcriptKind says."""
+    return item.get("status") or RECORDED
+
+
+def needs_filter(item: dict) -> bool:
+    return status(item) == RECORDED
 
 
 def is_safe(item: dict) -> bool:
@@ -56,49 +63,66 @@ def is_safe(item: dict) -> bool:
 
 
 def queue(index: dict) -> list[dict]:
-    """The recordings to transcribe, newest first (ties by id)."""
-    todo = [it for it in index["items"] if needs_transcript(it) and is_safe(it)]
+    """The recordings to filter, newest first (ties by id)."""
+    todo = [it for it in index["items"] if needs_filter(it) and is_safe(it)]
     return sorted(todo, key=lambda it: (str(it.get("date", "")), it["id"]), reverse=True)
 
 
+def new_partial() -> dict:
+    return {"doneUntilSec": 0.0, "lines": [], "keptSec": 0.0, "droppedSec": 0.0, "dropped": {}}
+
+
 def drop_stale(state: dict, index: dict) -> list[str]:
-    """Forgets partial progress for recordings that were removed or got a transcript elsewhere."""
-    live = {it["id"] for it in index["items"] if needs_transcript(it)}
+    """Forgets partial progress for recordings that were removed or filtered elsewhere."""
+    live = {it["id"] for it in index["items"] if needs_filter(it)}
     stale = [i for i in state["partial"] if i not in live]
     for i in stale:
         del state["partial"][i]
     return stale
 
 
-def finish(folder: Path, state: dict, item_id: str) -> bool:
-    """Writes a completed recording's lines file and marks it machine-draft in index.json, as
-    it is on disk now (a replayed push may have changed it). False, writing no lines, when the
-    recording was removed or got a transcript meanwhile."""
+def finish(folder: Path, state: dict, item_id: str) -> str | None:
+    """Ends a completed recording in index.json, as it is on disk now (a replayed push may have
+    changed it): filtered, with its draft written, when it kept a line, otherwise rejected.
+    Returns the new status, or None, writing no draft, when the recording was removed or moved
+    on meanwhile."""
     partial = state["partial"].pop(item_id)
     index = load_index(folder)
-    name = lines_name(item_id)
-    done = bool(apply_transcripts(index, {item_id: name}))
+    name = draft_name(item_id) if partial["lines"] else None
+    done = bool(apply_results(index, {item_id: name}))
     if done:
-        write_json(folder / name, {"lines": partial["lines"]})
+        if name:
+            write_json(folder / name, {"version": DRAFT_VERSION, "lines": partial["lines"]})
         write_json(folder / INDEX, index)
     write_json(folder / STATE, state)
-    return done
+    return (FILTERED if name else REJECTED) if done else None
 
 
 def still_needed(folder: Path, item_id: str) -> bool:
-    """Whether index.json on disk still lists the recording without a transcript."""
-    return any(it["id"] == item_id and needs_transcript(it) for it in load_index(folder)["items"])
+    """Whether index.json on disk still lists the recording as recorded."""
+    return any(it["id"] == item_id and needs_filter(it) for it in load_index(folder)["items"])
 
 
-def apply_transcripts(remote: dict, ours: dict[str, str]) -> list[str]:
-    """Sets our transcripts ({item id: lines file}) on the remote index, upserting by id.
-    Skips items that are gone or already have a transcript (a human one, say).
-    Returns the ids applied."""
+def apply_results(remote: dict, ours: dict[str, str | None]) -> list[str]:
+    """Sets our results ({item id: draft file, or None for rejected}) on the remote index, by id.
+    Skips items that are gone or no longer recorded. Returns the ids applied."""
     applied = []
     for item in remote["items"]:
-        name = ours.get(item["id"])
-        if name and needs_transcript(item):
-            item["transcript"] = name
-            item["transcriptKind"] = MACHINE
-            applied.append(item["id"])
+        if item["id"] not in ours or not needs_filter(item):
+            continue
+        name = ours[item["id"]]
+        item["status"] = FILTERED if name else REJECTED
+        if name:
+            item["draft"] = name
+        applied.append(item["id"])
     return applied
+
+
+def results(before: dict, after: dict) -> dict[str, str | None]:
+    """The items `after` moved on from recorded: {id: draft file, or None for rejected}."""
+    was_recorded = {it["id"] for it in before["items"] if needs_filter(it)}
+    return {
+        it["id"]: it.get("draft") if status(it) == FILTERED else None
+        for it in after["items"]
+        if it["id"] in was_recorded and status(it) in (FILTERED, REJECTED)
+    }

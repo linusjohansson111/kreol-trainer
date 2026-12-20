@@ -19,7 +19,7 @@ from . import library as lib
 API = "https://api.github.com"
 DESCRIPTION = "Kreol trainer media"
 # Only these are checked out; audio is read from git one recording at a time.
-SPARSE = ["/" + lib.INDEX, "/" + lib.STATE, "/*.lines.json"]
+SPARSE = ["/" + lib.INDEX, "/" + lib.STATE, "/*.draft.json"]
 BOT = "github-actions[bot]"
 BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -91,8 +91,8 @@ def git_env(gist: Gist, token: str) -> dict[str, str]:
 
 
 class Clone:
-    """A sparse, blob-less shallow clone: index.json, the state and the lines files are
-    checked out; audio is fetched one recording at a time."""
+    """A sparse, blob-less shallow clone: index.json, the state and the drafts are checked out;
+    audio is fetched one recording at a time."""
 
     def __init__(self, path: Path, env: dict[str, str] | None = None) -> None:
         self.path = path
@@ -164,26 +164,21 @@ class Clone:
     def replay(self, message: str) -> None:
         """Rebases our last commit onto the gist's current tip. The files we wrote are ours, and
         index.json is merged item by item, so another writer's changes to it never conflict with
-        ours: our transcripts are set on the fresh index, skipping recordings that were removed or
-        got a transcript meanwhile."""
+        ours: our results are set on the fresh index, skipping recordings that were removed or
+        moved on from recorded meanwhile."""
         branch = self.branch
         changed = self.git("diff", "--name-only", "HEAD~1", "HEAD", capture=True).split()
         files = {name: self.show("HEAD", name) for name in changed if name != lib.INDEX}
-        ours = {
-            it["id"]: it["transcript"]
-            for it in json.loads(self.show("HEAD", lib.INDEX) or b'{"items": []}')["items"]
-            if it.get("transcriptKind") == lib.MACHINE
-        }
-        before = json.loads(self.show("HEAD~1", lib.INDEX) or b'{"items": []}')["items"]
-        ours = {i: n for i, n in ours.items() if not any(
-            it["id"] == i and it.get("transcriptKind") == lib.MACHINE for it in before)}  # fmt: skip
+        empty = b'{"items": []}'
+        ours = lib.results(json.loads(self.show("HEAD~1", lib.INDEX) or empty),
+                           json.loads(self.show("HEAD", lib.INDEX) or empty))  # fmt: skip
         self.git("fetch", "--quiet", "--depth", "1", "origin", branch)
         self.git("reset", "--quiet", "--hard", "FETCH_HEAD")
         index = lib.load_index(self.path)
-        applied = set(lib.apply_transcripts(index, ours))
+        applied = set(lib.apply_results(index, ours))
         lib.write_json(self.path / lib.INDEX, index)
         for name, data in files.items():
-            if name.endswith(".lines.json") and name[: -len(".lines.json")] not in applied:
+            if name.endswith(".draft.json") and name[: -len(".draft.json")] not in applied:
                 continue
             if data is None:
                 (self.path / name).unlink(missing_ok=True)

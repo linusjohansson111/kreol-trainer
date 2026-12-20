@@ -21,8 +21,8 @@ Every recording in my media gist is checked segment by segment so that only Kreo
 
 ## Decisions
 
-- **Speech only:** Silero VAD as now, plus a speech/music check (the implementer picks the model; its licence must allow private use). Any segment with music in it is dropped. Reason: the user wants no songs or jingles, Kreol ones included.
-- **Language, check 1:** `facebook/mms-lid-*` (512 or larger, the smallest that knows `mfe`). A segment passes only if `mfe` is its top language with probability at least P.
+- **Speech only:** Silero VAD as now, plus a speech/music check (the implementer picks the model; its licence must allow private use). Any segment with singing in it is dropped, and music otherwise only where speech doesn't clearly dominate it. Reason: the user wants no songs or jingles, Kreol ones included, but Kreol radio talk runs over a music bed (changed 2026-12-20 after the first real run kept nothing of three Allô Maurice hours).
+- **Language, check 1:** `facebook/mms-lid-*` (512 or larger, the smallest that knows `mfe`). A segment passes only if a French creole (`mfe` or Haitian `hat`) is its top language and the two together reach probability P. Reason: the model hears real Mauritian radio as Haitian, almost never as `mfe` (changed 2026-12-20, same run).
 - **Language, check 2:** decode each segment that passed check 1 with the `mfe`, `fra` and `eng` adapters of `mms-1b-all`. Keep it only if the `mfe` decoding's mean log-probability beats both of the others by at least M. Reason: the user asked for every segment to be transcribed as part of the check. Both checks must agree, and anything doubtful is dropped.
 - **P and M** are tuned on the gate set, leaning toward dropping (reported in the README).
 - **Word timings:** CTC forced alignment of the `mfe` text, one `{t0, t1}` per word.

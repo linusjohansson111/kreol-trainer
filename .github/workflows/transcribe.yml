@@ -1,9 +1,11 @@
-# Machine-draft transcripts for the private media gist ("Kreol trainer media"), made with
-# facebook/mms-1b-all's Mauritian Creole adapter. See tools/transcribe/README.md.
+# Keeps only the Kreol speech of the recordings in the private media gist ("Kreol trainer media"):
+# music, French, English and every other language are dropped, and what's left is written as a
+# draft with word timings. Nothing is written unless the gate rejects every clip of its public
+# non-Kreol test sets in the same job. See tools/transcribe/README.md.
 #
 # This repo is public, and so is this log. It must carry only ids, counts and durations: no
-# transcript text, titles or media URLs (the synthetic self-test is public, so its text may show).
-# No artifacts. The gist's audio stays in the runner's temporary space.
+# transcript text, titles or media URLs (the gate's sets are public, so their text and scores may
+# show). No artifacts. The gist's audio stays in the runner's temporary space.
 name: Transcribe
 
 on:
@@ -30,7 +32,7 @@ jobs:
     env:
       UV_PROJECT: tools/transcribe
       # Only a scheduled or dispatched run on main gets the secret and touches the gist. A dispatch
-      # on another branch runs just the self-test.
+      # on another branch runs just the gate.
       MEDIA: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
       HF_HUB_DISABLE_TELEMETRY: "1"
@@ -47,7 +49,8 @@ jobs:
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
         run: uv run --locked --python 3.12 kreol-transcribe preflight --clone "$RUNNER_TEMP/media"
-      # A nightly run with nothing to do ends here. Otherwise the self-test gates the gist.
+      # A nightly run with nothing to do ends here. Otherwise the gate decides whether the gist is
+      # written: a failed step skips every later one.
       - name: Install ffmpeg
         if: steps.gist.outputs.work == 'true' || github.event_name != 'schedule'
         run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
@@ -57,14 +60,19 @@ jobs:
       - name: Unit tests
         if: steps.gist.outputs.work == 'true' || github.event_name != 'schedule'
         run: uv run --no-sync pytest -q tools/transcribe/tests
-      - name: Self-test on the synthetic episode
+      - name: Fetch the gate's test sets and the French word list
         if: steps.gist.outputs.work == 'true' || github.event_name != 'schedule'
-        run: uv run --no-sync kreol-transcribe selftest --clips public/audio --work "$RUNNER_TEMP/selftest"
-      - name: Transcribe the media gist
+        run: uv run --no-sync kreol-transcribe fetch --data "$RUNNER_TEMP/gate"
+      - name: Gate (synthetic Kreol kept; French, English, Hindi and music rejected)
+        if: steps.gist.outputs.work == 'true' || github.event_name != 'schedule'
+        run: >-
+          uv run --no-sync kreol-transcribe selftest --clips public/audio
+          --work "$RUNNER_TEMP/selftest" --data "$RUNNER_TEMP/gate"
+      - name: Filter the media gist
         if: steps.gist.outputs.work == 'true'
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           MINUTES: ${{ inputs.minutes }}
         run: >-
-          uv run --no-sync kreol-transcribe run --clone "$RUNNER_TEMP/media"
+          uv run --no-sync kreol-transcribe run --clone "$RUNNER_TEMP/media" --data "$RUNNER_TEMP/gate"
           --started "$STARTED" --minutes "${MINUTES:-330}"

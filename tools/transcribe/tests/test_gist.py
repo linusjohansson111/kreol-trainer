@@ -25,9 +25,10 @@ def git(*args, cwd=None):
                           text=True).stdout  # fmt: skip
 
 
-def item(item_id, kind=None):
-    return {"id": item_id, "date": "2026-12-01", "audio": f"{item_id}.m4a",
-            "transcript": f"{item_id}.lines.json" if kind else None, "transcriptKind": kind}  # fmt: skip
+def item(item_id, status=None):
+    it = {"id": item_id, "date": "2026-12-01", "audio": f"{item_id}.m4a", "transcript": None,
+          "transcriptKind": None}  # fmt: skip
+    return it | ({"status": status} if status else {})
 
 
 @pytest.fixture
@@ -59,8 +60,11 @@ def other_writer(bare, tmp_path, change):
     git("push", "--quiet", "origin", "main", cwd=other)
 
 
-def our_transcript(clone, item_id):
-    state = {"partial": {item_id: {"lines": [{"t0": 0, "t1": 1, "text": "x"}]}}}
+LINE = {"t0": 0, "t1": 1, "words": [{"t0": 0, "t1": 0.5, "w": "x"}]}
+
+
+def our_result(clone, item_id, lines=(LINE,)):
+    state = {"partial": {item_id: lib.new_partial() | {"lines": list(lines)}}}
     lib.finish(clone.path, state, item_id)
 
 
@@ -79,29 +83,33 @@ def test_the_clone_checks_out_only_the_small_files_and_fetches_audio_on_demand(r
 def test_a_rejected_push_is_replayed_onto_the_new_tip(remote, tmp_path):
     clone = Clone.clone(f"file://{remote}", tmp_path / "ours", ENV)
     other_writer(remote, tmp_path, lambda index, _: index["items"].insert(0, item("new")))
-    our_transcript(clone, "a")
-    assert clone.publish("Machine-draft transcript: a")
+    our_result(clone, "a")
+    our_result(clone, "b", lines=[])
+    assert clone.publish("Filtered: a")
     index = json.loads(remote_file(remote, lib.INDEX))
     by_id = {it["id"]: it for it in index["items"]}
     assert list(by_id) == ["new", "a", "b"]  # the other writer's item survives
-    assert by_id["a"]["transcriptKind"] == "machine-draft"
-    assert json.loads(remote_file(remote, "a.lines.json"))["lines"][0]["text"] == "x"
+    assert by_id["a"]["status"] == "filtered" and by_id["a"]["draft"] == "a.draft.json"
+    assert by_id["b"]["status"] == "rejected"
+    assert "status" not in by_id["new"]
+    assert json.loads(remote_file(remote, "a.draft.json"))["lines"][0]["words"][0]["w"] == "x"
     assert "partial" in json.loads(remote_file(remote, lib.STATE))
     assert remote_file(remote, "a.m4a")  # audio untouched
 
 
-def test_a_transcript_set_meanwhile_by_someone_else_wins(remote, tmp_path):
+def test_an_item_moved_on_meanwhile_by_someone_else_wins(remote, tmp_path):
     clone = Clone.clone(f"file://{remote}", tmp_path / "ours", ENV)
 
-    def human(index, folder):
-        index["items"][0].update(transcript="a.lines.json", transcriptKind="human")
-        (folder / "a.lines.json").write_text('{"lines": "human"}')
+    def review(index, folder):
+        index["items"][0].update(status="reviewed", transcript="a.lines.json")
+        (folder / "a.lines.json").write_text('{"version": 2, "lines": []}')
 
-    other_writer(remote, tmp_path, human)
-    our_transcript(clone, "a")
-    clone.publish("Machine-draft transcript: a")
-    assert json.loads(remote_file(remote, lib.INDEX))["items"][0]["transcriptKind"] == "human"
-    assert json.loads(remote_file(remote, "a.lines.json")) == {"lines": "human"}
+    other_writer(remote, tmp_path, review)
+    our_result(clone, "a")
+    clone.publish("Filtered: a")
+    assert json.loads(remote_file(remote, lib.INDEX))["items"][0]["status"] == "reviewed"
+    assert "a.draft.json" not in git("ls-tree", "--name-only", "main", cwd=remote).split()
+    assert json.loads(remote_file(remote, "a.lines.json")) == {"version": 2, "lines": []}
 
 
 def test_a_recording_removed_meanwhile_isnt_brought_back(remote, tmp_path):
@@ -112,10 +120,10 @@ def test_a_recording_removed_meanwhile_isnt_brought_back(remote, tmp_path):
         (folder / "a.m4a").unlink()
 
     other_writer(remote, tmp_path, prune)
-    our_transcript(clone, "a")
-    clone.publish("Machine-draft transcript: a")
+    our_result(clone, "a")
+    clone.publish("Filtered: a")
     assert [it["id"] for it in json.loads(remote_file(remote, lib.INDEX))["items"]] == ["b"]
-    assert "a.lines.json" not in git("ls-tree", "--name-only", "main", cwd=remote).split()
+    assert "a.draft.json" not in git("ls-tree", "--name-only", "main", cwd=remote).split()
 
 
 def test_nothing_to_publish_pushes_nothing(remote, tmp_path):
@@ -143,7 +151,7 @@ def test_no_secret_exits_cleanly_with_the_command_to_add_it(tmp_path, capsys):
 def test_no_media_gist_does_nothing(tmp_path, capsys):
     lister = lambda token: [{"id": "1", "description": "Kreol trainer sync", "owner": {"login": "me"}}]  # noqa: E731
     assert cli.preflight("token", tmp_path / "media", lister) is False
-    assert "nothing to transcribe" in capsys.readouterr().out
+    assert "nothing to filter" in capsys.readouterr().out
     assert not (tmp_path / "media").exists()
 
 
@@ -165,5 +173,5 @@ def test_preflight_clones_the_gist_and_reports_work(remote, tmp_path, monkeypatc
     assert cli.preflight("token", tmp_path / "media", lister) is True
     out = capsys.readouterr().out
     assert "::add-mask::abc123" in out
-    assert "2 recordings need a transcript" in out
+    assert "2 recordings to filter" in out
     assert (tmp_path / "media" / lib.INDEX).exists()
